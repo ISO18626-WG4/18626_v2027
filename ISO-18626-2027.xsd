@@ -260,7 +260,7 @@
 	<xs:element name="deliveryInfo">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="dateSent" type="xs:dateTime"/>
+				<xs:element name="dateSent" type="type_utcDateTime"/>
 				<xs:element name="itemId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/> 
 				<xs:element name="URL" type="xs:string" minOccurs="0"/>
 				<xs:element ref="deliveryMethod" minOccurs="0" /> 
@@ -436,8 +436,8 @@
 				<xs:element ref="courierName" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element name="offeredCosts" type="type_costs" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="paymentMethod" minOccurs="0" maxOccurs="unbounded"/>
-				<xs:element name="retryBefore" type="xs:dateTime" minOccurs="0"/>
-				<xs:element name="retryAfter" type="xs:dateTime" minOccurs="0"/>
+				<xs:element name="retryBefore" type="type_utcDateTime" minOccurs="0"/>
+				<xs:element name="retryAfter" type="type_utcDateTime" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>	
@@ -451,13 +451,13 @@
 				<xs:element name="serviceType" type="type_serviceType"/>
 				<xs:element ref="serviceLevel" minOccurs="0"/>
 				<xs:element ref="itemFormat" minOccurs="0"/>
-				<xs:element name="needBeforeDate" type="xs:dateTime" minOccurs="0"/>
+				<xs:element name="needBeforeDate" type="type_utcDateTime" minOccurs="0"/>
 				<xs:element name="copyrightCompliance" type="type_schemeValuePair" minOccurs="0"/>
 				<xs:element name="anyEdition" type="type_yesNo" minOccurs="0"/> <!-- Deprecated -->
 				<xs:element name="preferredEdition" type="type_preferredEdition" minOccurs="0"/> <!-- Recommended -->
 				<xs:element ref="loanCondition" minOccurs="0" maxOccurs="unbounded"/>
-				<xs:element name="startDate" type="xs:dateTime" minOccurs="0"/>
-				<xs:element name="endDate" type="xs:dateTime" minOccurs="0"/>
+				<xs:element name="startDate" type="type_utcDateTime" minOccurs="0"/>
+				<xs:element name="endDate" type="type_utcDateTime" minOccurs="0"/>
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
@@ -490,9 +490,9 @@
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="status" type="type_status"/>
-				<xs:element name="expectedDeliveryDate" type="xs:dateTime" minOccurs="0"/>
-				<xs:element name="dueDate" type="xs:dateTime" minOccurs="0"/>
-				<xs:element name="lastChange" type="xs:dateTime"/>
+				<xs:element name="expectedDeliveryDate" type="type_utcDateTime" minOccurs="0"/>
+				<xs:element name="dueDate" type="type_utcDateTime" minOccurs="0"/>
+				<xs:element name="lastChange" type="type_utcDateTime"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -525,9 +525,9 @@
 	
 	<xs:element name="supplyingAgencyRequestId" type="xs:string"/>
 
-	<xs:element name="timestamp" type="xs:dateTime"/>
+	<xs:element name="timestamp" type="type_utcDateTime"/>
 	
-	<xs:element name="timestampReceived" type="xs:dateTime"/>
+	<xs:element name="timestampReceived" type="type_utcDateTime"/>
 	
 	<xs:element name="volume" type="xs:string"/>
 	
