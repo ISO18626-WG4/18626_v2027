@@ -8,6 +8,10 @@
 	Purpose: XML schema for ILL protocol ISO 18626
 	Dependencies: None
 	Change History:
+		Version 2021-3 Dec 2025
+	        Corrections to errors in 2021-1 XSD for the sentToPatron (typeYesNo vs. Boolean).
+			Correction for timezone in dateTime format.
+
 	    Version 2021-2 June 2022
 	        Corrections to errors in 2021-1 XSD for the 2021 revision of standard.
 	        Request
@@ -656,6 +660,12 @@
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="Y"/>
 			<xs:enumeration value="N"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_utcDateTime">
+		<xs:restriction base="xs:dateTime">
+			<xs:pattern value="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z"/>
 		</xs:restriction>
 	</xs:simpleType>
 	
