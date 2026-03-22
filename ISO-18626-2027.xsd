@@ -541,6 +541,7 @@
 		<xs:sequence>
 			<xs:element name="agencyIdType" type="type_schemeValuePair"/>
 			<xs:element name="agencyIdValue" type="xs:string"/>
+			<xs:element name="agencyIdUri" type="xs:anyURI" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
 	
