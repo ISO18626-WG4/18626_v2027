@@ -114,6 +114,7 @@
 				<xs:element ref="requestingAgencyInfo" minOccurs="0"/>
 				<xs:element ref="patronInfo" minOccurs="0"/>
 				<xs:element ref="billingInfo" minOccurs="0"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -123,6 +124,7 @@
 			<xs:sequence>
 				<xs:element ref="confirmationHeader"/>
 				<xs:element ref="errorData" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -137,6 +139,7 @@
 				<xs:element ref="deliveryInfo" minOccurs="0"/>
 				<xs:element ref="shippingInfo" minOccurs="0"/>
 				<xs:element ref="returnInfo" minOccurs="0"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -147,6 +150,7 @@
 				<xs:element ref="confirmationHeader"/>
 				<xs:element name="reasonForMessage" type="type_reasonForMessage" minOccurs="0"/>
 				<xs:element ref="errorData" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -157,6 +161,7 @@
 				<xs:element name="header" type="type_requestingAgencyMessageHeader"/>
 				<xs:element ref="action"/>
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -167,6 +172,7 @@
 				<xs:element ref="confirmationHeader"/>
 				<xs:element ref="action" minOccurs="0"/>
 				<xs:element ref="errorData" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -410,6 +416,7 @@
 			<xs:element ref="requestingAgencyRequestId"/>
 			<xs:element ref="supplyingAgencyRequestId" minOccurs="0"/>
 			<xs:element ref="requestingAgencyAuthentication" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
 	
@@ -522,6 +529,7 @@
 			<xs:element ref="timestamp"/>
 			<xs:element ref="requestingAgencyRequestId"/>
 			<xs:element ref="supplyingAgencyRequestId" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
 	
