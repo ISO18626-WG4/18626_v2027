@@ -543,6 +543,16 @@
 			<xs:element name="agencyIdValue" type="xs:string"/>
 		</xs:sequence>
 	</xs:complexType>
+
+	<xs:complexType name="type_extensions">
+    	<xs:sequence>
+        	<xs:any
+            	namespace="##other"
+            	processContents="lax"
+           		minOccurs="0"
+            	maxOccurs="unbounded"/>
+    	</xs:sequence>
+	</xs:complexType>
 	
 	<xs:complexType name="type_costs">
 		<xs:sequence>
