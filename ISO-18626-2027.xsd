@@ -364,6 +364,7 @@
 				<xs:element name="publicationType" type="type_schemeValuePair" minOccurs="0"/>
 				<xs:element name="publicationDate" type="xs:string" minOccurs="0"/>
 				<xs:element name="placeOfPublication" type="xs:string" minOccurs="0"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 				</xs:sequence>
 		</xs:complexType>
 	</xs:element>
