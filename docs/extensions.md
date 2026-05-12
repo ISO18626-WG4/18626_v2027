@@ -14,6 +14,7 @@ The extension framework enables systems to:
 * Ensure forward-compatible message processing
 
 ## 2. Core Concepts
+
 ### 2.1 Extensions Container
 
 Extensions are carried in an optional container:
@@ -22,7 +23,15 @@ Extensions are carried in an optional container:
 <extensions>
   <extension>...</extension>
 </extensions>
-xml```
+```
+
+**Rules:**
+
+- MAY appear at message level  
+- MAY appear within specific sections (e.g., `requestedDeliveryInfo`)  
+- MUST appear as the **last element** in the containing structure  
+
+---
 
 ### 2.2 Extension Element
 
@@ -37,4 +46,15 @@ Each extension is self-contained and namespaced:
     <!-- extension payload -->
 
 </extension>
+```
+
+**Attributes:**
+
+| Attribute | Description |
+|----------|------------|
+| `namespace` | Identifies the extension vocabulary (required) |
+| `version` | Indicates the extension version (optional) |
+| `process` | Defines how the extension must be handled (optional; default = `ignore`) |
+
+Extensions encapsulate structured, namespaced payloads that can be processed independently of the core message.
 
