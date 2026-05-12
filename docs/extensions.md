@@ -22,6 +22,7 @@ Extensions are carried in an optional container:
 <extensions>
   <extension>...</extension>
 </extensions>
+xml```
 
 ### 2.2 Extension Element
 
