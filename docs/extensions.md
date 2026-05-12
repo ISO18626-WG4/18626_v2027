@@ -58,3 +58,221 @@ Each extension is self-contained and namespaced:
 
 Extensions encapsulate structured, namespaced payloads that can be processed independently of the core message.
 
+## 3. Namespace Model
+
+### 3.1 Structure
+
+Namespaces MUST follow this pattern:
+
+```
+https://{authority}/iso18626/ext/{extension-name}
+```
+
+### Examples
+
+- `https://iso.org/iso18626/ext/digital-lending`  
+- `https://oclc.org/iso18626/ext/patron-token`  
+- `https://projectreshare.org/iso18626/ext/network-routing`  
+
+---
+
+### 3.2 Rules
+
+- Namespaces MUST be globally unique  
+- Namespaces MUST be stable once published  
+- Namespace URIs identify semantics, not schemas  
+- Prefixes (e.g., `dl`) are local and not authoritative  
+- Namespace URIs SHOULD resolve to documentation  
+
+---
+
+### 3.3 Root Declaration
+
+Extension namespaces SHOULD be declared at the root element:
+
+```xml
+<ISO18626
+  xmlns="http://illtransactions.org/2013/iso18626"
+  xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
+```
+
+---
+
+## 4. Processing Model
+
+### 4.1 Processing Attribute
+
+Each extension defines how it must be handled:
+
+```xml
+process="ignore | bestEffort | mustUnderstand"
+```
+
+### Definitions
+
+| Value | Meaning |
+|------|--------|
+| ignore | Receiver MAY ignore the extension |
+| bestEffort | Receiver SHOULD process what it can |
+| mustUnderstand | Receiver MUST understand or reject the message |
+
+**Default:**
+
+```xml
+process="ignore"
+```
+
+---
+
+### 4.2 Receiver Behavior
+
+Receivers:
+
+- SHALL identify extensions by **namespace URI**  
+- SHALL ignore unknown extensions unless marked `mustUnderstand`  
+- SHALL continue processing when safe  
+
+Receivers MUST:
+
+- Reject messages containing unknown extensions marked `mustUnderstand`  
+
+---
+
+## 5. Schema Design
+
+### 5.1 Extension Container Type
+
+```xml
+<xs:complexType name="type_extensions">
+  <xs:sequence>
+    <xs:element name="extension" maxOccurs="unbounded">
+      <xs:complexType>
+        <xs:sequence>
+          <xs:any namespace="##other" processContents="lax"/>
+        </xs:sequence>
+        <xs:attribute name="namespace" type="xs:anyURI" use="required"/>
+        <xs:attribute name="version" type="xs:string" use="optional"/>
+        <xs:attribute name="process" type="xs:string" default="ignore"/>
+      </xs:complexType>
+    </xs:element>
+  </xs:sequence>
+</xs:complexType>
+```
+
+---
+
+### 5.2 Placement
+
+Extensions MUST be explicitly added to message structures:
+
+```xml
+<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+```
+
+### Example Structure
+
+```
+request
+ ├── header
+ ├── bibliographicInfo
+ ├── serviceInfo
+ └── extensions
+```
+
+## 6. Validation Model
+
+- Core ISO 18626 schema MUST validate independently  
+- Extension schemas MAY be used for validation  
+- Systems SHALL NOT require extension schema resolution  
+
+Validation is enabled by:
+
+```xml
+<xs:any namespace="##other" processContents="lax"/>
+```
+
+---
+
+## 7. Example
+
+```xml
+<extensions>
+
+  <extension
+      namespace="https://iso.org/iso18626/ext/digital-lending"
+      version="1.0"
+      process="bestEffort">
+
+    <dl:DigitalLending xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
+
+      <dl:fileFormat>ePub</dl:fileFormat>
+      <dl:loanDuration>14d</dl:loanDuration>
+      <dl:deliveryMethod>lcp</dl:deliveryMethod>
+
+    </dl:DigitalLending>
+
+  </extension>
+
+</extensions>
+```
+
+---
+
+## 8. Extension Scope
+
+Extensions MAY be applied at different levels:
+
+| Scope | Example |
+|------|--------|
+| Message-level | Global transaction metadata |
+| Delivery-level | `requestedDeliveryInfo` |
+| Other elements | As defined by schema |
+
+**Guidance:**
+
+> Extensions SHOULD be placed at the lowest level that matches their functional scope.
+
+---
+
+## 9. Compatibility
+
+This framework ensures:
+
+- Backward compatibility with existing implementations  
+- Forward compatibility with new extensions  
+- Safe coexistence of multiple extension types  
+
+---
+
+## 10. Governance (Recommended)
+
+Each extension SHOULD define:
+
+- Namespace URI  
+- Schema (XSD or JSON Schema)  
+- Versioning strategy  
+- Documentation endpoint  
+- Responsible authority  
+
+A registry MAY be maintained but is not required.
+
+---
+
+## 11. Key Design Principles
+
+- **Loose coupling** — no dependency on shared schemas  
+- **Graceful degradation** — unknown extensions ignored  
+- **Namespace-driven identity** — not prefix-based  
+- **Explicit processing semantics** — via `process` attribute  
+
+---
+
+## 12. Summary
+
+This extension framework enables ISO 18626 to:
+
+- Support new services (digital lending, payments, tracking)  
+- Evolve without breaking existing systems  
+- Allow independent innovation across vendors and networks  
+
+while maintaining interoperability and predictable behavior.
