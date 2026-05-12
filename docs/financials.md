@@ -1,7 +1,8 @@
 Presentation: 
 
-SME Survey Data: https://docs.google.com/presentation/d/1w2ocyiBFnd2E0IBF4OGKBmZe683vZOEGzaMmlPG-s74/edit?slide=id.p#slide=id.p
-proposals for FinancialInfo Section of ISO18626 Message Body: https://docs.google.com/presentation/d/1hl8P9XHPa0s5TLCYvFdy1JuwzExlwmMA3j4hM0YNsNU/edit?slide=id.g3d3e4b6e28e_0_20#slide=id.g3d3e4b6e28e_0_20
+[SME Survey Data]( https://docs.google.com/presentation/d/1w2ocyiBFnd2E0IBF4OGKBmZe683vZOEGzaMmlPG-s74/edit?slide=id.p#slide=id.p)
+
+[Proposals for FinancialInfo Section of ISO18626 Message Body](https://docs.google.com/presentation/d/1hl8P9XHPa0s5TLCYvFdy1JuwzExlwmMA3j4hM0YNsNU/edit?slide=id.g3d3e4b6e28e_0_20#slide=id.g3d3e4b6e28e_0_20)
 
 # FinancialInfo Extension (Draft)
 
