@@ -35,14 +35,16 @@ Part of ISO18626 Core Messages
 
 ```xml
 <financialInfo>
-
-  <fi:amount currency="USD">15.00</fi:amount>
-
-  <fi:paymentMethod>IFM</fi:paymentMethod>
-
-  <fi:paymentStatus>pending</fi:paymentStatus>
-
+    <financialStatus>settled</financialStatus>
+    <paymentInfo>
+        <paymentStatus>paid</paymentStatus>
+        <paymentDate>2026-04-02</paymentDate>
+        <proofOfPayment>
+          <reference>IFM-987654</reference>
+        </proofOfPayment>
+    </paymentInfo>
 </financialInfo>
+
 ```
 
 ---
