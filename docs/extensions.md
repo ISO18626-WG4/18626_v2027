@@ -246,17 +246,7 @@ Extensions MAY be applied at different levels:
 
 ---
 
-## 9. Compatibility
-
-This framework ensures:
-
-- Backward compatibility with existing implementations  
-- Forward compatibility with new extensions  
-- Safe coexistence of multiple extension types  
-
----
-
-## 10. Governance (Recommended)
+## 9. Governance
 
 Each extension SHOULD define:
 
@@ -266,11 +256,11 @@ Each extension SHOULD define:
 - Documentation endpoint  
 - Responsible authority  
 
-A registry MAY be maintained but is not required.
+Proposal: CILLT as Extension registry?
 
 ---
 
-## 11. Key Design Principles
+## 10. Key Design Principles
 
 - **Loose coupling** — no dependency on shared schemas  
 - **Graceful degradation** — unknown extensions ignored  
@@ -279,7 +269,7 @@ A registry MAY be maintained but is not required.
 
 ---
 
-## 12. Summary
+## 11. Summary
 
 This extension framework enables ISO 18626 to:
 
@@ -288,3 +278,88 @@ This extension framework enables ISO 18626 to:
 - Allow independent innovation across vendors and networks  
 
 while maintaining interoperability and predictable behavior.
+
+## 12. Example XSD for Digital Lending
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="https://iso.org/iso18626/ext/digital-lending"
+    xmlns:dl="https://iso.org/iso18626/ext/digital-lending"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified">
+
+    <!-- ========================================= -->
+    <!-- ROOT ELEMENT -->
+    <!-- ========================================= -->
+    <xs:element name="DigitalLending" type="dl:DigitalLendingType"/>
+
+    <!-- ========================================= -->
+    <!-- MAIN TYPE -->
+    <!-- ========================================= -->
+    <xs:complexType name="DigitalLendingType">
+        <xs:sequence>
+
+            <!-- Loan duration (ISO8601) -->
+            <xs:element name="loanDuration" type="xs:duration"/>
+
+            <!-- Renewable -->
+            <xs:element name="renewable" type="xs:boolean"/>
+
+            <!-- Maximum renewals -->
+            <xs:element name="maxRenewals" type="xs:nonNegativeInteger" minOccurs="0"/>
+
+            <!-- Concurrent users -->
+            <xs:element name="concurrentUserLimit" type="xs:positiveInteger" minOccurs="0"/>
+
+            <!-- Waitlist supported -->
+            <xs:element name="waitlist" type="xs:boolean" minOccurs="0"/>
+
+            <!-- Access mode -->
+            <xs:element name="accessMode" type="dl:AccessModeType"/>
+
+            <!-- File format -->
+            <xs:element name="format" type="dl:FormatType"/>
+
+            <!-- DRM scheme -->
+            <xs:element name="drmScheme" type="dl:DrmSchemeType"/>
+
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ========================================= -->
+    <!-- ACCESS MODE -->
+    <!-- ========================================= -->
+    <xs:simpleType name="AccessModeType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="download"/>
+            <xs:enumeration value="browser"/>
+            <xs:enumeration value="reader"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ========================================= -->
+    <!-- FORMAT -->
+    <!-- ========================================= -->
+    <xs:simpleType name="FormatType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ePub"/>
+            <xs:enumeration value="PDF"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ========================================= -->
+    <!-- DRM SCHEME -->
+    <!-- ========================================= -->
+    <xs:simpleType name="DrmSchemeType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="none"/>
+            <xs:enumeration value="LCP"/>
+            <xs:enumeration value="ACM"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>
+```
+
