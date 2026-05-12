@@ -25,22 +25,16 @@ The `financialInfo` extension enables systems to:
 
 ## 2. Namespace
 
-```
-https://iso.org/iso18626/ext/financial-info
-```
+Part of ISO18626 Core Messages
 
-Example prefix:
-
-```xml
-xmlns:fi="https://iso.org/iso18626/ext/financial-info"
-```
+<<to be filled in>>
 
 ---
 
 ## 3. Core Structure
 
 ```xml
-<fi:FinancialInfo>
+<financialInfo>
 
   <fi:amount currency="USD">15.00</fi:amount>
 
@@ -48,7 +42,7 @@ xmlns:fi="https://iso.org/iso18626/ext/financial-info"
 
   <fi:paymentStatus>pending</fi:paymentStatus>
 
-</fi:FinancialInfo>
+</financialInfo>
 ```
 
 ---
