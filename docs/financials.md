@@ -4,6 +4,8 @@ Presentation:
 
 [Proposals for FinancialInfo Section of ISO18626 Message Body](https://docs.google.com/presentation/d/1hl8P9XHPa0s5TLCYvFdy1JuwzExlwmMA3j4hM0YNsNU/edit?slide=id.g3d3e4b6e28e_0_20#slide=id.g3d3e4b6e28e_0_20)
 
+[Example Use Cases](https://docs.google.com/document/d/1hMZxdM14J4zsCJ4zKpYMVIkabpGZu5LiZ3C7YwkpkAE/edit?tab=t.0)
+
 # FinancialInfo Extension (Draft)
 
 This document defines a proposed `financialInfo` extension for ISO 18626 to support structured, interoperable handling of fees, billing, and payment workflows (e.g., IFM).
