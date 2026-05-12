@@ -362,4 +362,25 @@ while maintaining interoperability and predictable behavior.
 
 </xs:schema>
 ```
+## 13. Example XML
+```xml
+<dl:DigitalLending xmlns:dl="https://www.illtransactions.org/iso18626/ext/digital-lending">
 
+  <dl:loanDuration>P14D</dl:loanDuration>
+
+  <dl:renewable>true</dl:renewable>
+
+  <dl:maxRenewals>2</dl:maxRenewals>
+
+  <dl:concurrentUserLimit>1</dl:concurrentUserLimit>
+
+  <dl:waitlist>true</dl:waitlist>
+
+  <dl:accessMode>download</dl:accessMode>
+
+  <dl:format>ePub</dl:format>
+
+  <dl:drmScheme>LCP</dl:drmScheme>
+
+</dl:DigitalLending>
+```
