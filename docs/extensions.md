@@ -169,7 +169,7 @@ Extensions MUST be explicitly added to message structures:
 <xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 ```
 
-### Example Structure
+### Example Structure of extensions section at message level
 
 ```
 request
@@ -178,6 +178,18 @@ request
  ├── serviceInfo
  └── extensions
 ```
+
+### Example Structure of extensions section at section level
+
+```
+request
+ ├── header
+ ├── bibliographicInfo
+ ├── serviceInfo
+ ├─── serviceType
+ └─── extensions (optional, last)
+```
+
 
 ## 6. Validation Model
 
