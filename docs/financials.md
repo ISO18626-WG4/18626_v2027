@@ -95,7 +95,7 @@ Represents the state of payment:
 ### 5.1 transactionId
 
 ```xml
-<fi:transactionId>IFM-123456</fi:transactionId>
+<transactionId>IFM-123456</transactionId>
 ```
 
 - Unique identifier for payment transaction  
@@ -105,7 +105,7 @@ Represents the state of payment:
 ### 5.2 billingReference
 
 ```xml
-<fi:billingReference>INV-2026-001</fi:billingReference>
+<billingReference>INV-2026-001</billingReference>
 ```
 
 - Local invoice or billing identifier  
@@ -115,7 +115,7 @@ Represents the state of payment:
 ### 5.3 serviceLevel
 
 ```xml
-<fi:serviceLevel>rush</fi:serviceLevel>
+<serviceLevel>rush</serviceLevel>
 ```
 
 Closed code:
@@ -132,11 +132,11 @@ Closed code:
 <extensions>
 
   <extension
-      namespace="https://iso.org/iso18626/ext/financial-info"
+      namespace="https://www.illtransactions.org/iso18626/ext/financial-info"
       version="1.0"
       process="mustUnderstand">
 
-    <fi:FinancialInfo xmlns:fi="https://iso.org/iso18626/ext/financial-info">
+    <fi:FinancialInfo xmlns:fi="https://illtransactions.org/iso18626/ext/financial-info">
 
       <fi:amount currency="USD">15.00</fi:amount>
 
@@ -157,13 +157,22 @@ Closed code:
 
 ## 7. Placement
 
-`financialInfo` SHOULD be placed based on scope:
+Financial info is its own section within the ISO18626:2027 message.  Multiple line items and service fees may be included in the <financialinfo> section; billingInfo should contain the total invoice amount.
 
-| Scope | Location |
-|------|--------|
-| Transaction-level fees | message-level extensions |
-| Service-specific fees | `serviceInfo` |
-| Delivery-specific fees | `requestedDeliveryInfo` |
+Treat BillingInfo as a summary and payment preference
+* totalAmount
+* currencyCode
+* maxCost
+* preferredPaymentMethod
+  
+Treat a new optional section, FinancialInfo, as a line item category
+* Enumerated serviceFee,copyrightFee, 
+* Consortial Billing Rules
+* Discount Logic
+* ProofOfPayment
+
+
+--put example here--
 
 ---
 
@@ -179,7 +188,7 @@ Closed code:
 
 - Payment lifecycle is independent of request lifecycle  
 - Supports both real-time and deferred billing  
-- Compatible with IFM and non-IFM environments  
+- Compatible with many different payment and invoice tracking environments  
 - Avoids embedding financial logic in core ISO 18626 schema  
 
 ---
