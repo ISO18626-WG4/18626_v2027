@@ -566,15 +566,28 @@
 		</xs:sequence>
 	</xs:complexType>
 
-	<xs:complexType name="type_extensions">
-    	<xs:sequence>
-        	<xs:any
-            	namespace="##other"
-            	processContents="lax"
-           		minOccurs="0"
-            	maxOccurs="unbounded"/>
-    	</xs:sequence>
-	</xs:complexType>
+<xs:complexType name="type_extensions">
+    <xs:sequence>
+        <xs:element name="extension"
+            type="type_extension"
+            minOccurs="1"
+            maxOccurs="unbounded"/>
+    </xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="type_extension">
+    <xs:sequence>
+        <xs:element name="processingLevel"
+            type="type_extensionProcessingLevel"
+            minOccurs="1"
+            maxOccurs="1"/>
+        <xs:any
+            namespace="##other"
+            processContents="lax"
+            minOccurs="1"
+            maxOccurs="1"/>
+    </xs:sequence>
+</xs:complexType>
 	
 	<xs:complexType name="type_costs">
 		<xs:sequence>
@@ -618,6 +631,14 @@
 			<xs:enumeration value="BadlyFormedMessage"/>
 		</xs:restriction>
 	</xs:simpleType>
+
+	<xs:simpleType name="type_extensionProcessingLevel">
+        <xs:restriction base="xs:string">
+             <xs:enumeration value="ignore"/>
+             <xs:enumeration value="bestEffort"/>
+             <xs:enumeration value="mustUnderstand"/>
+        </xs:restriction>
+    </xs:simpleType>
 
 	<xs:simpleType name="type_messageStatus">
 		<xs:restriction base="xs:string">
