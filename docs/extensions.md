@@ -39,7 +39,7 @@ Each extension is self-contained and namespaced:
 
 ```xml
 <extension
-    namespace="https://iso.org/iso18626/ext/digital-lending"
+    namespace="https://illtransactions.org/iso18626/v4/extensions/digital-lending"
     version="1.0"
     process="mustUnderstand">
 
@@ -65,14 +65,16 @@ Extensions encapsulate structured, namespaced payloads that can be processed ind
 Namespaces MUST follow this pattern:
 
 ```
-https://{authority}/iso18626/ext/{extension-name}
+https://{authority}/iso18626/v4/extensions/{extension-name}
 ```
+
+ISO-defined extensions use the base namespace URI `https://illtransactions.org/iso18626/v4/extensions/`. The `v4` segment identifies the core protocol version; the extension's own version is identified separately by the `version` attribute. Third-party extensions use their own authority.
 
 ### Examples
 
-- `https://iso.org/iso18626/ext/digital-lending`  
-- `https://oclc.org/iso18626/ext/patron-token`  
-- `https://projectreshare.org/iso18626/ext/network-routing`  
+- `https://illtransactions.org/iso18626/v4/extensions/digital-lending`  
+- `https://oclc.org/iso18626/v4/extensions/patron-token`  
+- `https://projectreshare.org/iso18626/v4/extensions/network-routing`  
 
 ---
 
@@ -93,7 +95,7 @@ Extension namespaces SHOULD be declared at the root element. The opening tag bel
 ```xml
 <ISO18626Message
   xmlns="http://illtransactions.org/2013/iso18626"
-  xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
+  xmlns:dl="https://illtransactions.org/iso18626/v4/extensions/digital-lending">
 ```
 
 ---
@@ -213,11 +215,11 @@ This extension container illustrates the digital lending payload defined by the 
 <extensions xmlns="http://illtransactions.org/2013/iso18626">
 
   <extension
-      namespace="https://iso.org/iso18626/ext/digital-lending"
+      namespace="https://illtransactions.org/iso18626/v4/extensions/digital-lending"
       version="1.0"
       process="bestEffort">
 
-    <dl:DigitalLending xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
+    <dl:DigitalLending xmlns:dl="https://illtransactions.org/iso18626/v4/extensions/digital-lending">
       <dl:loanDuration>P14D</dl:loanDuration>
       <dl:renewable>true</dl:renewable>
       <dl:maxRenewals>2</dl:maxRenewals>
@@ -286,15 +288,15 @@ while maintaining interoperability and predictable behavior.
 
 ## 12. Example XSD for Digital Lending
 
-The illustrative extension namespace is `https://iso.org/iso18626/ext/digital-lending`, consistently used in Sections 3, 7 and 13. The payload root element is `DigitalLending`. This is an example extension schema, not a normative digital lending specification.
+The illustrative extension namespace is `https://illtransactions.org/iso18626/v4/extensions/digital-lending`, consistently used in Sections 3, 7 and 13. The payload root element is `DigitalLending`. This is an example extension schema, not a normative digital lending specification.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
 <xs:schema
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    targetNamespace="https://iso.org/iso18626/ext/digital-lending"
-    xmlns:dl="https://iso.org/iso18626/ext/digital-lending"
+    targetNamespace="https://illtransactions.org/iso18626/v4/extensions/digital-lending"
+    xmlns:dl="https://illtransactions.org/iso18626/v4/extensions/digital-lending"
     elementFormDefault="qualified"
     attributeFormDefault="unqualified">
 
@@ -375,7 +377,7 @@ The illustrative extension namespace is `https://iso.org/iso18626/ext/digital-le
 The following standalone payload conforms to the example XSD in Section 12 and is identical to the payload embedded in the extension container in Section 7.
 
 ```xml
-<dl:DigitalLending xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
+<dl:DigitalLending xmlns:dl="https://illtransactions.org/iso18626/v4/extensions/digital-lending">
   <dl:loanDuration>P14D</dl:loanDuration>
   <dl:renewable>true</dl:renewable>
   <dl:maxRenewals>2</dl:maxRenewals>
