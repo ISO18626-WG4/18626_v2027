@@ -275,7 +275,7 @@
 				<xs:element name="URL" type="xs:string" minOccurs="0"/>
 				<xs:element ref="deliveryMethod" minOccurs="0" /> 
 				<xs:element ref="address" minOccurs="0"/>
-				<xs:element name="sentToPatron" type="xs:type_yesNo" minOccurs="0"/>
+				<xs:element name="sentToPatron" type="type_yesNo" minOccurs="0"/>
 				<xs:element ref="loanCondition" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="itemFormat" minOccurs="0"/>
 				<xs:element name="serviceType" type="type_serviceType" minOccurs="0"/>
