@@ -586,7 +586,7 @@
             type="xs:string"/>
         <xs:any
             namespace="##other"
-            processContents="lax"
+            processContents="skip"
             minOccurs="1"
             maxOccurs="1"/>
     </xs:sequence>
