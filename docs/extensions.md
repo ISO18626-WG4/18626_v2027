@@ -69,7 +69,7 @@ An XML prefix such as `ei` is merely a local abbreviation. Different prefixes re
 
 The combination of expanded name and `extensionVersion` identifies the particular extension contract to validate and process. Receivers SHALL determine whether they support that combination, not merely whether they recognize the namespace. A receiver SHALL NOT assume that an unknown version is compatible; compatibility must be established by the extension specification or implementation.
 
-Namespace URIs SHALL be globally unique and stable once published, and SHOULD resolve to documentation. A namespace URI is an identifier, not a requirement to fetch a schema over the network. Extension authorities define the version syntax and compatibility policy. The core XSD uses `xs:string` for `extensionVersion`; the additional non-blank requirement is a protocol rule, since that datatype by itself permits empty or whitespace-only strings.
+Namespace URIs SHALL be globally unique and stable once published, and SHOULD resolve to documentation. A namespace URI is an identifier, not a requirement to fetch a schema over the network. Extension authorities define the version syntax and compatibility policy. The core XSD defines extensionVersion as type_extensionVersion, derived from xs:token with a minimum length of one. Empty and XML-whitespace-only version identifiers are invalid. Receivers SHALL use the whitespace-normalized version identifier.
 
 ### 3.3 Root Declaration
 
@@ -136,9 +136,8 @@ The following definitions reflect the XSD on the extensions branch.
             type="type_extensionProcessingLevel"
             minOccurs="1"
             maxOccurs="1"/>
-        <xs:element
-            name="extensionVersion"
-            type="xs:string"/>
+        <xs:element name="extensionVersion"
+            type="type_extensionVersion"/>
         <xs:any
             namespace="##other"
             processContents="skip"
@@ -153,7 +152,13 @@ The following definitions reflect the XSD on the extensions branch.
              <xs:enumeration value="bestEffort"/>
              <xs:enumeration value="mustUnderstand"/>
         </xs:restriction>
-    </xs:simpleType>
+ </xs:simpleType>
+    
+<xs:simpleType name="type_extensionVersion">
+    <xs:restriction base="xs:token">
+        <xs:minLength value="1"/>
+    </xs:restriction>
+</xs:simpleType>
 ~~~
 
 The wildcard restricts the payload to a foreign namespace and deliberately uses `processContents="skip"`. This reserves payload validation for the separate validation stage described in Section 6. It does not authorize arbitrary content elsewhere in the core schema.
