@@ -35,11 +35,11 @@ Extensions are carried in an optional container:
 
 ### 2.2 Extension Element
 
-Each extension is self-contained and namespaced:
+Each extension is self-contained and namespaced. In this example, a consortium has agreed that environmental impact reporting must be understood by its participants:
 
 ```xml
 <extension
-    namespace="https://iso.org/iso18626/ext/digital-lending"
+    namespace="https://illtransactions.org/iso18626/v4/extensions/environmental-impact"
     version="1.0"
     process="mustUnderstand">
 
@@ -65,14 +65,16 @@ Extensions encapsulate structured, namespaced payloads that can be processed ind
 Namespaces MUST follow this pattern:
 
 ```
-https://{authority}/iso18626/ext/{extension-name}
+https://{authority}/iso18626/v4/extensions/{extension-name}
 ```
+
+ISO-defined extensions use the base namespace URI `https://illtransactions.org/iso18626/v4/extensions/`. The `v4` segment identifies the core protocol version; the extension's own version is identified separately by the `version` attribute. Third-party extensions use their own authority.
 
 ### Examples
 
-- `https://iso.org/iso18626/ext/digital-lending`  
-- `https://oclc.org/iso18626/ext/patron-token`  
-- `https://projectreshare.org/iso18626/ext/network-routing`  
+- `https://illtransactions.org/iso18626/v4/extensions/environmental-impact`  
+- `https://oclc.org/iso18626/v4/extensions/patron-token`  
+- `https://projectreshare.org/iso18626/v4/extensions/network-routing`  
 
 ---
 
@@ -81,19 +83,19 @@ https://{authority}/iso18626/ext/{extension-name}
 - Namespaces MUST be globally unique  
 - Namespaces MUST be stable once published  
 - Namespace URIs identify semantics, not schemas  
-- Prefixes (e.g., `dl`) are local and not authoritative  
+- Prefixes (e.g., `ei`) are local and not authoritative  
 - Namespace URIs SHOULD resolve to documentation  
 
 ---
 
 ### 3.3 Root Declaration
 
-Extension namespaces SHOULD be declared at the root element:
+Extension namespaces SHOULD be declared at the root element. The opening tag below illustrates namespace declarations only; a complete message also requires the version attribute and message content.
 
 ```xml
-<ISO18626
+<ISO18626Message
   xmlns="http://illtransactions.org/2013/iso18626"
-  xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
+  xmlns:ei="https://illtransactions.org/iso18626/v4/extensions/environmental-impact">
 ```
 
 ---
@@ -207,21 +209,25 @@ Validation is enabled by:
 
 ## 7. Example
 
+This extension container illustrates environmental impact metadata for a physical resource-sharing shipment. The example uses `bestEffort`: a receiver that does not support the extension can continue processing the core request. The payload is defined by the example schema in Section 12 and shown on its own in Section 13.
+
+The values are illustrative estimates, not measured emissions or a prescribed calculation method.
+
 ```xml
-<extensions>
+<extensions xmlns="http://illtransactions.org/2013/iso18626">
 
   <extension
-      namespace="https://iso.org/iso18626/ext/digital-lending"
+      namespace="https://illtransactions.org/iso18626/v4/extensions/environmental-impact"
       version="1.0"
       process="bestEffort">
 
-    <dl:DigitalLending xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
-
-      <dl:fileFormat>ePub</dl:fileFormat>
-      <dl:loanDuration>14d</dl:loanDuration>
-      <dl:deliveryMethod>lcp</dl:deliveryMethod>
-
-    </dl:DigitalLending>
+    <ei:EnvironmentalImpact xmlns:ei="https://illtransactions.org/iso18626/v4/extensions/environmental-impact">
+      <ei:transportMode>road</ei:transportMode>
+      <ei:estimatedDistance unit="km">250</ei:estimatedDistance>
+      <ei:estimatedEmissions unit="kgCO2e">2.4</ei:estimatedEmissions>
+      <ei:reusablePackaging>true</ei:reusablePackaging>
+      <ei:methodology>supplier-estimate</ei:methodology>
+    </ei:EnvironmentalImpact>
 
   </extension>
 
@@ -236,8 +242,8 @@ Extensions MAY be applied at different levels:
 
 | Scope | Example |
 |------|--------|
-| Message-level | Global transaction metadata |
-| Delivery-level | `requestedDeliveryInfo` |
+| Message-level | Environmental impact metadata for the transaction as a whole |
+| Delivery-level | Environmental impact metadata specific to delivery, where the schema permits an extension |
 | Other elements | As defined by schema |
 
 **Guidance:**
@@ -273,114 +279,92 @@ Proposal: CILLT as Extension registry?
 
 This extension framework enables ISO 18626 to:
 
-- Support new services (digital lending, payments, tracking)  
+- Support supplementary capabilities (e.g., environmental impact reporting)  
 - Evolve without breaking existing systems  
 - Allow independent innovation across vendors and networks  
 
 while maintaining interoperability and predictable behavior.
 
-## 12. Example XSD for Digital Lending
+## 12. Example XSD for Environmental Impact
+
+The illustrative extension namespace is `https://illtransactions.org/iso18626/v4/extensions/environmental-impact`, consistently used in Sections 2, 3, 7 and 13. The payload root element is `EnvironmentalImpact`. This schema is illustrative only: it does not define a normative environmental reporting service or require emissions calculations by ISO 18626 implementations.
+
+The example supports transport mode, optional estimated distance in kilometres, estimated emissions in kilograms of carbon dioxide equivalent (kgCO2e), optional reusable packaging information, and a methodology identifier describing the basis of the estimate. The transport codes and units are illustrative; the schema does not prescribe how to calculate or aggregate emissions.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
 <xs:schema
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    targetNamespace="https://iso.org/iso18626/ext/digital-lending"
-    xmlns:dl="https://iso.org/iso18626/ext/digital-lending"
+    targetNamespace="https://illtransactions.org/iso18626/v4/extensions/environmental-impact"
+    xmlns:ei="https://illtransactions.org/iso18626/v4/extensions/environmental-impact"
     elementFormDefault="qualified"
     attributeFormDefault="unqualified">
 
-    <!-- ========================================= -->
-    <!-- ROOT ELEMENT -->
-    <!-- ========================================= -->
-    <xs:element name="DigitalLending" type="dl:DigitalLendingType"/>
+    <xs:element name="EnvironmentalImpact" type="ei:EnvironmentalImpactType"/>
 
-    <!-- ========================================= -->
-    <!-- MAIN TYPE -->
-    <!-- ========================================= -->
-    <xs:complexType name="DigitalLendingType">
+    <xs:complexType name="EnvironmentalImpactType">
         <xs:sequence>
-
-            <!-- Loan duration (ISO8601) -->
-            <xs:element name="loanDuration" type="xs:duration"/>
-
-            <!-- Renewable -->
-            <xs:element name="renewable" type="xs:boolean"/>
-
-            <!-- Maximum renewals -->
-            <xs:element name="maxRenewals" type="xs:nonNegativeInteger" minOccurs="0"/>
-
-            <!-- Concurrent users -->
-            <xs:element name="concurrentUserLimit" type="xs:positiveInteger" minOccurs="0"/>
-
-            <!-- Waitlist supported -->
-            <xs:element name="waitlist" type="xs:boolean" minOccurs="0"/>
-
-            <!-- Access mode -->
-            <xs:element name="accessMode" type="dl:AccessModeType"/>
-
-            <!-- File format -->
-            <xs:element name="format" type="dl:FormatType"/>
-
-            <!-- DRM scheme -->
-            <xs:element name="drmScheme" type="dl:DrmSchemeType"/>
-
+            <xs:element name="transportMode" type="ei:TransportModeType"/>
+            <xs:element name="estimatedDistance" type="ei:DistanceType" minOccurs="0"/>
+            <xs:element name="estimatedEmissions" type="ei:EmissionsType"/>
+            <xs:element name="reusablePackaging" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="methodology" type="ei:MethodologyType"/>
         </xs:sequence>
     </xs:complexType>
 
-    <!-- ========================================= -->
-    <!-- ACCESS MODE -->
-    <!-- ========================================= -->
-    <xs:simpleType name="AccessModeType">
-        <xs:restriction base="xs:string">
-            <xs:enumeration value="download"/>
-            <xs:enumeration value="browser"/>
-            <xs:enumeration value="reader"/>
+    <xs:simpleType name="TransportModeType">
+        <xs:restriction base="xs:token">
+            <xs:enumeration value="road"/>
+            <xs:enumeration value="rail"/>
+            <xs:enumeration value="air"/>
+            <xs:enumeration value="sea"/>
+            <xs:enumeration value="multimodal"/>
+            <xs:enumeration value="other"/>
         </xs:restriction>
     </xs:simpleType>
 
-    <!-- ========================================= -->
-    <!-- FORMAT -->
-    <!-- ========================================= -->
-    <xs:simpleType name="FormatType">
-        <xs:restriction base="xs:string">
-            <xs:enumeration value="ePub"/>
-            <xs:enumeration value="PDF"/>
+    <xs:simpleType name="NonNegativeDecimalType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
         </xs:restriction>
     </xs:simpleType>
 
-    <!-- ========================================= -->
-    <!-- DRM SCHEME -->
-    <!-- ========================================= -->
-    <xs:simpleType name="DrmSchemeType">
-        <xs:restriction base="xs:string">
-            <xs:enumeration value="none"/>
-            <xs:enumeration value="LCP"/>
-            <xs:enumeration value="ACM"/>
+    <xs:complexType name="DistanceType">
+        <xs:simpleContent>
+            <xs:extension base="ei:NonNegativeDecimalType">
+                <xs:attribute name="unit" type="xs:token" use="required" fixed="km"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="EmissionsType">
+        <xs:simpleContent>
+            <xs:extension base="ei:NonNegativeDecimalType">
+                <xs:attribute name="unit" type="xs:token" use="required" fixed="kgCO2e"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:simpleType name="MethodologyType">
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
         </xs:restriction>
     </xs:simpleType>
 
 </xs:schema>
 ```
+
 ## 13. Example XML
+
+The following standalone environmental impact payload conforms to the example XSD in Section 12 and is identical to the payload embedded in the extension container in Section 7. All values are illustrative.
+
 ```xml
-<dl:DigitalLending xmlns:dl="https://www.illtransactions.org/iso18626/ext/digital-lending">
-
-  <dl:loanDuration>P14D</dl:loanDuration>
-
-  <dl:renewable>true</dl:renewable>
-
-  <dl:maxRenewals>2</dl:maxRenewals>
-
-  <dl:concurrentUserLimit>1</dl:concurrentUserLimit>
-
-  <dl:waitlist>true</dl:waitlist>
-
-  <dl:accessMode>download</dl:accessMode>
-
-  <dl:format>ePub</dl:format>
-
-  <dl:drmScheme>LCP</dl:drmScheme>
-
-</dl:DigitalLending>
+<ei:EnvironmentalImpact xmlns:ei="https://illtransactions.org/iso18626/v4/extensions/environmental-impact">
+  <ei:transportMode>road</ei:transportMode>
+  <ei:estimatedDistance unit="km">250</ei:estimatedDistance>
+  <ei:estimatedEmissions unit="kgCO2e">2.4</ei:estimatedEmissions>
+  <ei:reusablePackaging>true</ei:reusablePackaging>
+  <ei:methodology>supplier-estimate</ei:methodology>
+</ei:EnvironmentalImpact>
 ```
