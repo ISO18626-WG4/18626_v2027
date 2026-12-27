@@ -204,7 +204,7 @@ The framework distinguishes three logically separate outcomes. Implementations m
 
 The core ISO 18626 XSD SHALL be applied independently of extension payload schemas. This includes placement, the required wrapper children, allowed processing levels, and the presence of exactly one foreign payload root. XML well-formedness is required for the entire message, including payloads.
 
-The wildcard uses `processContents="skip"`, so the core schema does not validate the internal structure of the foreign payload, even if the validator has access to the extension schema. Invalid core structure SHALL fail core validation irrespective of any processing level. The additional non-blank version requirement in Section 3.2 SHALL also be checked as part of the core extension metadata rules.
+The wildcard uses `processContents="skip"`, so the core schema does not validate the internal structure of the foreign payload, even if the validator has access to the extension schema. Invalid core structure SHALL fail core validation irrespective of any processing level. The core XSD SHALL reject missing, empty, or XML-whitespace-only extension version identifiers.
 
 ### 6.2 Extension payload validation
 
