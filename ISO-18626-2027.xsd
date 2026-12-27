@@ -581,6 +581,9 @@
             type="type_extensionProcessingLevel"
             minOccurs="1"
             maxOccurs="1"/>
+		<xs:element
+            name="extensionVersion"
+            type="xs:string"/>
         <xs:any
             namespace="##other"
             processContents="lax"
