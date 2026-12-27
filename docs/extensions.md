@@ -88,10 +88,10 @@ https://{authority}/iso18626/ext/{extension-name}
 
 ### 3.3 Root Declaration
 
-Extension namespaces SHOULD be declared at the root element:
+Extension namespaces SHOULD be declared at the root element. The opening tag below illustrates namespace declarations only; a complete message also requires the version attribute and message content.
 
 ```xml
-<ISO18626
+<ISO18626Message
   xmlns="http://illtransactions.org/2013/iso18626"
   xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
 ```
@@ -207,8 +207,10 @@ Validation is enabled by:
 
 ## 7. Example
 
+This extension container illustrates the digital lending payload defined by the example schema in Section 12 and shown on its own in Section 13.
+
 ```xml
-<extensions>
+<extensions xmlns="http://illtransactions.org/2013/iso18626">
 
   <extension
       namespace="https://iso.org/iso18626/ext/digital-lending"
@@ -216,11 +218,14 @@ Validation is enabled by:
       process="bestEffort">
 
     <dl:DigitalLending xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
-
-      <dl:fileFormat>ePub</dl:fileFormat>
-      <dl:loanDuration>14d</dl:loanDuration>
-      <dl:deliveryMethod>lcp</dl:deliveryMethod>
-
+      <dl:loanDuration>P14D</dl:loanDuration>
+      <dl:renewable>true</dl:renewable>
+      <dl:maxRenewals>2</dl:maxRenewals>
+      <dl:concurrentUserLimit>1</dl:concurrentUserLimit>
+      <dl:waitlist>true</dl:waitlist>
+      <dl:accessMode>download</dl:accessMode>
+      <dl:format>ePub</dl:format>
+      <dl:drmScheme>LCP</dl:drmScheme>
     </dl:DigitalLending>
 
   </extension>
@@ -280,6 +285,9 @@ This extension framework enables ISO 18626 to:
 while maintaining interoperability and predictable behavior.
 
 ## 12. Example XSD for Digital Lending
+
+The illustrative extension namespace is `https://iso.org/iso18626/ext/digital-lending`, consistently used in Sections 3, 7 and 13. The payload root element is `DigitalLending`. This is an example extension schema, not a normative digital lending specification.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
@@ -301,7 +309,7 @@ while maintaining interoperability and predictable behavior.
     <xs:complexType name="DigitalLendingType">
         <xs:sequence>
 
-            <!-- Loan duration (ISO8601) -->
+            <!-- Loan duration (ISO 8601 duration, e.g. P14D) -->
             <xs:element name="loanDuration" type="xs:duration"/>
 
             <!-- Renewable -->
@@ -363,24 +371,18 @@ while maintaining interoperability and predictable behavior.
 </xs:schema>
 ```
 ## 13. Example XML
+
+The following standalone payload conforms to the example XSD in Section 12 and is identical to the payload embedded in the extension container in Section 7.
+
 ```xml
-<dl:DigitalLending xmlns:dl="https://www.illtransactions.org/iso18626/ext/digital-lending">
-
+<dl:DigitalLending xmlns:dl="https://iso.org/iso18626/ext/digital-lending">
   <dl:loanDuration>P14D</dl:loanDuration>
-
   <dl:renewable>true</dl:renewable>
-
   <dl:maxRenewals>2</dl:maxRenewals>
-
   <dl:concurrentUserLimit>1</dl:concurrentUserLimit>
-
   <dl:waitlist>true</dl:waitlist>
-
   <dl:accessMode>download</dl:accessMode>
-
   <dl:format>ePub</dl:format>
-
   <dl:drmScheme>LCP</dl:drmScheme>
-
 </dl:DigitalLending>
 ```
