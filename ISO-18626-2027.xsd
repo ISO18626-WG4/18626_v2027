@@ -581,9 +581,8 @@
             type="type_extensionProcessingLevel"
             minOccurs="1"
             maxOccurs="1"/>
-		<xs:element
-            name="extensionVersion"
-            type="xs:string"/>
+		<xs:element name="extensionVersion"
+    		type="type_extensionVersion"/>
         <xs:any
             namespace="##other"
             processContents="skip"
@@ -635,7 +634,13 @@
 		</xs:restriction>
 	</xs:simpleType>
 
-	<xs:simpleType name="type_extensionProcessingLevel">
+	<xs:simpleType name="type_extensionVersion">
+    	<xs:restriction base="xs:token">
+        	<xs:minLength value="1"/>
+    	</xs:restriction>
+	</xs:simpleType>
+	 
+	 <xs:simpleType name="type_extensionProcessingLevel">
         <xs:restriction base="xs:string">
              <xs:enumeration value="ignore"/>
              <xs:enumeration value="bestEffort"/>
