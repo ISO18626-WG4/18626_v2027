@@ -8,28 +8,31 @@ Presentation:
 
 # FinancialInfo Extension (Draft)
 
-This document defines a proposed `financialInfo` extension for ISO 18626 to support structured, interoperable handling of fees, billing, and payment workflows (e.g., IFM).
+This document builds on the committee's financial scenarios, including no-charge supply, fee-based supply, cancellations, consortial billing, invoicing, prepayment, post-fulfillment payment, multiple charges, taxes and currency differences. SHALL, SHOULD and MAY identify proposed normative requirements.
 
----
+## 1. Purpose and scope
 
-## 1. Purpose
+Financial information supports the exchange of assessed charges, invoices, payments, reductions and financial resolution information between resource-sharing agencies. Its purpose is to enable interoperability between resource-sharing systems, not to replace accounting systems, execute payments, or prescribe financial accounting practices.
 
-The `financialInfo` extension enables systems to:
+The `financialInfo` structure is part of the core ISO 18626 message, in the existing core namespace. It is optional within individual transactions. Networks using reciprocal lending, fixed agreements or entirely external billing MAY conduct transactions without transmitting financial information. The absence of `financialInfo` does not establish that the service is free of charge or that costs have been paid. 
 
-- Communicate charges and fees associated with a request  
-- Indicate payment methods and expectations  
-- Support Interlibrary Loan Fee Management (IFM) and other settlement models  
-- Track payment status independently from request lifecycle  
+## 2. Definitions and actors
 
----
+| Term | Meaning |
+|---|---|
+| Financial responsibility | Responsibility for the financial obligation associated with a resource-sharing transaction. |
+| Maximum cost | The requesting agency's initial authorization for the total cost of fulfillment. |
+| Financial condition | A proposed economic term requiring agreement, as defined by the conditional negotiation framework. |
+| Assessed charge | A monetary obligation communicated by the supplying agency in accordance with applicable authorization or established terms. |
+| Line item | An individually identifiable assessed charge within a financial transaction. |
+| Invoice | A billing record that may relate to one or more charges and one or more resource-sharing transactions. |
+| Payment | Funds or an applicable means of settlement reported in relation to an obligation. |
+| Adjustment | A supplier-originated reduction to a previously assessed charge. |
+| Financial closure | The end of financial tracking within the ISO 18626 transaction. This does not necessarily indicate payment. |
 
-## 2. Namespace
+The supplying agency is authoritative for its assessed charges, invoices, adjustments, and settlement verification. The requesting agency may communicate payment information and references. The responsible paying agency may be a different institution, such as a central resource-sharing office, vendor or consortium. Identifying such an agency does not itself establish its consent or financial authority.
 
-Part of ISO18626 Core Messages
-
-<<to be filled in>>
-
----
+A broker MAY relay financial information but SHALL NOT originate a financial obligation, acceptance, adjustment or settlement assertion on behalf of another agency. A broker acting in its own capacity is distinct from a broker acting as an intermediary.
 
 ## 3. Core Structure
 
