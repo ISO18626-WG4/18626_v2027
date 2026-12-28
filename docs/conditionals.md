@@ -298,11 +298,13 @@ An acceptance above the original maximum authorizes the specific accepted terms,
 | Element | Occurence | Notes |
 |---|---|---|
 | `conditionSetId` | Mandatory, non-repeatable. | Non-blank. |
-| `previousConditionSetId` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Required for a counterproposal or replacement linked to the preceding offer. |
-| `proposalExpiresAt` | Mandatory, non-repeatable. | Required UTC date/time for each proposal or counterproposal. |
-| `lendingConditions` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Contains one or more `loanCondition` elements using the open-code vocabulary when present. |
-| `financialConditions` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Contains one or more proposed financial terms when present; cost categories use the open `costType` vocabulary described in Section 6.2.1. |
-| `extensions` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Existing `type_extensions`; last element. |
+| `previousConditionSetId` | Optional, non-repeatable | Mandatory for counterproposals; omitted from initial proposals. |
+| `proposalExpiresAt` | Mandatory, non-repeatable. | UTC date/time using Z. |
+| `lendingConditions` | Optional, non-repeatable | Contains one or more loanCondition elements. |
+| `financialConditions` | Optional, non-repeatable. | Contains one or more financialCondition elements. |
+| `extensions` | Optional, non-repeatable | Contains one or more extensions; appears last. |
+
+At least one of lendingConditions, financialConditions or extensions SHALL be present.
 
 The `conditionInfo` structure is available in `request`, `supplyingAgencyMessage` and `requestingAgencyMessage`. In each agency message, an optional, mutually exclusive choice permits either a complete `conditionInfo` or a direct `conditionSetId` element identifying the proposal to which the decision applies, or neither. The initial `request` permits only optional `conditionInfo`. The global `conditionSetId` element uses `type_conditionSetId` and is reused within `conditionInfo` and directly in both agency messages. Its value SHALL be non-blank. There is no separate response wrapper. An empty `conditionInfo` or blank `conditionSetId` SHALL NOT be sent as a substitute for omission. Rules in Section 7 establish when the optional schema elements are required or prohibited for particular message semantics. The message-level `extensions` remains last, and the condition-level extension point must not authorize modification of the core fields.
 
@@ -313,6 +315,7 @@ Initial conditions stating a requester's standing requirements may continue to u
 The following elements have been removed from the standard in favor of the new conditional workflow.
 
 | Section | Element | Notes |
+|---|---|---|
 | serviceInfo| loanCondition | use conditionInfo/lendingConditions/LoanCondition for each condition|
 | retryInfo| loanCondition | use conditionInfo/lendingConditions/LoanCondition for each condition |
 | retryInfo| offeredCosts | use conditionInfo/financialConditions/financialCondition/CostType for each condition |
