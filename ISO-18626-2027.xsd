@@ -350,10 +350,9 @@
 				<xs:element ref="deliveryMethod" minOccurs="0" /> 
 				<xs:element ref="address" minOccurs="0"/>
 				<xs:element name="sentToPatron" type="type_yesNo" minOccurs="0"/>
-				<xs:element ref="loanCondition" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="itemFormat" minOccurs="0"/>
 				<xs:element name="serviceType" type="type_serviceType" minOccurs="0"/>
-				<xs:element name="deliveryCosts" type="type_costs" minOccurs="0" maxOccurs="unbounded"/>
+				<!-- <xs:element name="deliveryCosts" type="type_costs" minOccurs="0" maxOccurs="unbounded"/> Defer until financial review-->
 				<xs:element ref="paymentMethod" minOccurs="0"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
@@ -517,7 +516,6 @@
 	<xs:element name="retryInfo">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element ref="loanCondition" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="edition" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="itemFormat" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="volume" minOccurs="0" maxOccurs="unbounded"/>
@@ -525,7 +523,6 @@
 				<xs:element ref="serviceLevel" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="deliveryMethod" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="courierName" minOccurs="0" maxOccurs="unbounded"/>
-				<xs:element name="offeredCosts" type="type_costs" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="paymentMethod" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element name="retryBefore" type="type_utcDateTime" minOccurs="0"/>
 				<xs:element name="retryAfter" type="type_utcDateTime" minOccurs="0"/>
@@ -546,8 +543,7 @@
 				<xs:element name="needBeforeDate" type="type_utcDateTime" minOccurs="0"/>
 				<xs:element name="copyrightCompliance" type="type_schemeValuePair" minOccurs="0"/>
 				<xs:element name="anyEdition" type="type_yesNo" minOccurs="0"/> <!-- Deprecated -->
-				<xs:element name="preferredEdition" type="type_preferredEdition" minOccurs="0"/> <!-- Recommended -->
-				<xs:element ref="loanCondition" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="preferredEdition" type="type_preferredEdition" minOccurs="0"/>
 				<xs:element name="startDate" type="type_utcDateTime" minOccurs="0"/>
 				<xs:element name="endDate" type="type_utcDateTime" minOccurs="0"/>
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
