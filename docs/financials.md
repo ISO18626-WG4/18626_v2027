@@ -488,8 +488,7 @@ If the requester has authorized USD 30.00 through `billingInfo/maximumCosts`, th
 
 The supplier MAY report the USD 25.00 as a single service charge, or itemize it as a USD 15.00 standard service charge and a USD 10.00 priority surcharge using separate line-item identifiers and the same `Service` cost type. Where itemized, the total remains USD 25.00; it is not an additional charge. All monetary amounts are expressed in the transaction currency.
 
-1. Requesting agency — initial request
-The requester requests rush processing and authorizes costs up to USD 30.00.
+**1. Requesting agency — initial request** - The requester requests rush processing and authorizes costs up to USD 30.00.
 ```xml
 <serviceInfo>
     <serviceType>Loan</serviceType>
@@ -504,8 +503,8 @@ The requester requests rush processing and authorizes costs up to USD 30.00.
 </billingInfo>
 ```
 
-2. Supplying agency — financial assessment
-The supplier assesses USD 25.00 for the requested service.
+**2. Supplying agency — financial assessment** - The supplier assesses USD 25.00 for the requested service.
+
 ```xml
 <financialInfo>
     <supplyingAgencyFinancialTransactionId>SUP-FIN-003</supplyingAgencyFinancialTransactionId>
