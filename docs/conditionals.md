@@ -474,7 +474,7 @@ Accepting a proposal does not authorize departure from independent legal, licens
 
 ### 9.1 Post-agreement status reporting and outstanding fulfillment prerequisites
 
-The negotiation of conditions and the reporting of transaction progress are separate concerns. A condition set defines the terms that the agencies must agree to. Once agreement has been established, external prerequisites may still need to be satisfied before the resource can be supplied. Obtaining cultural authorization, copyright clearance or insurance coverage are examples. These external processes do not, by themselves, reopen negotiation or require a dedicated core transaction status.
+Negotiating conditions and reporting transaction progress are separate concerns. A condition set defines the terms that the agencies must agree to. Once agreement has been established, external prerequisites may still need to be satisfied before the resource can be supplied. Obtaining cultural authorization, copyright clearance or insurance coverage are examples. These external processes do not, by themselves, reopen negotiation or require a dedicated core transaction status.
 
 | Protocol mechanism | Purpose |
 |---|---|
@@ -487,7 +487,29 @@ Once the required conditions have been accepted, the supplier MAY report `WillSu
 
 #### 9.1.1 Illustrative cultural authorization status extension
 
-After a requester accepts a proposal containing `CulturalProtocolsRequired`, the supplier may be able to undertake fulfillment while the relevant cultural authority's authorization is still pending. The existing `extensions` container within `statusInfo` can carry specific progress information without conflating it with the original binding cultural-protocol extension in `conditionInfo`.
+After a requester accepts a proposal containing `CulturalProtocolsRequired`, the supplier or requester may be able to seek the relevant cultural authority's authorization while fulfillment is still pending. The existing `extensions` container within `statusInfo` can carry specific progress information without conflating it with the original binding cultural-protocol extension in `conditionInfo`. 
+
+Where an accepted condition requires authorization from an external authority, the requesting agency MAY communicate receipt of that authorization using the existing Notification action. Authorization identifiers, project identifiers, and other supporting information MAY be communicated through the extension framework. Such notification does not constitute a new condition proposal or modification of an accepted condition set. The supplying agency remains responsible for determining whether the authorization satisfies the agreed requirements before proceeding with fulfillment.
+
+```xml
+        <action>Notification</action>
+
+        <note>Required Cultural Authorization Has Been Obtained.</note>
+
+        <extensions>
+            <extension>
+                <processingLevel>mustUnderstand</processingLevel>
+                <extensionVersion>1.0</extensionVersion>
+                <lc:culturalAuthorizationStatus
+                    xmlns:lc="https://example.org/illustrative/local-contexts-extension">
+                    <lc:projectIdentifier>00000000-0000-4000-8000-000000000001</lc:projectIdentifier>
+                    <lc:authorizationStatus>Granted</lc:authorizationStatus>
+                    <lc:authorizationReference>DEMO-AUTH-001</lc:authorizationReference>
+                </lc:culturalAuthorizationStatus>
+            </extension>
+        </extensions>
+
+```
 
 The following hypothetical extension uses the same reserved namespace and fictional project identifier as Section 8.2. It conveys a pending external authorization as supplementary progress information; it is not a request for cultural authorization, proof of authorization, or an implementation specification endorsed by Local Contexts.
 
@@ -525,7 +547,7 @@ The supplier responds in a `supplyingAgencyMessage` using the existing `reasonFo
 
 The response includes the current `statusInfo` and, when applicable and permitted, updated authorization progress. An update to the external progress information is not necessarily a change to the core transaction status; the existing rules for `lastChange` continue to apply. The supplier may also send a spontaneous status update under the existing message rules. A status inquiry or response does not constitute acceptance, authorization, a new proposal, or an extension of any proposal deadline.
 
-In this example `bestEffort` is appropriate only because the pending authorization report supplements the already understood commitment and binding terms. If a receiver must understand the extension to interpret or act safely on the message, it SHALL use `mustUnderstand`; an advisory extension SHALL NOT hide a binding condition or change the core status semantics. Regardless of the processing level of a progress extension, the supplying agency retains its independent responsibility to ensure authorization before supply. An extension reporting progress SHALL NOT alter the accepted condition set, communicate a new condition, or waive an applicable cultural requirement. Extensions and subsequent status updates SHALL respect the applicable cultural authority's disclosure rules.
+In this example, `bestEffort` is appropriate only because the pending authorization report supplements the already understood commitment and binding terms. If a receiver must understand the extension to interpret or act safely on the message, it SHALL use `mustUnderstand`; an advisory extension SHALL NOT hide a binding condition or change the core status semantics. Regardless of a progress extension's processing level, the supplying agency retains its independent responsibility to ensure authorization before supply. An extension reporting progress SHALL NOT alter the accepted condition set, communicate a new condition, or waive an applicable cultural requirement. Extensions and subsequent status updates SHALL respect the applicable cultural authority's disclosure rules.
 
 This pattern may be reused for other independently governed fulfillment prerequisites without adding specialized transaction states or actions to the standard.
 
@@ -535,7 +557,7 @@ The following are XML fragments, not complete protocol messages. They use a defa
 
 ### 10.1 Supplier proposal (USD 30.00)
 
-The requester originally authorizes a maximum of USD 25.01. The supplier proposes library-only use, no renewal and a charge of USD 30.00.
+The requester originally authorized a maximum of USD 25.01. The supplier proposes library-only use, no renewal, and a charge of USD 30.00.
 
 ```xml
 <conditionInfo xmlns="http://illtransactions.org/2013/iso18626">
@@ -567,7 +589,7 @@ The supplying agency reports `ConditionsPending`. The message confirmation only 
 | Supplier | Agreed set recorded; supplier commits to fulfillment. | `WillSupply` |
 | Supplier | Fulfillment with accepted restrictions. | Existing fulfillment status, e.g. `Loaned`. |
 
-The agreement is USD 30.00 and both lending restrictions. Later assessment and settlement are separate financial events.
+The agreement is USD 30.00 and includes both lending restrictions. Later assessment and settlement are separate financial events.
 
 ### 10.3 Rejection
 
@@ -591,7 +613,7 @@ The transaction with that supplier ends; the requester may proceed to another su
 
 ### 10.4 Counterproposal
 
-In a third, mutually exclusive path, the requester is willing to comply with both lending restrictions but proposes USD 25.01 instead of USD 30.00. The requester sends action `CounterProposal` together with a complete replacement set:
+In a third, mutually exclusive path, the requester agrees to both lending restrictions but proposes USD 25.01 instead of USD 30.00. The requester sends action `CounterProposal` together with a complete replacement set:
 
 ```xml
 <conditionInfo xmlns="http://illtransactions.org/2013/iso18626">
@@ -620,7 +642,7 @@ After recognizing the counterproposal, the supplier reports `CounterConditionsPe
 <conditionSetId xmlns="http://illtransactions.org/2013/iso18626">TXN-123456-002</conditionSetId>
 ```
 
-The accepted charge is USD 25.01 and the restrictions remain unchanged. `TXN-123456-001` cannot subsequently be accepted. Alternatively, the supplier may issue `TXN-123456-003` referring to `TXN-123456-002`, restore `ConditionsPending`, and await the requester decision. No new resource-sharing request identifier is needed.
+The accepted charge is USD 25.01, and the restrictions remain unchanged. `TXN-123456-001` cannot be accepted subsequently. Alternatively, the supplier may issue `TXN-123456-003` referring to `TXN-123456-002`, restore `ConditionsPending`, and await the requester's decision. No new resource-sharing request identifier is needed.
 
 ### 10.5 Expiration and replay
 
@@ -648,11 +670,11 @@ A delayed duplicate of an earlier valid acceptance SHALL be correlated with the 
 
 ### 10.6 Unconditional loan within a reciprocal resource-sharing group
 
-Two institutions participate in a self-contained reciprocal lending group with established delivery and loan practices and no lending conditions or additional charges between them. The item is available for ordinary loan. Neither agency needs to seek a new agreement. Absence of a maximum cost in this example is not a general indication of zero price; the no-charge arrangement is established by the group's agreement.
+Two institutions participate in a self-contained reciprocal lending group with established delivery and loan practices and no lending conditions or additional charges between them. The item is available for an ordinary loan. Neither agency needs to seek a new agreement. The absence of a maximum cost in this example does not indicate a zero price; the no-charge arrangement is established by the group's agreement.
 
 Two ordinary (unconditional) transaction flows are supported. Each confirmation acknowledges the preceding protocol message, not a conditional agreement.
 
-**Flow 1 — with ExpectToSupply:** after the request and its confirmation, the supplier sends an `ExpectToSupply` message using `RequestResponse` if this is its first supplying-agency response. The requester acknowledges that message. When evaluation is complete, the supplier sends `WillSupply` with `StatusChange`, followed by the requester confirmation. The remaining loan, receipt, return and completion messages follow the same sequence as in Flow 2. This adds two messages to the twelve-message sequence below; no conditional negotiation structures are required.
+**Flow 1 — with ExpectToSupply:** after the request and its confirmation, the supplier sends an `ExpectToSupply` message using `RequestResponse` if this is its first supplying-agency response. The requester acknowledges that message. When evaluation is complete, the supplier sends `WillSupply` with `StatusChange`, followed by the requester confirmation. The remaining loan, receipt, return, and completion messages follow the same sequence as in Flow 2. This adds two messages to the twelve-message sequence below; no conditional negotiation structures are required.
 
 **Flow 2 — direct WillSupply without ExpectToSupply:** the supplier commits in its first supplying-agency response, using `RequestResponse`. The following twelve-message sequence and complete XML examples illustrate this flow.
 
@@ -774,34 +796,7 @@ Condition negotiations SHALL remain isolated to the respective supplier transact
 
 ## 12. Validation and error handling
 
-The proposed XSD enforces permitted placement, number of occurrences, data types, and closed enumerations. The application SHALL validate context and state-dependent rules in addition to XSD structure. Extension validation follows the independent structural, payload and processing layers in `extensions.md`.
-
-The following illustrate conditions to account for in the later consolidated error revision; they are not assigned final error codes here.
-
-| Case | Required outcome |
-|---|---|
-| Ordinary request or agency message without conditional structures | Accept as an ordinary message if otherwise valid; lack of conditions is not an error. |
-| Conditional action or new proposal notification lacking its required structured data | Reject the invalid action or proposal; do not infer acceptance. |
-| Empty conditional structure | Reject the invalid proposal or response; omit the structure in ordinary messages instead. |
-| Unfamiliar open-code `loanCondition` | A syntactically valid code is not automatically a structural validation failure. Resolve the code and applicable scheme; do not accept an obligation you cannot understand or honor. |
-| Unfamiliar open-code `costType` | Not automatically a structural validation failure; determine the code and scheme semantics. Do not accept an obligation that cannot be understood or honored. |
-| Financial-transaction-only cost category used as a proposed condition | Reject as contextually inappropriate; do not treat the assessment as a negotiable fulfillment condition. |
-| Insurance coverage amount treated as an assessed charge | Invalid interpretation; keep coverage and premium/charge semantics distinct. |
-| Missing or non-blank-invalid proposal ID, invalid date, malformed condition syntax | Reject invalid message or proposal as appropriate to the validation layer. |
-| Proposal or counterproposal missing its expiry date/time | Reject invalid proposal. |
-| Currently outstanding unresolved proposal expires | Supplier reports `Unfilled` with reason `ConditionsExpired`; no dependent fulfillment or late decision is permitted. |
-| Superseded or accepted proposal reaches its former deadline | No change to the active negotiation or agreement. |
-| Decision references an unknown, superseded or expired proposal | Do not establish a new agreement; report the failure. |
-| Reuse of proposal ID with altered content | Detect conflict; do not apply altered terms. |
-| Counterproposal missing prior ID, or incomplete/referencing wrong set | Do not replace current proposal. |
-| Unauthorized proposal, acceptance, rejection or modification | Reject unauthorized action. |
-| Acceptance originated by a broker acting only as intermediary | Reject the acceptance; do not establish an agreement or authorize dependent fulfillment. A broker may relay an acceptance demonstrably issued by the agency assuming the obligations. |
-| Understood but unacceptable conditions | Business rejection or legitimate counterproposal; not inherently a protocol error. |
-| Unsupported mandatory extension | Apply extension processing/error rules; do not accept the condition set. |
-| Duplicate decision | Maintain recorded disposition; no duplicate side effects. |
-| Attempt to commit to fulfillment with unresolved mandatory terms | Do not commit or fulfill; report according to applicable error model. |
-
-Specific error types, codes, severity, correlation and diagnostic structures are deferred to the error-handling revision. Existing confirmations SHALL be used as required by the core protocol, without treating them as business acceptance.
+The proposed XSD enforces permitted placement, number of occurrences, data types, and closed enumerations. The application SHALL validate context and state-dependent rules in addition to XSD structure. 
 
 ## 13. Implementation guidance (informative)
 
@@ -812,63 +807,3 @@ Specific error types, codes, severity, correlation and diagnostic structures are
 - Preserve the accepted terms in processing views, notices, handling instructions or patron-facing restrictions where authorized.
 - Display the expiry of the currently outstanding proposal and replace it when a valid new generation supersedes it. Do not implement a protocol-wide negotiation timer. Report `Unfilled` on expiry of the unresolved outstanding set; distinguish this from ordinary cancellation.
 - Preserve a local audit trail of proposals, decisions, revisions and relevant authorization; do not retain or disclose unnecessary sensitive details.
-
-## 14. Proposed XSD work and regression coverage
-
-| Schema area | Proposed change |
-|---|---|
-| `type_status` | Add both conditional pending statuses. |
-| `type_action` | Add the four requester negotiation actions. |
-| `type_reasonForMessage` | Retain the six existing codes; add the four supplier negotiation reasons. |
-| `reasonUnfilled` vocabulary | Define reasons for conditional rejection and `ConditionsExpired`, required when the outstanding unresolved proposal expires. |
-| `conditionInfo` | Add optional proposal structure to the initial request and both agency message types, with identifiers, exactly one required UTC expiry date/time when present, category containers and `type_extensions`. |
-| `conditionSetId` | Declare a global, non-blank proposal identifier using `type_conditionSetId`; reuse it within `conditionInfo` and directly in both agency messages. In agency messages, use an optional choice between the direct identifier and `conditionInfo`. The enclosing action or reason for message conveys the decision. |
-| Lending condition types | Retain the existing open-code `loanCondition` datatype and scheme mechanism throughout the XSD. Standardize additional vocabulary through code-list review; use extensions for structured obligations beyond the element semantics. |
-| Financial condition types | Provide direct financial condition representation using the open-code `costType` vocabulary and contextual semantic rules; coordinate monetary datatypes, coverage, tax and rate semantics with the financial revision. Lost-book and damage costs are not conditional values. |
-| Existing fulfillment and confirmations | Preserve existing structures unless separately justified. |
-
-Tests should cover complete ordinary fulfillment both with optional ExpectToSupply and without ExpectToSupply, conditional negotiation through all three entry paths, including discovery of new terms after initial WillSupply before fulfillment, suspension of fulfillment pending agreement, prohibition on reopening accepted terms and retroactive imposition of conditions, ordinary WillSupply without a return to negotiation, absence of any dependency on ExpectToSupply, reciprocal-network transactions, existing non-negotiated restrictions, omitted condition structures, empty condition structures rejected, conditional actions missing required data rejected, direct conditional fulfillment, acceptance, rejection, multiple rounds of counterproposals without an overall timer, missing expiry rejected, expiry of the outstanding supplier or requester proposal resulting in `Unfilled`, no effect from expiry of an accepted or superseded set, revised deadlines, duplicate deliveries and decisions, stale responses, unknown IDs, changed content under an existing ID, invalid message syntax, unknown/invalid mandatory extensions, advisory extensions, broker preservation, rejection of broker-originated acceptance on another agency’s behalf, successful forwarding of an institution-issued acceptance, and acceptance by a broker acting in its own capacity. Include structural acceptance of well-formed unfamiliar open-code loan conditions and cost types without automatic business acceptance, rejection of malformed code syntax, preservation of scheme identity through fulfillment and brokers, rejection of financial-transaction-only categories in a proposal, and erroneous aggregation of coverage into payable charges. Cultural-protocol cases should distinguish requester-obtained, supplier-obtained and pre-existing authorization, a project identifier without authorization, invalid or out-of-scope evidence, and refusal of required authorization; no dependent supply may occur without the applicable authorization. Also test a post-agreement `WillSupply` status with supplementary external prerequisite progress, a `StatusRequest` and `StatusRequestResponse` while the core status is unchanged, denial of the prerequisite resulting in `Unfilled`, appropriate processing-level selection, and prevention of premature fulfillment or alteration of the agreed condition set through a status extension. Also test initial requester proposals, sequential proposal IDs, withdrawal by the issuing agency only, rejection ending negotiation, retry instead of reopening accepted terms, absence of a redundant response wrapper or decision element, direct identifier validation, rejection of simultaneous proposal and direct reference, immediate supplier acceptance without an intermediate state, and ordinary fulfillment correlated through existing transaction identifiers without retransmitting accepted conditions. Test concurrent acceptance and withdrawal with supplier-authoritative ordering, proposer attempts to revise a set under review, and recall/ordinary return when physical material ships despite effective withdrawal. Test all four proposed outcomes of an initial requester proposal, withdrawal requiring retry, and broker relay-only authority for every negotiation decision. All complete examples should be validated when the revised XSD is available; state and authorization checks require application-level tests.
-
-## 15. Decisions recorded and matters for review
-
-### Agreed direction
-
-- Core negotiation capability with `ConditionsPending` and `CounterConditionsPending`; optional in individual ordinary transactions, with no additional workflow required where no new agreement is needed.
-- Do not use `ExpectToSupply` as the negotiation state. Support three negotiation entry paths: after `ExpectToSupply`, after an initial `WillSupply` before fulfillment when previously unidentified terms require a first agreement, and directly after `RequestReceived`. An accepted condition set cannot be reopened.
-- Accept or reject complete sets; support bilateral counterproposals.
-- Mandatory proposal expiration date/time for every proposal and counterproposal; expiry of the unresolved outstanding set requires supplier status `Unfilled` with `ConditionsExpired`. Successive counterproposals are permitted without an overall negotiation timer or a maximum number of generations.
-- Separate lending conditions and financial conditions; keep `financialInfo` for subsequent financial transactions. Use open-code `loanCondition` and `costType` vocabularies; extend code schemes for additional classifications, and use extensions for structured obligations beyond existing element semantics. Lost-book and damage costs belong to financial transactions, not conditional negotiation.
-- Preserve agreed terms in fulfillment and extension data through brokers. A broker SHALL NOT originate acceptance, rejection, counterproposal or withdrawal on behalf of another agency; institutional decisions may be relayed with provenance preserved. Broker routing decisions are not agency negotiation decisions.
-- Add the open-code candidate `CulturalProtocolsRequired` as the core signal for cultural obligations. Support specialized condition extensions, including differing community-defined Indigenous protocol vocabularies; Local Contexts is an illustrative integration candidate, not a prescribed or endorsed implementation. Either agency may pursue cultural authorization, including requester-initiated authorization using an applicable project identifier. The supplier is responsible for ensuring that required authorization is in place before fulfillment; conditional acceptance is not such authorization.
-
-- Use existing `statusInfo`, `StatusRequest` and `StatusRequestResponse` for post-agreement progress reporting, including section-level extensions for independent prerequisites. Do not create new cultural authorization-specific transaction states or actions. A legitimate supplier commitment may precede completion of external prerequisites, but dependent fulfillment must not occur before they are satisfied (Section 9.1).
-
-- Allow an initial requester proposal in `request`; use sequential transactionID-00x condition set identifiers. Retain the four symmetrical negotiation actions/reasons, with a direct `conditionSetId` element and no redundant response wrapper or decision element.
-- Rejection ends negotiation; a counterproposal ends only the preceding proposal. Withdrawal is available only to the issuer of its outstanding proposal. Accepted condition sets cannot be renegotiated; changed terms require a retry.
-- The intermediate `CounterConditionsPending` notification is optional on immediate acceptance.
-- **Expiration and concurrency (resolved):** Only the latest outstanding valid proposal governs expiry; the issuing agency cannot revise its proposal during review. A recipient may counterpropose, creating a new complete set and expiry. The supplying agency is authoritative for the effective ordering and outcome of concurrent events, with one terminal disposition per set. If withdrawal takes effect before acceptance, no fulfillment is authorized; if physical material has nevertheless shipped, use the existing `Recalled` status and ordinary return workflow. Failure to return may result in applicable replacement charges; no special conditional recall state or action is needed.
-
-- **Withdrawal (resolved):** withdrawal terminates negotiation, reports `Unfilled` before dispatch and requires a retry for a further attempt. The post-dispatch recall case remains governed by Section 5.2.
-- **Identifiers and decision references (resolved):** use `requestingAgencyRequestId` as the sequential proposal identifier prefix, scoped to the supplier transaction. Define one global `conditionSetId` element, reused in proposals and directly in agency messages for acceptance, rejection and withdrawal. The direct element and `conditionInfo` are mutually exclusive at the agency message level; omit both for ordinary fulfillment.
-- **Initial requester proposals (resolved):** use the four reason/status combinations in Section 7.1; `CounterConditionsPending` includes an initial requester proposal awaiting a decision.
-- **Loan conditions (working-draft vocabulary review):** omit the proposed no-relending code and narrower reproduction codes. Retain the existing `NoReproduction` code. Retain handling and transportation additions, including protective and preservation packaging. Digital-use candidates are strictly for applicable rights-holder terms, especially copyright held by the supplying library or office for archival or manuscript material.
-- **Broker authority (resolved):** the broker relays, but does not originate, all four institutional negotiation decisions.
-- **Fulfillment correlation (resolved):** no separate `agreedConditionSetId` or fulfillment reference is introduced. The accepted set remains associated with the supplier transaction through its existing identifiers; the accepted terms remain binding throughout its lifecycle. Revisit an explicit reference only if a later financial or broker workstream establishes a concrete interoperability requirement.
-
-### Remaining implementation details and cross-phase work
-
-1. Final vocabulary definitions, including the proposed `NoRenewal` value and suitably scoped digital-use terms; coordinate copyright-related use conditions with ebook lending. Financial cost definitions, maximums, coverage/rate/tax semantics and migration from current financial fields are coordinated with Financial Tags.
-2. Non-fulfillment reason vocabulary for withdrawal and other error semantics in Improved Error States.
-3. Evidence and provenance mechanisms for verifying relayed institutional negotiation decisions in Broker and Network-to-Network. The relay-only authority rule is agreed and not open.
-
-These questions are intentionally visible for review. The examples and proposed syntax should be revised as decisions are made rather than being treated as adopted XSD.
-
-## 16. Design sources
-
-- Allen Jones, *Functional Specification: Conditional Interlibrary Loan Transactions using ISO18626:2017*, 30 July 2025 (provided working document; historical rationale).
-- *Conditionals (2).docx*, accepted and declined scenario mockups (provided working document).
-- WG4 design discussion and decisions communicated during this review.
-- [Current extension framework](https://github.com/ISO18626-WG4/18626_v2027/blob/2--extensions/docs/extensions.md).
-- [Baseline XSD on the extensions branch](https://github.com/ISO18626-WG4/18626_v2027/blob/2--extensions/ISO-18626-2027.xsd).
-- ISO 18626:2021, Annex B (existing LoanCondition names), and the [ISO 18626:2021 open-code registry](https://illtransactions.org/opencode/2021/).
-- [Local Contexts: About the Labels](https://localcontexts.org/labels/about-the-labels/), [Working with Labels](https://localcontexts.org/support/working-with-labels/), [API implementation guide](https://localcontexts.org/support/api-guide/v2/) and [Service Provider Implementation Guide](https://localcontexts.org/wp-content/uploads/2025/02/Integration-Partner-Guide.pdf).
