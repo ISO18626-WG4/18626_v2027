@@ -14,7 +14,9 @@ This document builds on the committee's financial scenarios, including no-charge
 
 Financial information supports the exchange of assessed charges, invoices, payments, reductions and financial resolution information between resource-sharing agencies. Its purpose is to enable interoperability between resource-sharing systems, not to replace accounting systems, execute payments, or prescribe financial accounting practices.
 
-The `financialInfo` structure is part of the core ISO 18626 message, in the existing core namespace. It is optional within individual transactions. Networks using reciprocal lending, fixed agreements or entirely external billing MAY conduct transactions without transmitting financial information. The absence of `financialInfo` does not establish that the service is free of charge or that costs have been paid. 
+Financial information is an optional capability defined within the core ISO 18626 protocol. Implementations are not required to support financial information to conduct ordinary resource-sharing transactions. Implementations supporting this capability SHALL conform to the applicable syntax and processing requirements. An implementation that does not support financial information SHALL NOT silently disregard financial information where doing so could result in an unauthorized financial obligation or an incorrect transaction outcome.
+
+Networks using reciprocal lending, fixed agreements or entirely external billing MAY conduct transactions without transmitting financial information. The absence of `financialInfo` does not establish that the service is free of charge or that costs have been paid. 
 
 ## 2. Definitions and actors
 
