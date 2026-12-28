@@ -171,7 +171,7 @@ Cost categories use the open-code model. Existing standardized code values shoul
 | `VAT` | Value-added tax, if separately identified; proposed code. |
 | `PageOverageFee` | Assessment for pages exceeding an included allowance; proposed code. |
 
-The existing `InsuranceCoverage` value expresses the amount of coverage required, not a premium or assessed charge, and must not be added to payable totals. It may occur as a financial condition. Final spelling and mapping of `Service` versus the earlier draft's `serviceFee`, and capitalization of proposed cost codes, SHALL be reconciled with `conditionals.md` before the XSD and code-list changes are finalized.
+The existing `InsuranceCoverage` value expresses the amount of coverage required, not a premium or assessed charge, and must not be added to payable totals. It may occur as a financial condition. Use the existing `Service` cost type for service charges, including priority processing charges. The requested service level is communicated through the existing `serviceLevel` element, not through a separate cost type. The earlier `serviceFee` examples in `conditionals.md` SHALL be reconciled to `Service`; capitalization and mapping of the other proposed cost codes remain subject to code-list review before the XSD is finalized.
 
 Tax and fee components may be reported separately. An amount already included in a charge SHALL NOT be counted again as a separate charge. The supplier communicates actual assessed amounts for taxes and variable charges, including page overage; the receiving agency is not required to apply tax rates, reconstruct discounts or derive the assessment. Additional calculation details, if required by an agreed network, may use extensions. Lost, damaged, repair and replacement charges are deferred.
 
@@ -464,7 +464,7 @@ The supplier's confirmation of message receipt does not confirm payment. A later
 
 ### 11.5 Payment after fulfillment and partial payment
 
-The supplier completes the fulfillment workflow while the assessed financial obligation remains outstanding. An external payment of USD 20.00 against an assessed USD 35.00 is verified. Relevant payment and invoice/charge status updates are communicated; the overall financial status is `PartiallySettled`. A subsequent verified payment or other resolution may close the obligation. There is no installment agreement.
+The supplier completes the fulfillment workflow while the assessed financial obligation remains outstanding. An external payment of USD 20.00 against an assessed USD 35.00 is verified. The supplier communicates relevant payment and invoice/charge status updates; the overall financial status is `PartiallySettled`. A subsequent verified payment or other resolution may close the obligation. There is no installment agreement.
 
 ### 11.6 Waiver or write-off
 
@@ -479,6 +479,49 @@ Resupply of incorrect material does not independently authorize duplicate charge
 ### 11.8 Consortial settlement and taxes
 
 For a network clearing service, assessed charges may include separate service, shipping and tax line items in one currency. The supplier reports the charges as assessed, and an applicable account, voucher, IFM or other payment/settlement reference may be reported when available. The transaction can be settled when verified, or closed externally where the network handles subsequent accounting. The requesting agency need not reproduce tax or currency calculations.
+
+### 11.9 Priority service and service charges
+
+A requesting agency requests priority processing using the existing `serviceInfo/serviceLevel` element. The supplier offers the requested service for USD 25.00 rather than its standard service charge of USD 15.00. The priority service level identifies the service requested or supplied; the cost type identifies the nature of the charge. A separate rush or priority cost type is not required.
+
+If the requester has authorized USD 30.00 through `billingInfo/maximumCosts`, the supplier may assess the USD 25.00 charge using the existing `Service` cost type without initiating conditional negotiation solely on the basis of cost. If the requester has authorized only USD 20.00, the supplier SHALL obtain acceptance of the additional financial terms through the conditional negotiation workflow before incurring the dependent fulfillment obligation.
+
+The supplier MAY report the USD 25.00 as a single service charge, or itemize it as a USD 15.00 standard service charge and a USD 10.00 priority surcharge using separate line-item identifiers and the same `Service` cost type. Where itemized, the total remains USD 25.00; it is not an additional charge. All monetary amounts are expressed in the transaction currency.
+
+1. Requesting agency — initial request
+The requester requests rush processing and authorizes costs up to USD 30.00.
+```xml
+<serviceInfo>
+    <serviceType>Loan</serviceType>
+    <serviceLevel>Rush</serviceLevel>
+</serviceInfo>
+
+<billingInfo>
+    <maximumCosts>
+        <currencyCode>USD</currencyCode>
+        <monetaryValue>30.00</monetaryValue>
+    </maximumCosts>
+</billingInfo>
+```
+
+2. Supplying agency — financial assessment
+The supplier assesses USD 25.00 for the requested service.
+```xml
+<financialInfo>
+    <supplyingAgencyFinancialTransactionId>SUP-FIN-003</supplyingAgencyFinancialTransactionId>
+    <currencyCode>USD</currencyCode>
+    <lineItems>
+        <lineItem>
+            <lineItemId>001</lineItemId>
+            <costType>Service</costType>
+            <monetaryValue>25.00</monetaryValue>
+            <chargeStatus>Outstanding</chargeStatus>
+        </lineItem>
+    </lineItems>
+    <totalAmount>25.00</totalAmount>
+    <financialStatus>Outstanding</financialStatus>
+</financialInfo>
+```
 
 ## 12. Extensions and intermediary responsibilities
 
