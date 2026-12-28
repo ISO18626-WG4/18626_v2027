@@ -10,8 +10,27 @@
 	Dependencies: None
 	Change History:
 		Version 2027-1 Dec 2026
-			Extensions
-				Introduction of 18626 Extension Framework, based on NCIP Extensibility Model
+			Extension Framework
+        		Added optional extensions structure to all six message types
+            		Request
+            		RequestConfirmation
+            		SupplyingAgencyMessage
+            		SupplyingAgencyMessageConfirmation
+            		RequestingAgencyMessage
+            		RequestingAgencyMessageConfirmation
+        		Added optional extensions structure to selected headers and data structures.
+        		Added type_extensions to support multiple extensions.
+        		Added type_extension
+            		Added mandatory processingLevel.
+            		Added mandatory extensionVersion.
+            		Added support for a single namespace-qualified payload from outside the ISO 18626 namespace.
+            	Separated core schema validation from extension payload validation using processContents="skip".
+        		Added type_extensionProcessingLevel
+            		ignore
+            		bestEffort
+            		mustUnderstand
+        		Added type_extensionVersion
+           			Restricted version identifiers to non-empty values.
 
 		Version 2021-3 Dec 2025
 	        Corrections to errors in 2021-1 XSD for the sentToPatron (typeYesNo vs. Boolean).
