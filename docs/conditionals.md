@@ -1,7 +1,7 @@
 # ISO 18626 Conditional Negotiation Framework (Draft)
 
 **Target:** ISO 18626:2027  
-**Status:** Working draft v0.16 for WG4 discussion, 27 December 2026  
+**Status:** Working draft v0.16 for WG4 discussion
 **Dependency:** Extension framework in `extensions.md`; subsequent financial and error-handling revisions.  
 **Proposed branch:** `3--conditions`, based on `2--extensions`; the initial pull request targets `2--extensions`, not `main`.
 
