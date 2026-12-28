@@ -5,7 +5,7 @@
 **Dependency:** Extension framework in `extensions.md`; subsequent financial and error-handling revisions.  
 **Proposed branch:** `3--conditions`, based on `2--extensions`; the initial pull request targets `2--extensions`, not `main`.
 
-This document describes the proposed functionality, syntax and use of conditional negotiations between resource-sharing agencies. It is not an adopted standard. The XML fragments illustrate proposed additions to the schema; a revised XSD candidate is under review and has not been committed. Upper-case SHALL, SHOULD and MAY identify proposed normative requirements. Items explicitly marked open are not yet committee decisions.
+This document describes the proposed functionality, syntax, and use of conditional negotiations between resource-sharing agencies. It is not an adopted standard. The XML fragments illustrate proposed additions to the schema; a revised XSD candidate is under review and has not been committed. Upper-case SHALL, SHOULD and MAY identify proposed normative requirements. Items explicitly marked open are not yet committee decisions.
 
 ## 1. Purpose and scope
 
@@ -24,11 +24,11 @@ This is not a general-purpose multi-party contract or invoicing protocol. It doe
 
 ### 1.1 Applicability of conditional negotiation
 
-Conditional negotiation is a core capability of ISO 18626:2027. The use of conditional negotiation in any individual transaction is optional. Core capability defines interoperable syntax and semantics when used; it does not require all messages or all transactions to carry conditional data. Detailed implementation conformance requirements remain a matter for the standard’s conformance provisions.
+Conditional negotiation is a core capability of ISO 18626:2027. Using conditional negotiation in any individual transaction is optional. The core capability defines interoperable syntax and semantics when used; it does not require all messages or transactions to carry conditional data. Detailed implementation conformance requirements remain a matter for the standard’s conformance provisions.
 
 In self-contained resource-sharing groups, reciprocal arrangements, or networks with established lending policies, the agencies may already have agreed the terms of fulfillment. A request may require no additional agreement, including when no lending conditions apply between the parties. Other transactions may carry existing service, delivery, cost or loan restrictions without requiring a new negotiated agreement. These are distinct situations from an outstanding proposal.
 
-Where no additional conditions require agreement, agencies SHALL use the ordinary ISO 18626 request, agency-message and confirmation workflow. They SHALL NOT be required to initiate conditional negotiation, use a conditional pending status, generate a proposal identifier, issue an acceptance of nonexistent conditions, or send empty condition structures. Existing restrictions and obligations still apply where relevant; omission of a condition set does not by itself mean a service is free or unrestricted.
+Where no additional conditions require agreement, agencies SHALL use the ordinary ISO 18626 request, agency-message, and confirmation workflow. They SHALL NOT be required to initiate conditional negotiation, use a conditional pending status, generate a proposal identifier, issue an acceptance of nonexistent conditions, or send empty condition structures. Existing restrictions and obligations still apply where relevant; omitting a condition set does not, by itself, mean a service is free or unrestricted.
 
 Only where fulfillment depends on new agreement is the conditional negotiation mechanism invoked. The parties SHALL then use the structured negotiation semantics defined in this document. A transaction for which no new agreement was initially required may enter conditional negotiation before fulfillment, including after an initial `WillSupply`, if the supplier subsequently identifies terms requiring agreement. The supplier SHALL suspend fulfillment until the necessary agreement is established and SHALL NOT bypass a required agreement merely because negotiation was not initially expected. This provision does not permit reopening an accepted condition set; changed agreed terms require a retry.
 
@@ -56,11 +56,11 @@ A broker SHALL NOT accept conditions on behalf of a requesting or supplying agen
 2. Existing ISO 18626 message types are used; no new top-level message types are proposed.
 3. Negotiation takes place within the same supplier transaction. It is not a retry, new request or new rota entry.
 4. Each proposal is immutable and uniquely identifiable within that transaction, and decisions refer to the exact proposal.
-5. A recipient accepts or rejects an entire condition set. Rejection terminates negotiation. Partial acceptance is not supported. A counterproposal is a new, complete set, not a patch to the preceding proposal. Every proposal, including every counterproposal, has its own mandatory expiration date/time; expiry of the outstanding unresolved proposal ends the supplier transaction as `Unfilled`. There is no protocol-wide or transaction-level negotiation timer.
+5. A recipient accepts or rejects an entire condition set. Rejection terminates negotiation. Partial acceptance is not supported. A counterproposal is a new, complete set, not a patch to the preceding proposal. Every proposal, including every counterproposal, has its own mandatory expiration date/time; expiry of the outstanding unresolved proposal ends the supplier transaction as `Unfilled`. No protocol-wide or transaction-level negotiation timer exists.
 6. Financial conditions describe economic terms of an offer; financial information describes financial transaction events.
-7. The supplying agency remains authoritative for its fulfillment status. An acknowledgement of a protocol message is not an acceptance of its proposed commercial or lending terms.
+7. The supplying agency remains authoritative for its fulfillment status. An acknowledgment of a protocol message is not an acceptance of its proposed commercial or lending terms.
 8. The supplying agency SHALL NOT commit to or perform dependent fulfillment while required conditions remain unresolved.
-9. Accepted condition sets SHALL NOT be renegotiated or modified. A new attempt on changed terms requires the existing retry procedure. Accepted obligations remain associated with the transaction and are carried into fulfillment.
+9. Accepted condition sets SHALL NOT be renegotiated or modified. A new attempt on changed terms requires the existing retry procedure. Accepted obligations remain tied to the transaction and carry through to fulfillment.
 10. Extension-specific taxonomies may be used without replacing the core negotiation mechanism.
 11. Facilitating a transaction does not confer authority to bind another institution. Acceptance is the decision of the agency assuming the obligations; brokers may relay, but SHALL NOT originate acceptance on behalf of that agency.
 
@@ -81,11 +81,11 @@ Non-conditional requests continue to use the existing workflow. Conditional nego
 
 `ConditionsPending` and `CounterConditionsPending` are proposed additions to the existing closed status code list. They identify the party whose response is outstanding, not the number of negotiation rounds.
 
-`ExpectToSupply` SHALL NOT be redefined to mean that acceptance of conditions is outstanding. It is not a required predecessor of either conditional status. A supplier may issue a proposal directly following receipt of a request, for example when its collection policy determines the applicable terms.
+`ExpectToSupply` SHALL NOT be redefined to mean that acceptance of conditions is outstanding. It is not a required predecessor of either conditional status. A supplier may issue a proposal directly after receiving a request, for example when its collection policy determines the applicable terms.
 
 ### 4.2 Illustrative transitions — three entry paths
 
-A supplier may use the optional `ExpectToSupply` status during evaluation, or omit it entirely. The following three entry paths use the same conditional negotiation semantics and differ only in when the need for a new agreement is identified. `ExpectToSupply` is not a prerequisite of either `ConditionsPending` or `WillSupply`.
+A supplier may use the optional `ExpectToSupply` status during evaluation, or omit it entirely. The following three entry paths use the same conditional negotiation semantics and differ only in when they identify the need for a new agreement. `ExpectToSupply` is not a prerequisite of either `ConditionsPending` or `WillSupply`.
 
 #### 4.2.1 Flow 1 — Supplier uses ExpectToSupply
 
@@ -115,7 +115,7 @@ flowchart TD
     B -->|"No new agreement required and prerequisites satisfied"| G["Existing fulfillment workflow"]
     C -->|"Requester accepts and supplier commits"| E["WillSupply"]
     C -->|"Requester counterproposes and supplier needs time"| D["CounterConditionsPending"]
-    C -->|"Requester counterproposes and supplier immediately accepts and commits"| E
+    C -->|"Requester counterproposes, and supplier immediately accepts and commits"| E
     D -->|"Supplier counterproposes"| C
     D -->|"Supplier accepts and commits"| E
     C -->|"Requester rejects or proposal expires"| F["Unfilled"]
@@ -123,7 +123,7 @@ flowchart TD
     E -->|"Fulfillment prerequisites satisfied"| G
 ```
 
-A supplier may have reported `WillSupply` before identifying a requirement for a new agreement (for example, special handling requirements discovered when retrieving an item). Where no condition set has previously been accepted and fulfillment has not begun, the supplier SHALL enter `ConditionsPending` when issuing the newly required proposal and SHALL suspend fulfillment until the conditions have been accepted and all applicable prerequisites satisfied. The supplier reports `WillSupply` again when it is able to commit on the agreed terms. This path is not a means of renegotiating an accepted set, which remains immutable, or imposing new conditions retroactively after fulfillment. Changed accepted terms require a retry.
+A supplier may have reported `WillSupply` before identifying a requirement for a new agreement (for example, special handling requirements discovered when retrieving an item). Where no condition set has previously been accepted, and fulfillment has not begun, the supplier SHALL enter `ConditionsPending` when issuing the newly required proposal and SHALL suspend fulfillment until the conditions have been accepted and all applicable prerequisites satisfied. The supplier reports `WillSupply` again when it is able to commit on the agreed terms. This path is not a means of renegotiating an accepted set, which remains immutable, or imposing new conditions retroactively after fulfillment. Changed accepted terms require a retry.
 
 #### 4.2.3 Flow 3 — Supplier enters ConditionsPending directly after RequestReceived
 
@@ -141,7 +141,7 @@ flowchart TD
     E -->|"Fulfillment prerequisites satisfied"| G["Existing fulfillment workflow"]
 ```
 
-A supplier that does not implement or use `ExpectToSupply` may enter `ConditionsPending` directly if it needs to negotiate terms. It reports `WillSupply` directly for ordinary fulfillment or once required conditions have been agreed and it can commit to supply. It is not required to report `ExpectToSupply` at any point.
+A supplier that does not implement or use `ExpectToSupply` may enter `ConditionsPending` directly if it needs to negotiate terms. It reports `WillSupply` directly for ordinary fulfillment or once required conditions have been agreed, and it can commit to supply. It is not required to report `ExpectToSupply` at any point.
 
 In all three flows, a path into `WillSupply` without negotiation applies to ordinary transactions requiring no new agreement. An immediately accepted initial requester proposal may also lead directly to `WillSupply`, with `ConditionsAccepted` and the accepted set reference. No unresolved condition set may be bypassed. The diagrams omit withdrawal, cancellation, other failure paths, initial requester proposal details and existing post-fulfillment states. They are not complete ISO 18626 transaction state machines. Expiration of the currently outstanding unresolved proposal SHALL end negotiation and result in the supplier reporting `Unfilled` with reason `ConditionsExpired`. Expiration of an already superseded or accepted proposal does not end the transaction.
 
@@ -149,37 +149,37 @@ A requester sending a counterproposal does not itself change the supplier's repo
 
 ### 4.3 Proposal lifecycle (separate from transaction status)
 
-A condition set may be outstanding, accepted, rejected, superseded, withdrawn or expired. Rejection terminates negotiation. A counterproposal supersedes only the outstanding proposal, not the negotiation. Only the issuer may withdraw its own outstanding proposal. Effective withdrawal terminates negotiation; before dispatch the supplier reports `Unfilled`, and a subsequent attempt requires a retry. After dispatch the existing recall workflow applies. These are logical proposal states, not additional resource-sharing status codes.
+A condition set may be outstanding, accepted, rejected, superseded, withdrawn or expired. Rejection terminates negotiation. A counterproposal supersedes only the outstanding proposal, not the negotiation. Only the issuer may withdraw its own outstanding proposal. Effective withdrawal terminates negotiation; before dispatch, the supplier reports `Unfilled`, and a subsequent attempt requires a retry. After dispatch, the existing recall workflow applies. These are logical proposal states, not additional resource-sharing status codes.
 
-A proposal SHALL have at most one effective terminal disposition. A retransmission SHALL NOT create a second agreement, charge authorization or fulfillment action. The supplier is responsible for coordinating the authoritative disposition of proposals for its transaction, including where messages cross or arrive out of order.
+A proposal SHALL have at most one effective terminal disposition. A retransmission SHALL NOT create a second agreement, charge authorization, or fulfillment action. The supplier is responsible for coordinating the authoritative disposition of proposals for its transaction, including where messages cross or arrive out of order.
 
 ## 5. Proposal identification, duration and revision
 
 ### 5.1 Identifiers
 
-| Element | Proposed cardinality | Semantics |
-|---|---:|---|
-| `conditionSetId` | 1 | Non-blank identifier unique within the supplier transaction, allocated by the proposing agency without collision. |
-| `previousConditionSetId` | 0..1 | Identifies the preceding outstanding proposal being replaced; required for a counterproposal. |
-| `proposalExpiresAt` | 1 | Required UTC date-time at or after which the outstanding proposal cannot be accepted or counterproposed. |
+| Element | Occurence | Semantics |
+|---|---|---|
+| `conditionSetId` | Mandatory, non-repeatable. | Non-blank identifier unique within the supplier transaction, allocated by the proposing agency without collision. |
+| `previousConditionSetId` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Identifies the preceding outstanding proposal being replaced; required for a counterproposal. |
+| `proposalExpiresAt` | Mandatory, non-repeatable. | Required UTC date-time at or after which the outstanding proposal cannot be accepted or counterproposed. |
 
 The existing requesting and supplying agency identifiers and request identifiers remain the context of the negotiation. A proposal identifier alone SHALL NOT identify a transaction or authorize a decision. Agencies SHALL retain the original transaction identifiers throughout negotiations with the same supplier. When the supplier has allocated its request identifier, it SHALL be included consistently in negotiation messages.
 
-Proposal identifiers SHALL follow the requestingAgencyRequestId-00x convention: the existing `requestingAgencyRequestId` followed by a hyphen and a sequential proposal number, for example `123456-001`, `123456-002` and `123456-003` for request identifier 123456. The prefix is available from the initial request, before supplier request identifier allocation. The examples use at least three digits, not a maximum of 999 generations. Uniqueness and generation ordering are scoped to the requesting and supplying agencies and their supplier transaction; the supplier is authoritative for collision and concurrent-event disposition. At most one proposal SHALL be outstanding for the supplier transaction under the proposed model. A counterproposal references the preceding set and provides a complete replacement set with a new identifier. When the replacement has been recognized as valid before the outstanding set expires, the preceding outstanding set is superseded and is no longer acceptable. Every replacement carries its own expiration date/time. A failed or unrecognized counterproposal does not by itself invalidate the existing proposal or extend its deadline.
+Proposal identifiers SHALL follow the requestingAgencyRequestId-00x convention: the existing `requestingAgencyRequestId` followed by a hyphen and a sequential proposal number, for example `123456-001`, `123456-002` and `123456-003` for request identifier 123456. The prefix is available from the initial request, before supplier request identifier allocation. The examples use at least three digits, not a maximum of 999 generations. Uniqueness and generation ordering are scoped to the requesting and supplying agencies and their supplier transaction; the supplier is authoritative for collision and concurrent-event disposition. At most one proposal SHALL be outstanding for the supplier transaction under the proposed model. A counterproposal references the preceding set and provides a complete replacement set with a new identifier. When the replacement is recognized as valid before the outstanding set expires, the preceding outstanding set is superseded and no longer acceptable. Every replacement carries its own expiration date/time. A failed or unrecognized counterproposal does not by itself invalidate the existing proposal or extend its deadline.
 
 The participants SHALL retain sufficient history to correlate replies and preserve the terms of an agreement. Receipt of the same proposal identifier with materially different terms SHALL be treated as a conflict, not a revision.
 
 ### 5.2 Expiration
 
-Every proposal SHALL contain exactly one `proposalExpiresAt` value, expressed as a UTC date/time. This requirement applies equally to initial offers, requester counterproposals and subsequent supplier counterproposals. The deadline is established for that proposal and is binding. Retransmission, delayed acknowledgement, a status inquiry or the passage of time SHALL NOT extend it. A valid counterproposal recognized before expiry supersedes the earlier proposal and establishes a new outstanding condition set with its own required expiration date/time.
+Every proposal SHALL contain exactly one `proposalExpiresAt` value, expressed as a UTC date/time. This requirement applies equally to initial proposals, requester counterproposals, and subsequent supplier counterproposals. The deadline is established for that proposal and is binding. Retransmission, delayed acknowledgment, a status inquiry or the passage of time SHALL NOT extend it. A valid counterproposal recognized before expiry supersedes the earlier proposal and establishes a new outstanding condition set with its own required expiration date/time.
 
 If the currently outstanding proposal or counterproposal reaches its expiry without an effective acceptance or a valid superseding proposal, the supplying agency SHALL terminate conditional negotiation and report `Unfilled` with `reasonUnfilled` of `ConditionsExpired`. This applies in both `ConditionsPending` and `CounterConditionsPending`; the same disposition applies even if an intermediate pending-status notification was omitted. The supplier remains authoritative for the transaction status. A broker SHALL NOT independently report that status on the supplying agency's behalf merely because it observed expiry.
 
 An expired outstanding condition set SHALL NOT be accepted, counterproposed or reactivated. A subsequent attempt to obtain fulfillment from that supplier follows the applicable existing retry or new-request procedures; it is not another generation of the expired negotiation. Expiry of a previously superseded, accepted or otherwise resolved set SHALL NOT change the currently outstanding proposal or an established agreement. A duplicate of an earlier effective acceptance is correlated with the existing disposition and SHALL NOT establish a new agreement.
 
-There SHALL be no overall negotiation expiration timer or protocol-imposed maximum number of counterproposal generations. The agencies may continue to issue successive valid complete counterproposals, each with its own identifier and mandatory expiry, as long as the outstanding proposal is superseded before it expires. The deadline of a replacement may differ from that of its predecessor; the original deadline is not an overall cap. Normal existing cancellation or non-fulfillment procedures remain available independently of proposal expiry. Expiration does not by itself initiate a new request, authorize payment or transfer responsibility to another supplier.
+There SHALL be no overall negotiation expiration timer or protocol-imposed maximum number of counterproposal generations. The agencies may continue to issue successive valid complete counterproposals, each with its own identifier and mandatory expiry, as long as the outstanding proposal is superseded before it expires. The deadline of a replacement may differ from that of its predecessor; the original deadline is not an overall cap. Normal existing cancellation or non-fulfillment procedures remain available independently of proposal expiry. Expiration does not, by itself, initiate a new request, authorize payment, or transfer responsibility to another supplier.
 
-**Concurrency and expiration:** The supplying agency SHALL be authoritative for the effective disposition of the current outstanding condition set, including the ordering of simultaneous or intersecting acceptance, rejection, counterproposal, withdrawal and expiry events. Only a decision referring to the currently outstanding set and effective before its expiry may change its disposition. The proposer SHALL NOT revise its own outstanding proposal while it is under review; a valid counterproposal by the recipient supersedes it with a new complete set and its own expiry. A sender's timestamp alone SHALL NOT authorize a late decision. Implementations SHALL prevent conflicting terminal outcomes; exact synchronization, event serialization and duplicate handling are implementation details within these rules.
+**Concurrency and expiration:** The supplying agency SHALL be authoritative for the effective disposition of the current outstanding condition set, including the ordering of simultaneous or intersecting acceptance, rejection, counterproposal, withdrawal and expiry events. Only a decision that refers to the currently outstanding set and takes effect before its expiry may change its disposition. The proposer SHALL NOT revise its own outstanding proposal while it is under review; a valid counterproposal by the recipient supersedes it with a new complete set and its own expiry. A sender's timestamp alone SHALL NOT authorize a late decision. Implementations SHALL prevent conflicting terminal outcomes; exact synchronization, event serialization and duplicate handling are implementation details within these rules.
 
 If an effective acceptance precedes a withdrawal, the accepted terms remain binding and cannot be withdrawn retrospectively. If withdrawal takes effect before acceptance, the withdrawn set cannot be accepted. Where physical material has nevertheless been shipped after effective withdrawal, the supplier SHALL invoke the existing recall mechanism (`Recalled`), and the requesting agency SHALL return the item using the ordinary return workflow. Failure to return may result in applicable replacement charges under the existing financial and lost-item procedures. Recall does not retrospectively establish acceptance of withdrawn terms. No additional conditional state or action is required.
 
@@ -214,7 +214,7 @@ The ISO 18626:2021 vocabulary provides the existing baseline (see the [2021 open
 | `SignatureRequired` | A signature is required; clarify its scope during vocabulary review rather than assuming a new meaning. |
 | `SpecCollSupervReq` | Special-collections supervision required. |
 
-The following additions are **proposed for WG4 discussion**, not adopted code names or exhaustive requirements. Cultural protocols, handling and transportation additions are agreed for this working draft. Digital-use candidates are retained only for the rights-holder use case described below. Existing values are retained unless a separate vocabulary review justifies a change.
+The following additions are included in the new standard; they are not adopted code names or exhaustive requirements. Cultural protocols, handling, and transportation additions are included, but are not exhaustive. Digital-use candidates are retained only when the lender holds copyright or has the permission to license or distribute. Existing values are retained unless a separate vocabulary review justifies a change.  Changes to the open code list may be proposed at any time to the maintenance agency at [https://illtransactions.org].
 
 | Category | Candidate loanCondition | Proposed meaning |
 |---|---|---|
@@ -231,13 +231,13 @@ The following additions are **proposed for WG4 discussion**, not adopted code na
 
 The existing `NoReproduction` code is sufficient; no separate photography, scanning or photocopying codes are proposed. Do not add a blanket no-relending code, since central interlibrary loan offices routinely distribute borrowed resources to participating institutions. This does not override other legitimately applicable terms.
 
-**Rights-holder use case:** digital-use restrictions are not inherent lender rights and SHALL NOT be inferred from possession of a physical or digital resource or the lender role. Their inclusion is intended for circumstances such as manuscripts, archives or other materials where the supplying library or office holds copyright and is entitled to establish the relevant use conditions. For example, an archive that holds copyright in a digitized manuscript may communicate legitimate restrictions on redistribution or machine processing as conditions of supply. These codes communicate the applicable obligations; they do not create copyright, grant new rights, override applicable permissions and exceptions, or imply that the supplier holds copyright simply by proposing a restriction. The exact scope of digital-use terms, including deletion obligations, must be coordinated with the ebook-lending revision.
+**Rights-holder use case:** digital-use restrictions are not inherent lender rights and SHALL NOT be inferred from possession of a physical or digital resource or the lender role. They are intended for circumstances such as manuscripts, archives, or other materials where the supplying library or office holds copyright and is entitled to establish the relevant use conditions. For example, an archive that holds copyright in a digitized manuscript may communicate legitimate restrictions on redistribution or machine processing as conditions of supply. These codes communicate the applicable obligations; they do not create copyright, grant new rights, override applicable permissions and exceptions, or imply that the supplier holds copyright simply by proposing a restriction. The exact scope of digital-use terms, including deletion obligations, must be coordinated with the ebook-lending revision.
 
 Vocabulary review should define the exact actors, actions, scope, applicability and obligations of each code. The applicable code scheme, not the spelling alone, determines its meaning.
 
 #### 6.1.2 Open codes versus structured extensions
 
-Use an open code when a defined value is sufficient to express a restriction within the existing semantics of `loanCondition`. Use a structured core field when one exists for the associated value (for example, an insurance coverage amount), or the extension framework when additional parameters, independently governed identifiers, validation rules or processing behavior are required. For example, an insurance requirement may be a lending code while the required coverage amount is represented as `financialConditions` using `insuranceCoverage`. A reference to cultural protocols and any applicable obligations may be represented by an extension; the extension does not itself implement the cultural authority’s authorization procedure. Do not encode quantities, dates, URLs or multiple obligations in a code string. A binding extension uses `mustUnderstand`; a binding open-code condition must likewise be understood before acceptance, but does not acquire an extension processing-level field.
+Use an open code when a defined value is sufficient to express a restriction within the existing semantics of `loanCondition`. Use a structured core field when one exists for the associated value (for example, an insurance coverage amount), or the extension framework when you need additional parameters, independently governed identifiers, validation rules, or processing behavior. For example, an insurance requirement may be a lending code while the required coverage amount is represented as `financialConditions` using `insuranceCoverage`. A reference to cultural protocols and any applicable obligations may be represented by an extension; the extension does not itself implement the cultural authority’s authorization procedure. Do not encode quantities, dates, URLs, or multiple obligations in a code string. A binding extension uses `mustUnderstand`; a binding open-code condition must also be understood before acceptance, but it does not include an extension processing-level field.
 
 ### 6.2 Financial conditions
 
@@ -259,7 +259,7 @@ For discussion, the following example represents a proposed lending charge direc
 
 ### 6.2.1 Core cost types for financial conditions
 
-The following values are proposed for the standardized open-code `costType` list. Code spellings are case-sensitive; the table captures the agreed initial values, with working definitions to be reviewed in the Financial Tags phase. These values are not an exhaustive enumeration. Additional cost categories may be defined through the applicable open-code scheme mechanism. The code and its applicable scheme identify the financial term; a receiver SHALL NOT accept a condition it cannot interpret or honor. A valid but unfamiliar open-code value is not by itself an XSD enumeration failure.
+The following values are proposed for the standardized open-code `costType` list. Code spellings are case-sensitive; the table captures the agreed initial values, with working definitions to be reviewed in the Financial Tags phase. These values are not exhaustive. Additional cost categories may be defined through the applicable open-code scheme mechanism. The code and its applicable scheme identify the financial term; a receiver SHALL NOT accept a condition it cannot interpret or honor. A valid but unfamiliar open-code value is not by itself an XSD enumeration failure.
 
 | costType | Proposed meaning |
 |---|---|
@@ -276,13 +276,11 @@ The following values are proposed for the standardized open-code `costType` list
 
 A condition can express a proposed charge or a required monetary value such as insurance coverage. An implementation SHALL NOT add an `insuranceCoverage` value to assessed charges or payable totals merely because it is represented using a monetary datatype. Detailed treatment of totals, taxes, rates, and distinctions between `baseFee` and `serviceFee` will be specified with Financial Tags. Amount representation and optional value structures for other financial terms remain subject to schema agreement; payment methods, maximum authorizations, and rate-based terms should not be forced into an ambiguous flat-charge shape.
 
-Lost-book and damage charges belong to the later financial transaction model. They are not proposed conditional cost types: an assessment for loss or damage arises from a subsequent financial event, not from an offer to fulfill a request. Their exact code names and treatment remain to be specified in the Financial Tags phase. A lending agreement may specify handling, insurance or return obligations without becoming a pre-assessed lost-book or damage charge.
-
-The broader financial transaction cost vocabulary may include additional categories not appropriate as conditions. If the same open `costType` vocabulary is shared, the receiving application SHALL enforce the distinction between a proposed term and a financial-transaction-only event; this is a contextual semantic rule, not a closed enumeration of permitted cost codes. Neither a financial condition nor agreement to it constitutes assessment of a charge.
+Lost-book and damage charges belong to the financial transaction model. They are not proposed conditional cost types: an assessment for loss or damage arises from a subsequent financial event, not from an offer to fulfill a request. A lending agreement may specify handling, insurance or return obligations without becoming a pre-assessed lost-book or damage charge.
 
 ### 6.3 Separation of financial conditions from financial transactions
 
-`financialConditions` SHALL represent proposed or agreed terms, not financial transaction records. The forthcoming `financialInfo` structure represents financial events such as assessment, invoicing, adjustments, payment and settlement. An acceptance does not itself indicate an assessment, invoice or payment, and SHALL NOT be interpreted as a financial transaction instruction unless a separately defined operation authorizes that event.
+`financialConditions` SHALL represent proposed or agreed terms, not financial transaction records. The `financialInfo` structure represents financial events such as assessment, invoicing, adjustments, payment and settlement. An acceptance does not itself indicate an assessment, invoice or payment, and SHALL NOT be interpreted as a financial transaction instruction unless a separately defined operation authorizes that event.
 
 | Business concept | Example | Representation |
 |---|---|---|
@@ -291,24 +289,39 @@ The broader financial transaction cost vocabulary may include additional categor
 | Agreed charge | USD 28.00 | Financial condition in the accepted proposal. |
 | Assessed charge | USD 28.00 | Subsequent financial transaction in the financial framework. |
 
-The same amount may legitimately appear in a condition and a later financial transaction: the records represent different events. A condition SHALL be self-contained for interpretation and SHALL NOT depend on an invoice, assessed charge or financial line item already existing. The financial transaction model may associate an obligation with the accepted condition set when needed for reconciliation; it does not replace the condition.
+The same amount may legitimately appear in a condition and a later financial transaction: the records represent different events. A condition SHALL be self-contained for interpretation and SHALL NOT depend on an invoice, assessed charge, or existing financial line item. The financial transaction model may associate an obligation with the accepted condition set for reconciliation when needed; it does not replace the condition.
 
-An acceptance above the original maximum authorizes the specific accepted terms, subject to the requesting agency's authority. It SHALL NOT overwrite the original authorization or imply permission for unrelated charges. The treatment of taxes, variable charges, exceeded agreed amounts, currency conversion, and transition from `maximumCosts`, `offeredCosts` and `deliveryCosts` will be coordinated with the financial revision. Until then the existing fields are not removed or redefined.
+An acceptance above the original maximum authorizes the specific accepted terms, subject to the requesting agency's authority. It SHALL NOT overwrite the original authorization or imply permission for unrelated charges. Taxes, variable charges, exceeded agreed amounts, and currency conversion will be coordinated with the financial revision. 
 
 ### 6.4 Proposed placement and common structure
 
-| Element | Cardinality | Notes |
-|---|---:|---|
-| `conditionSetId` | 1 | Non-blank. |
-| `previousConditionSetId` | 0..1 | Required for a counterproposal or replacement linked to the preceding offer. |
-| `proposalExpiresAt` | 1 | Required UTC date/time for each proposal or counterproposal. |
-| `lendingConditions` | 0..1 | Contains one or more `loanCondition` elements using the open-code vocabulary when present. |
-| `financialConditions` | 0..1 | Contains one or more proposed financial terms when present; cost categories use the open `costType` vocabulary described in Section 6.2.1. |
-| `extensions` | 0..1 | Existing `type_extensions`; last element. |
+| Element | Occurence | Notes |
+|---|---|---|
+| `conditionSetId` | Mandatory, non-repeatable. | Non-blank. |
+| `previousConditionSetId` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Required for a counterproposal or replacement linked to the preceding offer. |
+| `proposalExpiresAt` | Mandatory, non-repeatable. | Required UTC date/time for each proposal or counterproposal. |
+| `lendingConditions` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Contains one or more `loanCondition` elements using the open-code vocabulary when present. |
+| `financialConditions` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Contains one or more proposed financial terms when present; cost categories use the open `costType` vocabulary described in Section 6.2.1. |
+| `extensions` | Optional, non-repeatable. Mandatory when submitting a counterproposal; omitted from the initial proposal. | Existing `type_extensions`; last element. |
 
-The proposed `conditionInfo` structure is available in `request`, `supplyingAgencyMessage` and `requestingAgencyMessage`. In each agency message, an optional, mutually exclusive choice permits either a complete `conditionInfo` or a direct `conditionSetId` element identifying the proposal to which the decision applies, or neither. The initial `request` permits only optional `conditionInfo`. The global `conditionSetId` element uses `type_conditionSetId` and is reused within `conditionInfo` and directly in both agency messages. Its value SHALL be non-blank. There is no separate response wrapper. An empty `conditionInfo` or blank `conditionSetId` SHALL NOT be sent as a substitute for omission. Rules in Section 7 establish when the optional schema elements are required or prohibited for particular message semantics. The message-level `extensions` remains last, and the condition-level extension point must not authorize modification of the core fields.
+The `conditionInfo` structure is available in `request`, `supplyingAgencyMessage` and `requestingAgencyMessage`. In each agency message, an optional, mutually exclusive choice permits either a complete `conditionInfo` or a direct `conditionSetId` element identifying the proposal to which the decision applies, or neither. The initial `request` permits only optional `conditionInfo`. The global `conditionSetId` element uses `type_conditionSetId` and is reused within `conditionInfo` and directly in both agency messages. Its value SHALL be non-blank. There is no separate response wrapper. An empty `conditionInfo` or blank `conditionSetId` SHALL NOT be sent as a substitute for omission. Rules in Section 7 establish when the optional schema elements are required or prohibited for particular message semantics. The message-level `extensions` remains last, and the condition-level extension point must not authorize modification of the core fields.
 
-Initial conditions stating a requester's standing requirements may continue to use existing request structures, such as `serviceInfo/loanCondition` and `billingInfo/maximumCosts`. A requesting agency MAY also include a complete, identifiable condition set with a mandatory expiry in an initial `request`. The supplier may accept, reject or counterpropose; no subsequent supplier-originated proposal is required merely to confirm that the requester initiated negotiation. The first supplier response follows the decision/status combinations in Section 7.1.
+Initial conditions stating a requester's standing requirements may continue to use existing request structures, such as `billingInfo/maximumCosts`. A requesting agency MAY also include a complete, identifiable condition set with a mandatory expiry in an initial `request`. The supplier may accept, reject, or counterpropose; no subsequent supplier-originated proposal is required merely to confirm that the requester initiated negotiation. The first supplier response follows the decision/status combinations in Section 7.1.
+
+### 6.5 Deprecated Elements
+
+The following elements have been removed from the standard in favor of the new conditional workflow.
+
+| Section | Element | Notes |
+| serviceInfo| loanCondition | use conditionInfo/lendingConditions/LoanCondition for each condition|
+| retryInfo| loanCondition | use conditionInfo/lendingConditions/LoanCondition for each condition |
+| retryInfo| offeredCosts | use conditionInfo/financialConditions/financialCondition/CostType for each condition |
+| deliveryInfo| loanCondition | use conditionInfo/lendingConditions/LoanCondition for each condition |
+| deliveryInfo| deliveryCosts | use conditionInfo/financialConditions/financialCondition/CostType for each condition |
+
+The `maximumCosts` element represents the requesting agency's initial authorization for the total cost of the transaction. Financial charges that do not exceed maximumCosts SHALL NOT, solely on the basis of cost, require conditional negotiation. Where the anticipated total cost exceeds maximumCosts, the supplying agency SHALL obtain agreement through the conditional negotiation workflow before proceeding with dependent fulfillment. Acceptance of financial conditions exceeding `maximumCosts` constitutes authorization for those specific agreed charges and SHALL NOT be interpreted as authorization for unrelated or additional charges.
+
+Where `maximumCosts` is omitted, the established lending and financial terms applicable between the participating agencies SHALL apply. In the absence of established financial terms, omission of `maximumCosts` SHALL indicate that no charges for fulfillment have been authorized by the requesting agency. Any proposed charges outside these established terms SHALL require acceptance through the conditional negotiation workflow.
 
 ## 7. Message and action semantics
 
@@ -316,9 +329,9 @@ Initial conditions stating a requester's standing requirements may continue to u
 
 Existing message types, status values, actions, and confirmations remain usable without a conditional negotiation. Ordinary fulfillment messages SHALL omit negotiation-specific `conditionInfo` and the direct `conditionSetId` reference; the existing transaction identifiers establish correlation. Conditional states or actions are not used simply to confirm established network terms. A supplier may send an ordinary `WillSupply` response after determining that no new agreement is necessary.
 
-When an agency initiates a proposal or counterproposal, the corresponding complete `conditionInfo` is required. When an agency explicitly accepts, rejects or withdraws a proposal, a direct `conditionSetId` in the agency message identifying the proposal is required. The requester action or supplier reason for message communicates the decision; no duplicate decision element is defined. A proposal or counterproposal SHALL NOT also carry a direct message-level `conditionSetId`; its identifier is contained within `conditionInfo`. An acceptance, rejection or withdrawal SHALL NOT also carry `conditionInfo`. These requirements apply even though both alternatives are optional at the schema level. A `ConditionsPending` status newly announcing a proposal requires the proposed terms; a status inquiry response merely reporting an already outstanding proposal is a distinct case and must not create a new proposal.
+When an agency initiates a proposal or counterproposal, the corresponding complete `conditionInfo` is required. When an agency explicitly accepts, rejects, or withdraws a proposal, the agency message must include a direct `conditionSetId` identifying the proposal. The requester action or supplier reason for the message communicates the decision; no duplicate decision element is defined. A proposal or counterproposal SHALL NOT also carry a direct message-level `conditionSetId`; its identifier is contained within `conditionInfo`. An acceptance, rejection or withdrawal SHALL NOT also carry `conditionInfo`. These requirements apply even though both alternatives are optional at the schema level. A `ConditionsPending` status that newly announces a proposal requires the proposed terms; a status inquiry response that merely reports an already outstanding proposal is a distinct case and must not create a new proposal.
 
-### 7.1 Proposed vocabulary
+### 7.1 Conditional vocabulary
 
 | Code list | Additions |
 |---|---|
@@ -329,7 +342,7 @@ When an agency initiates a proposal or counterproposal, the corresponding comple
 | Loan condition (open) | Existing standardized values and applicable additional schemes; proposed vocabulary additions in Section 6.1.1. |
 | Cost type (open; initial standardized conditional examples) | `insurance`, `insuranceCoverage`, `copyrightFee`, `VAT`, `baseFee`, `packaging`, `shipping`, `serviceFee`, `pageOverageFee`, `tax` |
 
-The six existing closed `reasonForMessage` values are retained. Their meanings, summarized here from the supplied committee notes, and the four proposed additions are:
+The six existing closed `reasonForMessage` values are retained. Their meanings and the four proposed additions are:
 
 | Reason for message | Meaning |
 |---|---|
@@ -359,7 +372,7 @@ Do not place `reasonUnfilled` inside `statusInfo`: in the baseline XSD it belong
 
 ### 7.2 Requester decisions
 
-The requester SHALL identify the outstanding proposal when accepting, rejecting or withdrawing it. The following direct message-level reference is illustrative. The `conditionSetId` identifies the exact set; the action identifies the decision. The supplier uses the same element with its reason for message. No separate response wrapper or decision field is needed. Acceptance SHALL originate from the recognized recipient of the proposal in its capacity as the requesting or supplying agency assuming the obligations. A broker MAY relay that agency’s decision but SHALL NOT accept conditions on its behalf, including through independent broker-side automation. The same relay-only rule applies to rejection, counterproposal and withdrawal. These decisions SHALL originate from the authorized agency, not an intermediary acting on another agency’s behalf.
+The requester SHALL identify the outstanding proposal when accepting, rejecting or withdrawing it. The following direct message-level reference is illustrative. The `conditionSetId` identifies the exact set; the action identifies the decision. The supplier uses the same element with its reason for the message. No separate response wrapper or decision field is needed. Acceptance SHALL originate from the recognized recipient of the proposal in its capacity as the requesting or supplying agency assuming the obligations. A broker MAY relay that agency’s decision but SHALL NOT accept conditions on its behalf, including through independent broker-side automation. The same relay-only rule applies to rejection, counterproposal and withdrawal. These decisions SHALL originate from the authorized agency, not an intermediary acting on another agency’s behalf.
 
 ```xml
 <conditionSetId xmlns="http://illtransactions.org/2013/iso18626">TXN-123456-001</conditionSetId>
@@ -761,16 +774,16 @@ Condition negotiations SHALL remain isolated to the respective supplier transact
 
 ## 12. Validation and error handling
 
-The proposed XSD enforces permitted placement, cardinality, data types and closed enumerations. The application SHALL validate context and state-dependent rules in addition to XSD structure. Extension validation follows the independent structural, payload and processing layers in `extensions.md`.
+The proposed XSD enforces permitted placement, number of occurrences, data types, and closed enumerations. The application SHALL validate context and state-dependent rules in addition to XSD structure. Extension validation follows the independent structural, payload and processing layers in `extensions.md`.
 
 The following illustrate conditions to account for in the later consolidated error revision; they are not assigned final error codes here.
 
 | Case | Required outcome |
 |---|---|
-| Ordinary request or agency message without conditional structures | Accept as ordinary message if otherwise valid; lack of conditions is not an error. |
+| Ordinary request or agency message without conditional structures | Accept as an ordinary message if otherwise valid; lack of conditions is not an error. |
 | Conditional action or new proposal notification lacking its required structured data | Reject the invalid action or proposal; do not infer acceptance. |
 | Empty conditional structure | Reject the invalid proposal or response; omit the structure in ordinary messages instead. |
-| Unfamiliar open-code `loanCondition` | A syntactically valid code is not automatically a structural validation failure. Resolve the code and applicable scheme; do not accept an obligation that cannot be understood or honored. |
+| Unfamiliar open-code `loanCondition` | A syntactically valid code is not automatically a structural validation failure. Resolve the code and applicable scheme; do not accept an obligation you cannot understand or honor. |
 | Unfamiliar open-code `costType` | Not automatically a structural validation failure; determine the code and scheme semantics. Do not accept an obligation that cannot be understood or honored. |
 | Financial-transaction-only cost category used as a proposed condition | Reject as contextually inappropriate; do not treat the assessment as a negotiable fulfillment condition. |
 | Insurance coverage amount treated as an assessed charge | Invalid interpretation; keep coverage and premium/charge semantics distinct. |
