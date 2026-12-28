@@ -91,17 +91,17 @@ A supplier may use the optional `ExpectToSupply` status during evaluation, or om
 
 ```mermaid
 flowchart TD
-    A[RequestReceived] --> B[ExpectToSupply]
-    B -->|New agreement required| C[ConditionsPending]
-    B -->|No new agreement required| E[WillSupply]
-    C -->|Requester accepts and supplier commits| E
-    C -->|Requester counterproposes and supplier needs time| D[CounterConditionsPending]
-    C -->|Requester counterproposes and supplier immediately accepts and commits| E
-    D -->|Supplier counterproposes| C
-    D -->|Supplier accepts and commits| E
-    C -->|Requester rejects or proposal expires| F[Unfilled]
-    D -->|Supplier rejects or proposal expires| F
-    E -->|Fulfillment prerequisites satisfied| G[Existing fulfillment workflow]
+    A["RequestReceived"] --> B["ExpectToSupply"]
+    B -->|"New agreement required"| C["ConditionsPending"]
+    B -->|"No new agreement required"| E["WillSupply"]
+    C -->|"Requester accepts, and supplier commits"| E
+    C -->|"Requester counterproposes and supplier needs time"| D["CounterConditionsPending"]
+    C -->|"Requester counterproposes and supplier immediately accepts and commits"| E
+    D -->|"Supplier counterproposes"| C
+    D -->|"Supplier accepts and commits"| E
+    C -->|"Requester rejects or proposal expires"| F["Unfilled"]
+    D -->|"Supplier rejects or proposal expires"| F
+    E -->|"Fulfillment prerequisites satisfied"| G["Existing fulfillment workflow"]
 ```
 
 `ExpectToSupply` is a preliminary evaluation status, not the negotiation state or an authorization to fulfill.
@@ -110,17 +110,17 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[RequestReceived] --> B[WillSupply — initial commitment]
-    B -->|Previously unidentified terms require first agreement before fulfillment| C[ConditionsPending]
-    B -->|No new agreement required and prerequisites satisfied| G[Existing fulfillment workflow]
-    C -->|Requester accepts and supplier commits| E[WillSupply]
-    C -->|Requester counterproposes and supplier needs time| D[CounterConditionsPending]
-    C -->|Requester counterproposes and supplier immediately accepts and commits| E
-    D -->|Supplier counterproposes| C
-    D -->|Supplier accepts and commits| E
-    C -->|Requester rejects or proposal expires| F[Unfilled]
-    D -->|Supplier rejects or proposal expires| F
-    E -->|Fulfillment prerequisites satisfied| G
+    A["RequestReceived"] --> B["WillSupply - initial commitment"]
+    B -->|"Previously unidentified terms require agreement before fulfillment"| C["ConditionsPending"]
+    B -->|"No new agreement required and prerequisites satisfied"| G["Existing fulfillment workflow"]
+    C -->|"Requester accepts and supplier commits"| E["WillSupply"]
+    C -->|"Requester counterproposes and supplier needs time"| D["CounterConditionsPending"]
+    C -->|"Requester counterproposes and supplier immediately accepts and commits"| E
+    D -->|"Supplier counterproposes"| C
+    D -->|"Supplier accepts and commits"| E
+    C -->|"Requester rejects or proposal expires"| F["Unfilled"]
+    D -->|"Supplier rejects or proposal expires"| F
+    E -->|"Fulfillment prerequisites satisfied"| G
 ```
 
 A supplier may have reported `WillSupply` before identifying a requirement for a new agreement (for example, special handling requirements discovered when retrieving an item). Where no condition set has previously been accepted and fulfillment has not begun, the supplier SHALL enter `ConditionsPending` when issuing the newly required proposal and SHALL suspend fulfillment until the conditions have been accepted and all applicable prerequisites satisfied. The supplier reports `WillSupply` again when it is able to commit on the agreed terms. This path is not a means of renegotiating an accepted set, which remains immutable, or imposing new conditions retroactively after fulfillment. Changed accepted terms require a retry.
@@ -129,16 +129,16 @@ A supplier may have reported `WillSupply` before identifying a requirement for a
 
 ```mermaid
 flowchart TD
-    A[RequestReceived] -->|New agreement required| C[ConditionsPending]
-    A -->|No new agreement required| E[WillSupply]
-    C -->|Requester accepts and supplier commits| E
-    C -->|Requester counterproposes and supplier needs time| D[CounterConditionsPending]
-    C -->|Requester counterproposes and supplier immediately accepts and commits| E
-    D -->|Supplier counterproposes| C
-    D -->|Supplier accepts and commits| E
-    C -->|Requester rejects or proposal expires| F[Unfilled]
-    D -->|Supplier rejects or proposal expires| F
-    E -->|Fulfillment prerequisites satisfied| G[Existing fulfillment workflow]
+    A["RequestReceived"] -->|"New agreement required"| C["ConditionsPending"]
+    A -->|"No new agreement required"| E["WillSupply"]
+    C -->|"Requester accepts, and supplier commits"| E
+    C -->|"Requester counterproposes and supplier needs time"| D["CounterConditionsPending"]
+    C -->|"Requester counterproposes and supplier immediately accepts and commits"| E
+    D -->|"Supplier counterproposes"| C
+    D -->|"Supplier accepts and commits"| E
+    C -->|"Requester rejects or proposal expires"| F["Unfilled"]
+    D -->|"Supplier rejects or proposal expires"| F
+    E -->|"Fulfillment prerequisites satisfied"| G["Existing fulfillment workflow"]
 ```
 
 A supplier that does not implement or use `ExpectToSupply` may enter `ConditionsPending` directly if it needs to negotiate terms. It reports `WillSupply` directly for ordinary fulfillment or once required conditions have been agreed and it can commit to supply. It is not required to report `ExpectToSupply` at any point.
