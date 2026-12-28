@@ -1,8 +1,7 @@
 # ISO 18626 Conditional Negotiation Framework (Draft)
 
 **Target:** ISO 18626:2027  
-**Status:** Working draft v0.16 for WG4 discussion
-
+**Status:** Working draft v0.17 for WG4 discussion, 27 December 2026  
 **Dependency:** Extension framework in `extensions.md`; subsequent financial and error-handling revisions.  
 **Proposed branch:** `3--conditions`, based on `2--extensions`; the initial pull request targets `2--extensions`, not `main`.
 
@@ -31,7 +30,7 @@ In self-contained resource-sharing groups, reciprocal arrangements, or networks 
 
 Where no additional conditions require agreement, agencies SHALL use the ordinary ISO 18626 request, agency-message and confirmation workflow. They SHALL NOT be required to initiate conditional negotiation, use a conditional pending status, generate a proposal identifier, issue an acceptance of nonexistent conditions, or send empty condition structures. Existing restrictions and obligations still apply where relevant; omission of a condition set does not by itself mean a service is free or unrestricted.
 
-Only where fulfillment depends on new agreement is the conditional negotiation mechanism invoked. The parties SHALL then use the structured negotiation semantics defined in this document. An unconditional transaction may enter conditional negotiation before commitment if the supplier subsequently identifies terms requiring agreement; it SHALL NOT bypass a required agreement merely because negotiation was not initially expected.
+Only where fulfillment depends on new agreement is the conditional negotiation mechanism invoked. The parties SHALL then use the structured negotiation semantics defined in this document. A transaction for which no new agreement was initially required may enter conditional negotiation before fulfillment, including after an initial `WillSupply`, if the supplier subsequently identifies terms requiring agreement. The supplier SHALL suspend fulfillment until the necessary agreement is established and SHALL NOT bypass a required agreement merely because negotiation was not initially expected. This provision does not permit reopening an accepted condition set; changed agreed terms require a retry.
 
 The July 2025 functional specification for implementing conditionals between Alma/Rapido and ReShare/CrossLink under ISO 18626:2017 is the historical functional rationale. Its free-text and status-based workarounds are superseded by the proposed core mechanism. In particular, the committee did not support using `ExpectToSupply` as the negotiation state.
 
@@ -77,16 +76,16 @@ Non-conditional requests continue to use the existing workflow. Conditional nego
 | `ExpectToSupply` | Supplier anticipates that fulfillment may be possible. | Supplier continues evaluation. |
 | `ConditionsPending` | A supplier proposal awaits agreement from the requester. | Requesting agency. |
 | `CounterConditionsPending` | A requester-originated proposal (initial proposal or counterproposal) has been received and is awaiting the supplier’s decision. | Supplying agency. |
-| `WillSupply` | Supplier has committed to fulfillment; required negotiations are resolved. | Supplier fulfills. |
+| `WillSupply` | Supplier has committed to fulfillment; all currently identified required negotiations are resolved. | Supplier fulfills when prerequisites are satisfied, or enters conditional negotiation before fulfillment if previously unidentified terms require a first agreement. |
 | `Unfilled` | Supplier has decided not to fulfill the request. | Requester may act according to its routing policy. |
 
 `ConditionsPending` and `CounterConditionsPending` are proposed additions to the existing closed status code list. They identify the party whose response is outstanding, not the number of negotiation rounds.
 
 `ExpectToSupply` SHALL NOT be redefined to mean that acceptance of conditions is outstanding. It is not a required predecessor of either conditional status. A supplier may issue a proposal directly following receipt of a request, for example when its collection policy determines the applicable terms.
 
-### 4.2 Illustrative transitions — two independent flows
+### 4.2 Illustrative transitions — three entry paths
 
-A supplier may use the optional `ExpectToSupply` status during evaluation, or omit it entirely. Both approaches use the same conditional negotiation semantics. Neither requires `ExpectToSupply` before reporting `ConditionsPending` or `WillSupply`.
+A supplier may use the optional `ExpectToSupply` status during evaluation, or omit it entirely. The following three entry paths use the same conditional negotiation semantics and differ only in when the need for a new agreement is identified. `ExpectToSupply` is not a prerequisite of either `ConditionsPending` or `WillSupply`.
 
 #### 4.2.1 Flow 1 — Supplier uses ExpectToSupply
 
@@ -107,7 +106,26 @@ flowchart TD
 
 `ExpectToSupply` is a preliminary evaluation status, not the negotiation state or an authorization to fulfill.
 
-#### 4.2.2 Flow 2 — Supplier uses WillSupply without ExpectToSupply
+#### 4.2.2 Flow 2 — Supplier identifies conditions after an initial WillSupply
+
+```mermaid
+flowchart TD
+    A[RequestReceived] --> B[WillSupply — initial commitment]
+    B -->|Previously unidentified terms require first agreement before fulfillment| C[ConditionsPending]
+    B -->|No new agreement required and prerequisites satisfied| G[Existing fulfillment workflow]
+    C -->|Requester accepts and supplier commits| E[WillSupply]
+    C -->|Requester counterproposes and supplier needs time| D[CounterConditionsPending]
+    C -->|Requester counterproposes and supplier immediately accepts and commits| E
+    D -->|Supplier counterproposes| C
+    D -->|Supplier accepts and commits| E
+    C -->|Requester rejects or proposal expires| F[Unfilled]
+    D -->|Supplier rejects or proposal expires| F
+    E -->|Fulfillment prerequisites satisfied| G
+```
+
+A supplier may have reported `WillSupply` before identifying a requirement for a new agreement (for example, special handling requirements discovered when retrieving an item). Where no condition set has previously been accepted and fulfillment has not begun, the supplier SHALL enter `ConditionsPending` when issuing the newly required proposal and SHALL suspend fulfillment until the conditions have been accepted and all applicable prerequisites satisfied. The supplier reports `WillSupply` again when it is able to commit on the agreed terms. This path is not a means of renegotiating an accepted set, which remains immutable, or imposing new conditions retroactively after fulfillment. Changed accepted terms require a retry.
+
+#### 4.2.3 Flow 3 — Supplier enters ConditionsPending directly after RequestReceived
 
 ```mermaid
 flowchart TD
@@ -125,7 +143,7 @@ flowchart TD
 
 A supplier that does not implement or use `ExpectToSupply` may enter `ConditionsPending` directly if it needs to negotiate terms. It reports `WillSupply` directly for ordinary fulfillment or once required conditions have been agreed and it can commit to supply. It is not required to report `ExpectToSupply` at any point.
 
-In either flow, a direct path into `WillSupply` without negotiation applies to ordinary transactions requiring no new agreement. An immediately accepted initial requester proposal may also lead directly to `WillSupply`, with `ConditionsAccepted` and the accepted set reference. No unresolved condition set may be bypassed. The diagrams omit withdrawal, cancellation, other failure paths, initial requester proposal details and existing post-fulfillment states. They are not complete ISO 18626 transaction state machines. Expiration of the currently outstanding unresolved proposal SHALL end negotiation and result in the supplier reporting `Unfilled` with reason `ConditionsExpired`. Expiration of an already superseded or accepted proposal does not end the transaction.
+In all three flows, a path into `WillSupply` without negotiation applies to ordinary transactions requiring no new agreement. An immediately accepted initial requester proposal may also lead directly to `WillSupply`, with `ConditionsAccepted` and the accepted set reference. No unresolved condition set may be bypassed. The diagrams omit withdrawal, cancellation, other failure paths, initial requester proposal details and existing post-fulfillment states. They are not complete ISO 18626 transaction state machines. Expiration of the currently outstanding unresolved proposal SHALL end negotiation and result in the supplier reporting `Unfilled` with reason `ConditionsExpired`. Expiration of an already superseded or accepted proposal does not end the transaction.
 
 A requester sending a counterproposal does not itself change the supplier's reported status. The supplier communicates `CounterConditionsPending` after receiving and recognizing a valid counterproposal. A supplier that immediately accepts a counterproposal MAY report the resulting decision and `WillSupply` without an intermediate `CounterConditionsPending` notification. If the counterproposal remains pending, the supplier SHALL report that state.
 
@@ -800,14 +818,14 @@ Specific error types, codes, severity, correlation and diagnostic structures are
 | Financial condition types | Provide direct financial condition representation using the open-code `costType` vocabulary and contextual semantic rules; coordinate monetary datatypes, coverage, tax and rate semantics with the financial revision. Lost-book and damage costs are not conditional values. |
 | Existing fulfillment and confirmations | Preserve existing structures unless separately justified. |
 
-Tests should cover complete ordinary fulfillment both with optional ExpectToSupply and without ExpectToSupply, conditional negotiation in both flows, absence of any dependency on ExpectToSupply, reciprocal-network transactions, existing non-negotiated restrictions, omitted condition structures, empty condition structures rejected, conditional actions missing required data rejected, direct conditional fulfillment, acceptance, rejection, multiple rounds of counterproposals without an overall timer, missing expiry rejected, expiry of the outstanding supplier or requester proposal resulting in `Unfilled`, no effect from expiry of an accepted or superseded set, revised deadlines, duplicate deliveries and decisions, stale responses, unknown IDs, changed content under an existing ID, invalid message syntax, unknown/invalid mandatory extensions, advisory extensions, broker preservation, rejection of broker-originated acceptance on another agency’s behalf, successful forwarding of an institution-issued acceptance, and acceptance by a broker acting in its own capacity. Include structural acceptance of well-formed unfamiliar open-code loan conditions and cost types without automatic business acceptance, rejection of malformed code syntax, preservation of scheme identity through fulfillment and brokers, rejection of financial-transaction-only categories in a proposal, and erroneous aggregation of coverage into payable charges. Cultural-protocol cases should distinguish requester-obtained, supplier-obtained and pre-existing authorization, a project identifier without authorization, invalid or out-of-scope evidence, and refusal of required authorization; no dependent supply may occur without the applicable authorization. Also test a post-agreement `WillSupply` status with supplementary external prerequisite progress, a `StatusRequest` and `StatusRequestResponse` while the core status is unchanged, denial of the prerequisite resulting in `Unfilled`, appropriate processing-level selection, and prevention of premature fulfillment or alteration of the agreed condition set through a status extension. Also test initial requester proposals, sequential proposal IDs, withdrawal by the issuing agency only, rejection ending negotiation, retry instead of reopening accepted terms, absence of a redundant decision element, immediate supplier acceptance without an intermediate state, and optional fulfillment references. Test concurrent acceptance and withdrawal with supplier-authoritative ordering, proposer attempts to revise a set under review, and recall/ordinary return when physical material ships despite effective withdrawal. Test all four proposed outcomes of an initial requester proposal, withdrawal requiring retry, and broker relay-only authority for every negotiation decision. All complete examples should be validated when the revised XSD is available; state and authorization checks require application-level tests.
+Tests should cover complete ordinary fulfillment both with optional ExpectToSupply and without ExpectToSupply, conditional negotiation through all three entry paths, including discovery of new terms after initial WillSupply before fulfillment, suspension of fulfillment pending agreement, prohibition on reopening accepted terms and retroactive imposition of conditions, ordinary WillSupply without a return to negotiation, absence of any dependency on ExpectToSupply, reciprocal-network transactions, existing non-negotiated restrictions, omitted condition structures, empty condition structures rejected, conditional actions missing required data rejected, direct conditional fulfillment, acceptance, rejection, multiple rounds of counterproposals without an overall timer, missing expiry rejected, expiry of the outstanding supplier or requester proposal resulting in `Unfilled`, no effect from expiry of an accepted or superseded set, revised deadlines, duplicate deliveries and decisions, stale responses, unknown IDs, changed content under an existing ID, invalid message syntax, unknown/invalid mandatory extensions, advisory extensions, broker preservation, rejection of broker-originated acceptance on another agency’s behalf, successful forwarding of an institution-issued acceptance, and acceptance by a broker acting in its own capacity. Include structural acceptance of well-formed unfamiliar open-code loan conditions and cost types without automatic business acceptance, rejection of malformed code syntax, preservation of scheme identity through fulfillment and brokers, rejection of financial-transaction-only categories in a proposal, and erroneous aggregation of coverage into payable charges. Cultural-protocol cases should distinguish requester-obtained, supplier-obtained and pre-existing authorization, a project identifier without authorization, invalid or out-of-scope evidence, and refusal of required authorization; no dependent supply may occur without the applicable authorization. Also test a post-agreement `WillSupply` status with supplementary external prerequisite progress, a `StatusRequest` and `StatusRequestResponse` while the core status is unchanged, denial of the prerequisite resulting in `Unfilled`, appropriate processing-level selection, and prevention of premature fulfillment or alteration of the agreed condition set through a status extension. Also test initial requester proposals, sequential proposal IDs, withdrawal by the issuing agency only, rejection ending negotiation, retry instead of reopening accepted terms, absence of a redundant decision element, immediate supplier acceptance without an intermediate state, and optional fulfillment references. Test concurrent acceptance and withdrawal with supplier-authoritative ordering, proposer attempts to revise a set under review, and recall/ordinary return when physical material ships despite effective withdrawal. Test all four proposed outcomes of an initial requester proposal, withdrawal requiring retry, and broker relay-only authority for every negotiation decision. All complete examples should be validated when the revised XSD is available; state and authorization checks require application-level tests.
 
 ## 15. Decisions recorded and matters for review
 
 ### Agreed direction
 
 - Core negotiation capability with `ConditionsPending` and `CounterConditionsPending`; optional in individual ordinary transactions, with no additional workflow required where no new agreement is needed.
-- Do not use `ExpectToSupply` as the negotiation state.
+- Do not use `ExpectToSupply` as the negotiation state. Support three negotiation entry paths: after `ExpectToSupply`, after an initial `WillSupply` before fulfillment when previously unidentified terms require a first agreement, and directly after `RequestReceived`. An accepted condition set cannot be reopened.
 - Accept or reject complete sets; support bilateral counterproposals.
 - Mandatory proposal expiration date/time for every proposal and counterproposal; expiry of the unresolved outstanding set requires supplier status `Unfilled` with `ConditionsExpired`. Successive counterproposals are permitted without an overall negotiation timer or a maximum number of generations.
 - Separate lending conditions and financial conditions; keep `financialInfo` for subsequent financial transactions. Use open-code `loanCondition` and `costType` vocabularies; extend code schemes for additional classifications, and use extensions for structured obligations beyond existing element semantics. Lost-book and damage costs belong to financial transactions, not conditional negotiation.
