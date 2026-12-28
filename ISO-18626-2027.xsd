@@ -142,7 +142,7 @@
 				<xs:element ref="returnInfo" minOccurs="0"/>
 				<xs:choice minOccurs="0">
 					<xs:element ref="conditionInfo"/>
-					<xs:element ref="conditionResponse"/>
+					<xs:element ref="conditionSetId"/>
 				</xs:choice>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
@@ -168,7 +168,7 @@
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
 				<xs:choice minOccurs="0">
 					<xs:element ref="conditionInfo"/>
-					<xs:element ref="conditionResponse"/>
+					<xs:element ref="conditionSetId"/>
 				</xs:choice>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
@@ -188,14 +188,14 @@
 	
 <!-- ................... -->	
 <!-- Local Data Elements -->
-<!-- ................... -->	
+<!-- ................... -->
 
 	<!-- Conditional negotiation. At least one non-empty category or extension
 	     is required. An extension-only offer must contain substantive terms. -->
 	<xs:element name="conditionInfo">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="conditionSetId" type="type_conditionSetId"/>
+				<xs:element ref="conditionSetId"/>
 				<xs:element name="previousConditionSetId" type="type_conditionSetId" minOccurs="0"/>
 				<xs:element name="proposalExpiresAt" type="type_utcDateTime"/>
 				<xs:choice>
@@ -210,15 +210,6 @@
 					</xs:sequence>
 					<xs:element name="extensions" type="type_extensions"/>
 				</xs:choice>
-			</xs:sequence>
-		</xs:complexType>
-	</xs:element>
-
-	<!-- The enclosing action or reasonForMessage carries the decision. -->
-	<xs:element name="conditionResponse">
-		<xs:complexType>
-			<xs:sequence>
-				<xs:element name="conditionSetId" type="type_conditionSetId"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -238,6 +229,8 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
+
+	<xs:element name="conditionSetId" type="type_conditionSetId"/>
 
 	<xs:element name="action" type="type_action"/>
 		
