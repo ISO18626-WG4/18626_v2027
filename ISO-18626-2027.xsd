@@ -9,6 +9,10 @@
 	Purpose: XML schema for ILL protocol ISO 18626
 	Dependencies: None
 	Change History:
+		Version 2027-1 Dec 2026
+			Extensions
+				Introduction of 18626 Extension Framework, based on NCIP Extensibility Model
+
 		Version 2021-3 Dec 2025
 	        Corrections to errors in 2021-1 XSD for the sentToPatron (typeYesNo vs. Boolean).
 			Correction for timezone in dateTime format.
