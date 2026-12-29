@@ -622,6 +622,7 @@ Change History:
 					<xs:element name="itemInfo" type="type_deliveredItem" maxOccurs="unbounded"/>
 				</xs:choice>
 				<xs:element name="URL" type="xs:string" minOccurs="0"/>
+				<xs:element ref="accessInfo" minOccurs="0"/>
 				<xs:element ref="deliveryMethod" minOccurs="0" /> 
 				<xs:element ref="address" minOccurs="0"/>
 				<xs:element name="sentToPatron" type="type_yesNo" minOccurs="0"/>
@@ -633,6 +634,36 @@ Change History:
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>	
+
+	<!-- Electronic delivery access information and communicated usage allowances. -->
+	<xs:element name="accessInfo">
+		<xs:complexType>
+			<xs:choice>
+				<xs:sequence>
+					<xs:element name="patronId" type="type_nonBlankValue"/>
+					<xs:element name="accessCredential" type="type_nonBlankValue" minOccurs="0"/>
+					<xs:element name="printingLimit" type="type_usageLimit" minOccurs="0"/>
+					<xs:element name="copyingLimit" type="type_usageLimit" minOccurs="0"/>
+				</xs:sequence>
+				<xs:sequence>
+					<xs:element name="accessCredential" type="type_nonBlankValue"/>
+					<xs:element name="printingLimit" type="type_usageLimit" minOccurs="0"/>
+					<xs:element name="copyingLimit" type="type_usageLimit" minOccurs="0"/>
+				</xs:sequence>
+				<xs:sequence>
+					<xs:element name="printingLimit" type="type_usageLimit"/>
+					<xs:element name="copyingLimit" type="type_usageLimit" minOccurs="0"/>
+				</xs:sequence>
+				<xs:element name="copyingLimit" type="type_usageLimit"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:simpleType name="type_usageLimit">
+		<xs:restriction base="xs:integer">
+			<xs:minInclusive value="-1"/>
+		</xs:restriction>
+	</xs:simpleType>
 
 	<xs:element name="deliveryMethod" type="type_schemeValuePair"/>
 	
