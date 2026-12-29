@@ -153,7 +153,11 @@ Where `totalAmount` is supplied, it represents the aggregate assessment for the 
 
 Retain `billingInfo/maximumCosts` as the overall initial fulfillment cost authorization. Charges at or below that amount do not require conditional negotiation solely on the basis of cost. Where `maximumCosts` is omitted, established financial terms apply; in the absence of such terms, no fulfillment charges are authorized without explicit acceptance.
 
-An accepted financial condition exceeding the maximum authorizes the specific agreed charges, not unrelated charges or an unrestricted increase. `conditionInfo` communicates offered and agreed terms; `financialInfo` communicates assessments and their subsequent resolution. Acceptance itself is not a charge assessment or payment.
+Where the supplier's proposed charges and the requesting agency's `maximumCosts` are expressed in different currencies, the supplying agency SHALL NOT determine authorization solely by comparing their numeric values. Where an established agreement between the participating agencies defines an applicable currency conversion mechanism, that mechanism MAY be used to determine whether the proposed charges fall within the authorized amount.
+
+In the absence of such an agreement, the supplying agency SHALL communicate the proposed charges in its assessment currency through the conditional negotiation framework and obtain acceptance before proceeding with dependent fulfillment.
+
+An accepted financial condition exceeding the maximum or expressed in a different currency authorizes the specific agreed charges, not unrelated charges or an unrestricted increase. `conditionInfo` communicates offered and agreed terms; `financialInfo` communicates assessments and their subsequent resolution. Acceptance itself is not a charge assessment or payment.
 
 ### 6.3 Cost type vocabulary
 
@@ -177,9 +181,17 @@ Tax and fee components may be reported separately. An amount already included in
 
 ### 6.4 Different local currencies
 
-The supplier's assessed currency governs the financial transaction. Financial information communicated within that transaction uses the established currency; currency shall not change silently upon a payment update. Conversion undertaken by an agency or an external payment service is outside the core financial exchange. The amount applied to the obligation is reported in the transaction currency. An external settlement reference may identify the underlying conversion or accounting record.
+### 6.4 Different local currencies
 
-An invoice covering charges from several financial transactions may have a separate aggregate accounting record outside the scope of a particular transaction. A cross-currency invoice is not a mandate for receivers to convert or add unlike currencies. The amounts attributed to a resource-sharing transaction remain in its established currency. More detailed cross-currency reconciliation, if required, can be governed through an extension.
+The supplier's assessed currency governs the financial transaction, subject to the applicable financial authorization or established agreement between the participating agencies. Financial information communicated within that transaction SHALL use the established currency.
+
+ISO 18626 does not prescribe currency conversion mechanisms, exchange-rate providers, conversion dates or rounding policies. These remain the responsibility of the participating agencies, their financial service providers or their established network agreements.
+
+Where payments are made in a currency different from the transaction currency, the amount applied to the financial obligation SHALL be reported in the established transaction currency. A subsequent payment, invoice or adjustment SHALL NOT independently change the currency of the established obligation. An external settlement reference MAY identify the underlying conversion or accounting record.
+
+An invoice covering charges from several financial transactions may have a separate aggregate accounting record outside the scope of a particular transaction. A cross-currency invoice does not require receiving systems to convert or aggregate amounts expressed in different currencies. The amounts attributable to each resource-sharing transaction remain expressed in its established currency.
+
+Additional currency conversion and reconciliation information MAY be communicated through the extension framework where required.
 
 ## 7. Billing, invoices and payments
 
