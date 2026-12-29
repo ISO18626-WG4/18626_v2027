@@ -230,7 +230,7 @@ For example, a supplier may issue an invoice for service, the requesting univers
 
 ### 7.2 Invoices
 
-An invoice may cover multiple line items, multiple resource-sharing transactions or both. The protocol need not transmit an entire invoice containing unrelated transactions. It SHALL convey the invoice identifier and the relevant charge references so the receiver can reconcile the obligation for the transaction concerned.
+An invoice may cover multiple line items, multiple resource-sharing transactions or both. An agency MAY identify eligible transactions through an external report or reconciliation process and associate the same invoice identifier with each applicable resource-sharing request. The existing request identifiers in the message header identify the request to which the invoice information applies. The protocol SHALL convey the invoice identifier and relevant charge references for that request; it need not transmit the complete invoice or a list of all other requests it covers.
 
 Proposed invoice information:
 
@@ -239,10 +239,11 @@ Proposed invoice information:
 | `invoiceId` | Identifier scoped to the invoice issuer. |
 | `invoiceDate` | Date of issuance. |
 | `invoiceDueDate` | Due date, where applicable. |
+| `invoiceAmount` | Invoiced amount attributable to the resource-sharing transaction, when communicated; establishes the baseline for an invoice-level adjustment. |
 | `appliesToLineItemId` | Repeatable references to charges associated with this transaction. |
 | `invoiceStatus` | Status of the referenced invoice. |
 
-An invoice's aggregate amount or overall payment status SHALL NOT be treated automatically as the amount owed or settled by each individual resource-sharing transaction. Where an invoice spans several transactions, reconciliation SHALL preserve the amount and relevant references attributable to each transaction. The same invoice reference may appear in more than one resource-sharing transaction; that does not mean multiple invoices were issued.
+An invoice's aggregate amount or overall payment status SHALL NOT be treated automatically as the amount owed or settled by each individual resource-sharing transaction. Where an invoice spans several transactions, reconciliation SHALL preserve the amount and relevant references attributable to each transaction. The same invoice reference may appear in more than one resource-sharing transaction; that does not indicate multiple invoices. A local or external reconciliation process MAY update multiple transactions in a batch, including their invoice association and financial status as appropriate. A supplier may perform the same function, transaction by transaction. Any resulting ISO 18626 notification remains scoped to the request identified in its header. Receipt of invoice information for one request SHALL NOT by itself change or close other requests referencing the same invoice.
 
 An institution may issue an invoice and track its payment entirely in an external system. It may report `ClosedExternally` once the applicable financial tracking obligations have been handed off. Doing so is not a declaration of payment.
 
@@ -417,10 +418,12 @@ The supplier sends a notification identifying the invoice and the related line i
 ```xml
 <financialInfo xmlns="http://illtransactions.org/2013/iso18626">
     <supplyingAgencyFinancialTransactionId>SUP-FIN-001</supplyingAgencyFinancialTransactionId>
+    <currencyCode>USD</currencyCode>
     <invoiceInfo>
         <invoiceId>INV-2027-018</invoiceId>
         <invoiceDate>2027-01-15</invoiceDate>
         <invoiceDueDate>2027-02-15</invoiceDueDate>
+        <invoiceAmount>35.00</invoiceAmount>
         <appliesToLineItemId>001</appliesToLineItemId>
         <appliesToLineItemId>002</appliesToLineItemId>
         <invoiceStatus>Outstanding</invoiceStatus>
@@ -428,7 +431,7 @@ The supplier sends a notification identifying the invoice and the related line i
 </financialInfo>
 ```
 
-The same invoice may include charges for other resource-sharing transactions. Their charges need not be repeated. Where payment is managed outside the ILL system, the supplier may report:
+The same invoice may include charges for other resource-sharing transactions. For example, a supplier may run a monthly report of qualifying requests, issue one consolidated invoice and associate its identifier with each request in the report. Each request retains its own identifiers, allocated charges and financial status. The supplier may apply appropriate financial status updates to those requests through its local or external reconciliation process. Where those updates are communicated through ISO 18626, each notification identifies the applicable request and shared invoice reference; unrelated charges are not repeated. Where payment is managed outside the ILL system, the supplier may report:
 
 ```xml
 <financialInfo xmlns="http://illtransactions.org/2013/iso18626">
@@ -436,8 +439,16 @@ The same invoice may include charges for other resource-sharing transactions. Th
     <financialStatus>ClosedExternally</financialStatus>
 </financialInfo>
 ```
+The invoice may remain outstanding in the external financial system; the ClosedExternally status does not indicate that payment has been received or that the financial obligation has been discharged. Once fulfillment is complete and no further protocol-level financial tracking is required, the resource-sharing transaction may close.
 
-The invoice remains outstanding in its external financial system; this message does not claim that the invoice was paid. Once fulfillment is complete, the resource-sharing transaction can close.
+For networks that want to retain transaction-level financial tracking, individual transactions may be reported as `Settled` once all associated financial obligations are resolved.
+
+```xml
+<financialInfo xmlns="http://illtransactions.org/2013/iso18626">
+    <supplyingAgencyFinancialTransactionId>SUP-FIN-001</supplyingAgencyFinancialTransactionId>
+    <financialStatus>Settled</financialStatus>
+</financialInfo>
+```
 
 ### 11.4 Payment before fulfillment
 
@@ -479,6 +490,8 @@ Resupply of incorrect material does not independently authorize duplicate charge
 ### 11.8 Consortial settlement and taxes
 
 For a network clearing service, assessed charges may include separate service, shipping and tax line items in one currency. The supplier reports the charges as assessed, and an applicable account, voucher, IFM or other payment/settlement reference may be reported when available. The transaction can be settled when verified, or closed externally where the network handles subsequent accounting. The requesting agency need not reproduce tax or currency calculations.
+
+Where reciprocal lending activity is reconciled through an established account, agencies MAY identify the billing arrangement using `billingMethod` with the value `Account`. Counting transactions, calculating net balances and settling periodic obligations remain outside the scope of the protocol. The resulting invoice associations and financial status updates may be recorded against each affected request, as described in Sections 7.2 and 11.3. Using an account does not imply that individual transactions are free of charge or that payment has been received. Where no transaction-level financial data is exchanged, the ordinary fulfillment workflow remains sufficient. Identification of the applicable network or interagency agreement, including where agencies participate in multiple overlapping arrangements, is covered under Broker/Network to Network functionality.
 
 ### 11.9 Priority service and service charges
 
