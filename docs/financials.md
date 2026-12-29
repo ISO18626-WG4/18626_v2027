@@ -269,6 +269,31 @@ Proof-of-payment information SHOULD use an authoritative reference, for example,
 
 A partial payment may be recorded, and its status reported, including the remaining obligation where relevant. The standard does not define installment schedules, payment plans or their management. The protocol does not split an invoice into scheduled installments.
 
+### 7.4 Prepayment requirements
+
+A supplying agency MAY require payment before fulfilling a specific resource-sharing request. Prepayment requirements may vary according to the requested service, material, applicable agreement or transaction.
+
+Where prepayment requires explicit agreement, the supplying agency SHALL communicate the requirement using `prepaymentRequired` within `conditionInfo`. This requirement MAY be proposed independently of lending or monetary conditions.
+
+| Value | Meaning |
+|---|---|
+| `Y` | Payment SHALL be received and verified before dependent fulfillment. |
+| `N` | Prepayment is not required for the proposed transaction. |
+
+```xml
+<conditionInfo>
+    <conditionSetId>REQ-2027-001-001</conditionSetId>
+    <proposalExpiresAt>2027-01-20T17:00:00Z</proposalExpiresAt>
+    <prepaymentRequired>Y</prepaymentRequired>
+</conditionInfo>
+```
+
+Omission of `prepaymentRequired` does not override established payment terms between the participating agencies.
+
+Accepting a condition set that includes a prepayment requirement constitutes agreement to that requirement, not confirmation that payment has occurred.
+
+Payment is performed externally. Payment information and financial resolution MAY subsequently be communicated using `financialInfo` and existing notification mechanisms.
+
 ## 8. Financial status and closure
 
 Financial status and the existing fulfillment status represent independent aspects of the transaction. The completion of a loan or copy does not necessarily settle a charge. Payment may also be completed before fulfillment.
