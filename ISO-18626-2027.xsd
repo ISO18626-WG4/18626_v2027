@@ -236,6 +236,7 @@ Change History:
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
 				<xs:element ref="itemRefs" minOccurs="0"/>
 				<xs:element ref="shippingInfo" minOccurs="0"/>
+				<xs:element ref="shippingLabel" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="lostInfo" minOccurs="0"/>
 				<xs:element ref="damagedInfo" minOccurs="0"/>
 				<xs:element ref="replacementInfo" minOccurs="0" maxOccurs="unbounded"/>
@@ -722,19 +723,23 @@ Change History:
 	
 	<xs:element name="paymentMethod" type="type_schemeValuePair"/>
 	
-	<xs:element name="physicalAddress">
-		<xs:complexType>
-			<xs:sequence>
-				<xs:element name="line1" type="xs:string" minOccurs="0"/>
-				<xs:element name="line2" type="xs:string" minOccurs="0"/>
-				<xs:element name="locality" type="xs:string" minOccurs="0"/>
-				<xs:element name="postalCode" type="xs:string" minOccurs="0"/>
-				<xs:element name="region" type="xs:string" minOccurs="0"/>
-				<xs:element name="country" type="type_schemeValuePair" minOccurs="0"/>	<!-- ISO 3166-1 -->
-			</xs:sequence>
-		</xs:complexType>
-	</xs:element>	
-	
+	<xs:complexType name="type_physicalAddress">
+		<xs:sequence>
+			<xs:element name="line1" type="xs:string" minOccurs="0"/>
+			<xs:element name="line2" type="xs:string" minOccurs="0"/>
+			<xs:element name="locality" type="xs:string" minOccurs="0"/>
+			<xs:element name="postalCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="region" type="xs:string" minOccurs="0"/>
+			<xs:element name="country" type="type_schemeValuePair" minOccurs="0"/> <!-- ISO 3166-1 -->
+			<xs:element name="name" type="xs:string" minOccurs="0"/>
+			<xs:element name="contactName" type="xs:string" minOccurs="0"/>
+			<xs:element name="phone" type="xs:string" minOccurs="0"/>
+			<xs:element name="libraryCode" type="type_schemeValuePair" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="physicalAddress" type="type_physicalAddress"/>
+
 	<xs:element name="publicationInfo">
 		<xs:complexType>
 			<xs:sequence>
@@ -755,6 +760,7 @@ Change History:
 				<xs:element ref="address" minOccurs="0"/>
 				<xs:element ref="deliveryMethod" minOccurs="0"/>
 				<xs:element ref="courierName" minOccurs="0"/>
+				<xs:element ref="shippingLabel" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
@@ -815,6 +821,7 @@ Change History:
 				<xs:element name="returnAgencyId" type="type_agencyId" minOccurs="0"/>
 				<xs:element name="name" type="xs:string" minOccurs="0"/>
 				<xs:element ref="physicalAddress" minOccurs="0"/>
+				<xs:element ref="shippingLabel" minOccurs="0" maxOccurs="unbounded"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>	
@@ -860,6 +867,36 @@ Change History:
 
 	<xs:element name="serviceLevel" type="type_schemeValuePair"/>
 	
+	<!-- A label is an instruction/document, not a dispatch event. -->
+	<xs:simpleType name="type_nonBlankURI">
+		<xs:restriction base="xs:anyURI">
+			<xs:minLength value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_shippingLabel">
+		<xs:sequence>
+			<xs:element name="URL" type="type_nonBlankURI"/>
+			<xs:element ref="courierName" minOccurs="0"/>
+			<xs:element name="trackingId" type="type_nonBlankValue" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="shippingLabel" type="type_shippingLabel"/>
+
+	<!-- Actual coverage for an identified physical item, not a charge. -->
+	<xs:complexType name="type_insuranceInfo">
+		<xs:sequence>
+			<xs:element name="itemId" type="type_nonBlankValue"/>
+			<xs:element name="insuranceCarrier" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="insuredValue" type="type_costs" minOccurs="0"/>
+			<xs:element name="policyNumber" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="trackingId" type="type_nonBlankValue" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="insuranceInfo" type="type_insuranceInfo"/>
+
 	<xs:element name="shippingInfo">
 		<xs:complexType>
 			<xs:sequence>
@@ -875,6 +912,7 @@ Change History:
 				<xs:element name="insuranceThirdParty" type="type_yesNo" minOccurs="0"/>
 				<xs:element name="thirdPartyName" type="xs:string" minOccurs="0"/>
 				<xs:element name="insuranceCosts" type="type_costs" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="insuranceInfo" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
