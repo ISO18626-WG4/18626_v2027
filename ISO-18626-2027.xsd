@@ -157,7 +157,7 @@
 			<xs:sequence>
 				<xs:element name="header" type="type_supplyingAgencyMessageHeader"/>
 				<xs:element ref="messageInfo"/>
-				<xs:element ref="statusInfo"/>
+				<xs:element ref="statusInfo" minOccurs="0"/>
 				<xs:element ref="retryInfo" minOccurs="0"/>
 				<xs:element ref="deliveryInfo" minOccurs="0"/>
 				<xs:element ref="shippingInfo" minOccurs="0"/>
