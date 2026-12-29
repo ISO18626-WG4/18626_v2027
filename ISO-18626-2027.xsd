@@ -202,6 +202,7 @@ Change History:
 				<xs:element ref="deliveryInfo" minOccurs="0"/>
 				<xs:element ref="shippingInfo" minOccurs="0"/>
 				<xs:element ref="returnInfo" minOccurs="0"/>
+				<xs:element ref="returnedItems" minOccurs="0"/>
 				<xs:choice minOccurs="0">
 					<xs:element ref="conditionInfo"/>
 					<xs:element ref="conditionSetId"/>
@@ -229,6 +230,8 @@ Change History:
 				<xs:element name="header" type="type_requestingAgencyMessageHeader"/>
 				<xs:element ref="action"/>
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
+				<xs:element ref="itemRefs" minOccurs="0"/>
+				<xs:element ref="shippingInfo" minOccurs="0"/>
 				<xs:choice minOccurs="0">
 					<xs:element ref="conditionInfo"/>
 					<xs:element ref="conditionSetId"/>
@@ -287,6 +290,13 @@ Change History:
 				<xs:element name="proposalExpiresAt" type="type_utcDateTime"/>
 				<xs:choice>
 					<xs:sequence>
+						<xs:element ref="availableItems"/>
+						<xs:element ref="lendingConditions" minOccurs="0"/>
+						<xs:element ref="financialConditions" minOccurs="0"/>
+						<xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/>
+						<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+					</xs:sequence>
+					<xs:sequence>
 						<xs:element ref="lendingConditions"/>
 						<xs:element ref="financialConditions" minOccurs="0"/>
 						<xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/>
@@ -325,6 +335,101 @@ Change History:
 
 	<xs:element name="conditionSetId" type="type_conditionSetId"/>
 
+	<!-- Multi-unit physical loans. Structured selectors are distinct
+		 from legacy free-text volume/issue fields. Transaction membership,
+		 cross-message uniqueness, and state-dependent rules are application checks. -->
+	<xs:element name="requestedItems">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="requestedItem" type="type_bibliographicUnit" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="availableItems">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="availableItem" type="type_bibliographicUnit" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="itemRefs" type="type_itemReferences"/>
+	<xs:element name="returnedItems" type="type_itemReferences"/>
+
+	<xs:simpleType name="type_nonBlankValue">
+		<xs:restriction base="xs:string">
+			<xs:pattern value=".*\S.*"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:group name="group_bibliographicUnit">
+		<xs:choice>
+			<xs:sequence>
+				<xs:element name="volume" type="type_nonBlankValue"/>
+				<xs:element name="issue" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="number" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="part" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="supplement" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="chronology" type="type_nonBlankValue" minOccurs="0"/>
+			</xs:sequence>
+			<xs:sequence>
+				<xs:element name="issue" type="type_nonBlankValue"/>
+				<xs:element name="number" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="part" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="supplement" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="chronology" type="type_nonBlankValue" minOccurs="0"/>
+			</xs:sequence>
+			<xs:sequence>
+				<xs:element name="number" type="type_nonBlankValue"/>
+				<xs:element name="part" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="supplement" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="chronology" type="type_nonBlankValue" minOccurs="0"/>
+			</xs:sequence>
+			<xs:sequence>
+				<xs:element name="part" type="type_nonBlankValue"/>
+				<xs:element name="supplement" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element name="chronology" type="type_nonBlankValue" minOccurs="0"/>
+			</xs:sequence>
+			<xs:sequence>
+				<xs:element name="supplement" type="type_nonBlankValue"/>
+				<xs:element name="chronology" type="type_nonBlankValue" minOccurs="0"/>
+			</xs:sequence>
+			<xs:element name="chronology" type="type_nonBlankValue"/>
+		</xs:choice>
+	</xs:group>
+
+	<xs:complexType name="type_bibliographicUnit">
+		<xs:group ref="group_bibliographicUnit"/>
+	</xs:complexType>
+
+	<!-- One stable supplier-assigned identifier per physical item in a transaction.
+		 A barcode is not required; a transaction-specific identifier is permitted. -->
+	<xs:complexType name="type_deliveredItem">
+		<xs:sequence>
+			<xs:element name="itemId" type="type_nonBlankValue"/>
+			<xs:element name="bibliographicUnit" type="type_bibliographicUnit" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- References use the supplier's itemId, not a requester-local identifier.
+		 Event membership and identifier stability are application-level checks. -->
+	<xs:complexType name="type_itemReferences">
+		<xs:sequence>
+			<xs:element name="itemId" type="type_nonBlankValue" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- Package membership is transaction-specific. Distinct transactions may
+		 share a courier/tracking identifier for a consolidated physical shipment. -->
+	<xs:complexType name="type_packageInfo">
+		<xs:sequence>
+			<xs:element ref="courierName" minOccurs="0"/>
+			<xs:element name="trackingId" type="type_nonBlankValue" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="itemId" type="type_nonBlankValue" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
 	<xs:element name="action" type="type_action"/>
 		
 	<xs:element name="address">
@@ -359,8 +464,14 @@ Change History:
 				<xs:element ref="edition" minOccurs="0"/>
 				<xs:element name="titleOfComponent" type="xs:string" minOccurs="0"/>
 				<xs:element name="authorOfComponent" type="xs:string" minOccurs="0"/>
-				<xs:element ref="volume" minOccurs="0" maxOccurs="unbounded"/>
-				<xs:element name="issue" type="xs:string" minOccurs="0"/>
+				<xs:choice minOccurs="0">
+					<xs:sequence>
+						<xs:element ref="volume" maxOccurs="unbounded"/>
+						<xs:element name="issue" type="xs:string" minOccurs="0"/>
+					</xs:sequence>
+					<xs:element name="issue" type="xs:string"/>
+					<xs:element ref="requestedItems"/>
+				</xs:choice>
 				<xs:element name="pagesRequested" type="xs:string" minOccurs="0"/>
 				<xs:element name="estimatedNoPages" type="xs:string" minOccurs="0"/>
 				<xs:element ref="bibliographicItemId" minOccurs="0" maxOccurs="unbounded"/>
@@ -415,7 +526,10 @@ Change History:
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="dateSent" type="type_utcDateTime"/>
-				<xs:element name="itemId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/> 
+				<xs:choice minOccurs="0">
+					<xs:element name="itemId" type="xs:string" maxOccurs="unbounded"/>
+					<xs:element name="itemInfo" type="type_deliveredItem" maxOccurs="unbounded"/>
+				</xs:choice>
 				<xs:element name="URL" type="xs:string" minOccurs="0"/>
 				<xs:element ref="deliveryMethod" minOccurs="0" /> 
 				<xs:element ref="address" minOccurs="0"/>
@@ -627,8 +741,14 @@ Change History:
 	<xs:element name="shippingInfo">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element ref="courierName" minOccurs="0"/>
-				<xs:element name="trackingId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:choice minOccurs="0">
+					<xs:sequence>
+						<xs:element ref="courierName"/>
+						<xs:element name="trackingId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:element name="trackingId" type="xs:string" maxOccurs="unbounded"/>
+					<xs:element name="packageInfo" type="type_packageInfo" maxOccurs="unbounded"/>
+				</xs:choice>
 				<xs:element name="insurance" type="type_yesNo" minOccurs="0"/>
 				<xs:element name="insuranceThirdParty" type="type_yesNo" minOccurs="0"/>
 				<xs:element name="thirdPartyName" type="xs:string" minOccurs="0"/>
@@ -988,6 +1108,8 @@ Change History:
 			<xs:enumeration value="ExpectToSupply"/>
 			<xs:enumeration value="WillSupply"/>
 			<xs:enumeration value="Loaned"/>
+			<xs:enumeration value="PartiallyLoaned"/>
+			<xs:enumeration value="PartiallyReturned"/>
 			<xs:enumeration value="Overdue"/>
 			<xs:enumeration value="Recalled"/>
 			<xs:enumeration value="RetryPossible"/>
