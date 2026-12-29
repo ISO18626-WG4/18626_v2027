@@ -203,6 +203,10 @@ Change History:
 				<xs:element ref="shippingInfo" minOccurs="0"/>
 				<xs:element ref="returnInfo" minOccurs="0"/>
 				<xs:element ref="returnedItems" minOccurs="0"/>
+				<xs:element ref="itemRefs" minOccurs="0"/>
+				<xs:element ref="lostInfo" minOccurs="0"/>
+				<xs:element ref="damagedInfo" minOccurs="0"/>
+				<xs:element ref="replacementInfo" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:choice minOccurs="0">
 					<xs:element ref="conditionInfo"/>
 					<xs:element ref="conditionSetId"/>
@@ -232,6 +236,9 @@ Change History:
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
 				<xs:element ref="itemRefs" minOccurs="0"/>
 				<xs:element ref="shippingInfo" minOccurs="0"/>
+				<xs:element ref="lostInfo" minOccurs="0"/>
+				<xs:element ref="damagedInfo" minOccurs="0"/>
+				<xs:element ref="replacementInfo" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:choice minOccurs="0">
 					<xs:element ref="conditionInfo"/>
 					<xs:element ref="conditionSetId"/>
@@ -356,6 +363,90 @@ Change History:
 
 	<xs:element name="itemRefs" type="type_itemReferences"/>
 	<xs:element name="returnedItems" type="type_itemReferences"/>
+
+	<!-- Incident information identifies original loaned items. It is not a return receipt.
+	     At least one substantive field, consistency of nested/message-level references,
+	     and state-dependent incident reporting are application checks. -->
+	<xs:element name="lostInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="itemRefs" minOccurs="0"/>
+				<xs:element name="lostDate" type="xs:date" minOccurs="0"/>
+				<xs:element name="lostReason" type="type_schemeValuePair" minOccurs="0"/>
+				<xs:element name="note" type="xs:string" minOccurs="0"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="damagedInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="itemRefs" minOccurs="0"/>
+				<xs:element name="damageDate" type="xs:date" minOccurs="0"/>
+				<xs:element name="damageType" type="type_schemeValuePair" minOccurs="0"/>
+				<xs:element name="note" type="xs:string" minOccurs="0"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Replacement arrangements are independent of fulfillment and financial statuses.
+	     itemRefs identifies the original affected material, not the replacement shipment.
+	     A replacement may cover an entire set even if only one original item was lost. -->
+	<xs:element name="replacementInfo" type="type_replacementInfo"/>
+
+	<xs:complexType name="type_replacementInfo">
+		<xs:sequence>
+			<xs:element name="replacementId" type="type_nonBlankValue"/>
+			<xs:element name="replacementStatus" type="type_replacementStatus"/>
+			<xs:element ref="itemRefs" minOccurs="0"/>
+			<xs:element name="appliesToLineItemId" type="type_financialIdentifier" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element ref="bibliographicItemId" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="replacementItemUrl" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="replacementDueDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="replacementDeliveryAddress" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element ref="physicalAddress"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="purchaseDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="purchaseReference" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="shippingInfo" type="type_replacementShippingInfo" minOccurs="0"/>
+			<xs:element name="note" type="xs:string" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- Only flat courier/tracking data is supported for replacement shipments.
+	     Do not reuse packageInfo's original loan-item references. -->
+	<xs:complexType name="type_replacementShippingInfo">
+		<xs:sequence>
+			<xs:choice>
+				<xs:sequence>
+					<xs:element ref="courierName"/>
+					<xs:element name="trackingId" type="type_nonBlankValue" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:element name="trackingId" type="type_nonBlankValue" maxOccurs="unbounded"/>
+			</xs:choice>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="type_replacementStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Requested"/>
+			<xs:enumeration value="Proposed"/>
+			<xs:enumeration value="Approved"/>
+			<xs:enumeration value="Purchased"/>
+			<xs:enumeration value="Shipped"/>
+			<xs:enumeration value="Received"/>
+			<xs:enumeration value="Accepted"/>
+			<xs:enumeration value="Rejected"/>
+		</xs:restriction>
+	</xs:simpleType>
 
 	<xs:simpleType name="type_nonBlankValue">
 		<xs:restriction base="xs:string">
@@ -978,6 +1069,9 @@ Change History:
 			<xs:enumeration value="ShippedForward"/>
 			<xs:enumeration value="Notification"/>
 			<xs:enumeration value="Lost"/>
+			<xs:enumeration value="Damaged"/>
+			<xs:enumeration value="Found"/>
+			<xs:enumeration value="ClaimReturned"/>
 			<xs:enumeration value="AcceptConditions"/>
 			<xs:enumeration value="RejectConditions"/>
 			<xs:enumeration value="CounterProposal"/>
@@ -1069,6 +1163,7 @@ Change History:
 			<xs:enumeration value="CancelResponse"/>
 			<xs:enumeration value="StatusChange"/>
 			<xs:enumeration value="Notification"/>
+			<xs:enumeration value="Found"/>
 			<xs:enumeration value="ConditionsAccepted"/>
 			<xs:enumeration value="ConditionsRejected"/>
 			<xs:enumeration value="CounterProposal"/>
@@ -1111,6 +1206,7 @@ Change History:
 			<xs:enumeration value="PartiallyLoaned"/>
 			<xs:enumeration value="PartiallyReturned"/>
 			<xs:enumeration value="Overdue"/>
+			<xs:enumeration value="DeclaredLost"/>
 			<xs:enumeration value="Recalled"/>
 			<xs:enumeration value="RetryPossible"/>
 			<xs:enumeration value="Unfilled"/>
