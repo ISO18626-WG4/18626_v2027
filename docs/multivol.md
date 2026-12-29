@@ -1,7 +1,7 @@
 # ISO 18626 Multi-volume and Multi-issue Loans (Draft)
 
 **Target:** ISO 18626:2027  
-**Status:** Working draft v0.4 for WG4 discussion, 28 December 2026  
+**Status:** Working draft v0.4 
 **Branch:** `5--multivol`, based on `4--financials`; initial pull request targets `4--financials`, not `main`.   
 **Dependencies:** Extensions, Conditional Negotiation Framework and Financial Tags.
 
