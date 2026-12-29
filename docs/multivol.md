@@ -2,6 +2,7 @@
 
 **Target:** ISO 18626:2027  
 **Status:** Working draft v0.4
+
 **Branch:** `5--multivol`, based on `4--financials`; initial pull request targets `4--financials`, not `main`.   
 **Dependencies:** Extensions, Conditional Negotiation Framework and Financial Tags.
 
