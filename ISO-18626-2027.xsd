@@ -59,6 +59,17 @@ Change History:
         	Removed loanCondition from serviceInfo, retryInfo and deliveryInfo.
         	Removed offeredCosts from retryInfo.
 
+		Financial Information
+			Added optional financialInfo to Request, SupplyingAgencyMessage and RequestingAgencyMessage.
+			Added financial responsibility, billing method, financial transaction identifiers and transaction-level currency.
+			Added identifiable line items, adjustments, invoices, payments and overall financial status.
+			Added closed financial, obligation and payment status types.
+			Retained billingInfo/maximumCosts for initial cost authorization.
+			Reused the existing open-code scheme for cost type, currency, billing and payment methods.
+			Superseded deliveryCosts with financialInfo; no new message or action types.
+			Added extension points to financialInfo and individual financial records.
+			Added optional prepaymentRequired to conditionInfo; prepayment-only proposals are supported.
+
 		Version 2021-3 Dec 2025
 	        Corrections to errors in 2021-1 XSD for the sentToPatron (typeYesNo vs. Boolean).
 			Correction for timezone in dateTime format.
@@ -165,6 +176,7 @@ Change History:
 				<xs:element ref="patronInfo" minOccurs="0"/>
 				<xs:element ref="billingInfo" minOccurs="0"/>
 				<xs:element ref="conditionInfo" minOccurs="0"/>
+				<xs:element ref="financialInfo" minOccurs="0"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
@@ -194,6 +206,7 @@ Change History:
 					<xs:element ref="conditionInfo"/>
 					<xs:element ref="conditionSetId"/>
 				</xs:choice>
+				<xs:element ref="financialInfo" minOccurs="0"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
@@ -220,6 +233,7 @@ Change History:
 					<xs:element ref="conditionInfo"/>
 					<xs:element ref="conditionSetId"/>
 				</xs:choice>
+				<xs:element ref="financialInfo" minOccurs="0"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
@@ -240,7 +254,30 @@ Change History:
 <!-- Local Data Elements -->
 <!-- ................... -->
 
-	<!-- Conditional negotiation. At least one non-empty category or extension
+	<!-- Optional, incremental financial information. The application SHALL require
+	     substantive event data, exactly one currencyCode whenever monetary amounts
+	     occur, and the applicable identifiers. Authorization, currency consistency,
+	     event ordering, and settlement are application-level rules (XSD 1.0). -->
+	<xs:element name="financialInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="financialResponsibility" type="type_agencyId" minOccurs="0"/>
+				<xs:element name="billingMethod" type="type_schemeValuePair" minOccurs="0"/>
+				<xs:element name="requestingAgencyFinancialTransactionId" type="type_financialIdentifier" minOccurs="0"/>
+				<xs:element name="supplyingAgencyFinancialTransactionId" type="type_financialIdentifier" minOccurs="0"/>
+				<xs:element name="currencyCode" type="type_schemeValuePair" minOccurs="0"/>
+				<xs:element name="lineItems" type="type_financialLineItems" minOccurs="0"/>
+				<xs:element name="adjustments" type="type_financialAdjustments" minOccurs="0"/>
+				<xs:element name="totalAmount" type="type_financialAmount" minOccurs="0"/>
+				<xs:element name="financialStatus" type="type_financialStatus" minOccurs="0"/>
+				<xs:element name="invoiceInfo" type="type_invoiceInfo" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="paymentInfo" type="type_paymentInfo" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Conditional negotiation. At least one non-empty category, prepayment term or extension
 	     is required. An extension-only offer must contain substantive terms. -->
 	<xs:element name="conditionInfo">
 		<xs:complexType>
@@ -252,10 +289,16 @@ Change History:
 					<xs:sequence>
 						<xs:element ref="lendingConditions"/>
 						<xs:element ref="financialConditions" minOccurs="0"/>
+						<xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/>
 						<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 					</xs:sequence>
 					<xs:sequence>
 						<xs:element ref="financialConditions"/>
+						<xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/>
+						<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+					</xs:sequence>
+					<xs:sequence>
+						<xs:element name="prepaymentRequired" type="type_yesNo"/>
 						<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 					</xs:sequence>
 					<xs:element name="extensions" type="type_extensions"/>
@@ -379,7 +422,7 @@ Change History:
 				<xs:element name="sentToPatron" type="type_yesNo" minOccurs="0"/>
 				<xs:element ref="itemFormat" minOccurs="0"/>
 				<xs:element name="serviceType" type="type_serviceType" minOccurs="0"/>
-				<!-- <xs:element name="deliveryCosts" type="type_costs" minOccurs="0" maxOccurs="unbounded"/> Defer until financial review-->
+				<!-- Assessed delivery charges are communicated in financialInfo. -->
 				<xs:element ref="paymentMethod" minOccurs="0"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
@@ -696,6 +739,86 @@ Change History:
 		</xs:restriction>
 	</xs:simpleType>
 
+	<!-- Identifiers retain their lexical form and may not be blank. -->
+	<xs:simpleType name="type_financialIdentifier">
+		<xs:restriction base="xs:string">
+			<xs:pattern value=".*\S.*"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- Monetary amounts are magnitudes in the enclosing transaction currency.
+	     Refunds are payment events; adjustments report revised amounts. -->
+	<xs:simpleType name="type_financialAmount">
+		<xs:restriction base="xs:decimal">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_financialLineItems">
+		<xs:sequence>
+			<xs:element name="lineItem" type="type_financialLineItem" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- A first assessment requires costType and monetaryValue; a later
+	     status-only update may omit them. -->
+	<xs:complexType name="type_financialLineItem">
+		<xs:sequence>
+			<xs:element name="lineItemId" type="type_financialIdentifier"/>
+			<xs:element name="costType" type="type_schemeValuePair" minOccurs="0"/>
+			<xs:element name="monetaryValue" type="type_financialAmount" minOccurs="0"/>
+			<xs:element name="chargeStatus" type="type_financialObligationStatus" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_financialAdjustments">
+		<xs:sequence>
+			<xs:element name="adjustment" type="type_financialAdjustment" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_financialAdjustment">
+		<xs:sequence>
+			<xs:element name="adjustmentId" type="type_financialIdentifier"/>
+			<xs:choice>
+				<xs:element name="appliesToLineItemId" type="type_financialIdentifier"/>
+				<xs:element name="appliesToInvoiceId" type="type_financialIdentifier"/>
+			</xs:choice>
+			<xs:element name="revisedAmount" type="type_financialAmount"/>
+			<xs:element name="adjustmentReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- Invoice identifier is issuer-scoped; the header establishes request scope.
+	     Allocated amounts are not aggregate amounts across unrelated requests. -->
+	<xs:complexType name="type_invoiceInfo">
+		<xs:sequence>
+			<xs:element name="invoiceId" type="type_financialIdentifier"/>
+			<xs:element name="invoiceDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="invoiceDueDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="invoiceAmount" type="type_financialAmount" minOccurs="0"/>
+			<xs:element name="appliesToLineItemId" type="type_financialIdentifier" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="invoiceStatus" type="type_financialObligationStatus" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_paymentInfo">
+		<xs:sequence>
+			<xs:element name="paymentReference" type="type_financialIdentifier"/>
+			<xs:element ref="paymentMethod" minOccurs="0"/>
+			<xs:element name="paymentStatus" type="type_paymentStatus" minOccurs="0"/>
+			<xs:element name="paymentDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="paymentAmount" type="type_financialAmount" minOccurs="0"/>
+			<xs:element name="appliesToInvoiceId" type="type_financialIdentifier" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="appliesToLineItemId" type="type_financialIdentifier" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="proofOfPayment" type="type_financialIdentifier" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
 	<!-- Proposed financial terms, not assessed financial transactions.
 	     costType is an open code using the existing scheme mechanism. -->
 	<xs:complexType name="type_financialCondition">
@@ -765,6 +888,43 @@ Change History:
              <xs:enumeration value="mustUnderstand"/>
         </xs:restriction>
     </xs:simpleType>
+
+	<xs:simpleType name="type_financialStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Outstanding"/>
+			<xs:enumeration value="PartiallySettled"/>
+			<xs:enumeration value="Settled"/>
+			<xs:enumeration value="Disputed"/>
+			<xs:enumeration value="ClosedExternally"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_financialObligationStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Outstanding"/>
+			<xs:enumeration value="PartiallySettled"/>
+			<xs:enumeration value="Settled"/>
+			<xs:enumeration value="Disputed"/>
+			<xs:enumeration value="PartiallyWaived"/>
+			<xs:enumeration value="Waived"/>
+			<xs:enumeration value="WrittenOff"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_paymentStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Pending"/>
+			<xs:enumeration value="Authorized"/>
+			<xs:enumeration value="InProcess"/>
+			<xs:enumeration value="PartiallyPaid"/>
+			<xs:enumeration value="Paid"/>
+			<xs:enumeration value="Declined"/>
+			<xs:enumeration value="Failed"/>
+			<xs:enumeration value="PartiallyRefunded"/>
+			<xs:enumeration value="Refunded"/>
+			<xs:enumeration value="Reversed"/>
+		</xs:restriction>
+	</xs:simpleType>
 
 	<xs:simpleType name="type_messageStatus">
 		<xs:restriction base="xs:string">
