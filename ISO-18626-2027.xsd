@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <!-- Written by: Ed Davidson (OCLC), Schema validated using XMLPad v3.0.2.1 (Build 07/05/2008) -->
 <!-- Updated by: Abhijeet Roy (OCLC), Version 2021-2 June 2022, Schema validated using Eclipse IDE Version: 2021-09 (4.21.0) -->
 <!-- Updated by: Allen Jones (The New School), Version 2021-3 December 2025 -->
@@ -165,8 +165,7 @@ Change History:
 		Version 1.0 2014
 			First Cut 
  -->
- 
- <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://illtransactions.org/2027/iso18626" targetNamespace="http://illtransactions.org/2027/iso18626" elementFormDefault="qualified" attributeFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://illtransactions.org/2027/iso18626" targetNamespace="http://illtransactions.org/2027/iso18626" elementFormDefault="qualified" attributeFormDefault="qualified">
 	<xs:element name="ISO18626Message">
 		<xs:complexType>
 			<xs:sequence>
@@ -329,32 +328,7 @@ Change History:
 				<xs:element ref="conditionSetId"/>
 				<xs:element name="previousConditionSetId" type="type_conditionSetId" minOccurs="0"/>
 				<xs:element ref="proposalExpiresAt"/>
-				<xs:choice>
-					<xs:sequence>
-						<xs:element ref="availableItems"/>
-						<xs:element ref="lendingConditions" minOccurs="0"/>
-						<xs:element ref="financialConditions" minOccurs="0"/>
-						<xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/>
-						<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
-					</xs:sequence>
-					<xs:sequence>
-						<xs:element ref="lendingConditions"/>
-						<xs:element ref="financialConditions" minOccurs="0"/>
-						<xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/>
-						<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
-					</xs:sequence>
-					<xs:sequence>
-						<xs:element ref="financialConditions"/>
-						<xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/>
-						<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
-					</xs:sequence>
-					<xs:sequence>
-						<xs:element name="prepaymentRequired" type="type_yesNo"/>
-						<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
-					</xs:sequence>
-					<xs:element name="extensions" type="type_extensions"/>
-				</xs:choice>
-			</xs:sequence>
+				<xs:choice><xs:sequence><xs:element name="serviceType" type="type_serviceType"/><xs:element ref="serviceLevel" minOccurs="0"/><xs:element name="publicationType" type="type_schemeValuePair" minOccurs="0"/><xs:element ref="itemFormat" minOccurs="0"/><xs:element ref="bibliographicInfo" minOccurs="0"/><xs:element name="dueDate" type="type_utcDateTime" minOccurs="0"/><xs:element ref="deliveryMethod" minOccurs="0"/><xs:element ref="courierName" minOccurs="0"/><xs:element ref="paymentMethod" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="serviceLevel"/><xs:element name="publicationType" type="type_schemeValuePair" minOccurs="0"/><xs:element ref="itemFormat" minOccurs="0"/><xs:element ref="bibliographicInfo" minOccurs="0"/><xs:element name="dueDate" type="type_utcDateTime" minOccurs="0"/><xs:element ref="deliveryMethod" minOccurs="0"/><xs:element ref="courierName" minOccurs="0"/><xs:element ref="paymentMethod" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element name="publicationType" type="type_schemeValuePair"/><xs:element ref="itemFormat" minOccurs="0"/><xs:element ref="bibliographicInfo" minOccurs="0"/><xs:element name="dueDate" type="type_utcDateTime" minOccurs="0"/><xs:element ref="deliveryMethod" minOccurs="0"/><xs:element ref="courierName" minOccurs="0"/><xs:element ref="paymentMethod" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="itemFormat"/><xs:element ref="bibliographicInfo" minOccurs="0"/><xs:element name="dueDate" type="type_utcDateTime" minOccurs="0"/><xs:element ref="deliveryMethod" minOccurs="0"/><xs:element ref="courierName" minOccurs="0"/><xs:element ref="paymentMethod" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="bibliographicInfo"/><xs:element name="dueDate" type="type_utcDateTime" minOccurs="0"/><xs:element ref="deliveryMethod" minOccurs="0"/><xs:element ref="courierName" minOccurs="0"/><xs:element ref="paymentMethod" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element name="dueDate" type="type_utcDateTime"/><xs:element ref="deliveryMethod" minOccurs="0"/><xs:element ref="courierName" minOccurs="0"/><xs:element ref="paymentMethod" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="deliveryMethod"/><xs:element ref="courierName" minOccurs="0"/><xs:element ref="paymentMethod" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="courierName"/><xs:element ref="paymentMethod" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="paymentMethod"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="requestedDeliveryInfo"/><xs:element ref="availableItems" minOccurs="0"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="availableItems"/><xs:element ref="lendingConditions" minOccurs="0"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="lendingConditions"/><xs:element ref="financialConditions" minOccurs="0"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element ref="financialConditions"/><xs:element name="prepaymentRequired" type="type_yesNo" minOccurs="0"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element name="prepaymentRequired" type="type_yesNo"/><xs:element name="extensions" type="type_extensions" minOccurs="0"/></xs:sequence><xs:sequence><xs:element name="extensions" type="type_extensions"/></xs:sequence></xs:choice></xs:sequence>
 		</xs:complexType>
 	</xs:element>
 
@@ -660,7 +634,7 @@ Change History:
 				</xs:choice>
 				<xs:element name="URL" type="xs:string" minOccurs="0"/>
 				<xs:element ref="accessInfo" minOccurs="0"/>
-				<xs:element ref="deliveryMethod" minOccurs="0" /> 
+				<xs:element ref="deliveryMethod" minOccurs="0"/> 
 				<xs:element ref="address" minOccurs="0"/>
 				<xs:element name="sentToPatron" type="type_yesNo" minOccurs="0"/>
 				<xs:element ref="itemFormat" minOccurs="0"/>
@@ -911,7 +885,7 @@ Change History:
 				<xs:element ref="deliveryMethod" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="courierName" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="paymentMethod" minOccurs="0" maxOccurs="unbounded"/>
-				<xs:element name="retryBefore" type="type_utcDateTime" minOccurs="0"/>
+				<xs:element name="publicationType" type="type_schemeValuePair" minOccurs="0"/><xs:element ref="bibliographicInfo" minOccurs="0"/><xs:element name="dueDate" type="type_utcDateTime" minOccurs="0"/><xs:element ref="requestedDeliveryInfo" minOccurs="0"/><xs:element ref="availableItems" minOccurs="0"/><xs:element name="retryBefore" type="type_utcDateTime" minOccurs="0"/>
 				<xs:element name="retryAfter" type="type_utcDateTime" minOccurs="0"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
@@ -1172,26 +1146,15 @@ Change History:
 
 <xs:complexType name="type_extensions">
     <xs:sequence>
-        <xs:element name="extension"
-            type="type_extension"
-            minOccurs="1"
-            maxOccurs="unbounded"/>
+        <xs:element name="extension" type="type_extension" minOccurs="1" maxOccurs="unbounded"/>
     </xs:sequence>
 </xs:complexType>
 
 <xs:complexType name="type_extension">
     <xs:sequence>
-        <xs:element name="processingLevel"
-            type="type_extensionProcessingLevel"
-            minOccurs="1"
-            maxOccurs="1"/>
-		<xs:element name="extensionVersion"
-    		type="type_extensionVersion"/>
-        <xs:any
-            namespace="##other"
-            processContents="skip"
-            minOccurs="1"
-            maxOccurs="1"/>
+        <xs:element name="processingLevel" type="type_extensionProcessingLevel" minOccurs="1" maxOccurs="1"/>
+		<xs:element name="extensionVersion" type="type_extensionVersion"/>
+        <xs:any namespace="##other" processContents="skip" minOccurs="1" maxOccurs="1"/>
     </xs:sequence>
 </xs:complexType>
 	
@@ -1475,7 +1438,7 @@ Change History:
 			<xs:enumeration value="DeclaredLost"/>
 			<xs:enumeration value="Recalled"/>
 			<xs:enumeration value="RetryPossible"/>
-			<xs:enumeration value="Unfilled"/>
+			<xs:enumeration value="RetryAccepted"/><xs:enumeration value="Unfilled"/>
 			<xs:enumeration value="HoldReturn"/>
 			<xs:enumeration value="ReleaseHoldReturn"/>
 			<xs:enumeration value="CopyCompleted"/>
