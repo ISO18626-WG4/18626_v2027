@@ -58,8 +58,8 @@ Existing Notifications, including those using note or extensions alone, remain v
 The New School sends correspondence on an existing direct transaction. The communication does not constitute a fulfillment action.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626"
-                 xmlns:ill="http://illtransactions.org/2013/iso18626"
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626"
+                 xmlns:ill="http://illtransactions.org/2027/iso18626"
                  ill:version="2027">
   <requestingAgencyMessage>
     <header>
@@ -91,8 +91,8 @@ Thank you for your patience! 😊</message>
 The supplier communicates a human response and a separate illustrative extension. No fulfillment status is asserted.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626"
-                 xmlns:ill="http://illtransactions.org/2013/iso18626"
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626"
+                 xmlns:ill="http://illtransactions.org/2027/iso18626"
                  xmlns:local="https://example.org/ill/communication"
                  ill:version="2027">
   <supplyingAgencyMessage>
