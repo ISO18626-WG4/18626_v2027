@@ -9,6 +9,15 @@
 	Purpose: XML schema for ILL protocol ISO 18626
 	Dependencies: None
 Change History:
+	Provisional Undo and Corrected Delivery candidate (December 2026)
+		Updated target namespace for the 2027 version.
+		Added mandatory messageId to all six core messages.
+		Added inReplyTo; mandatory in confirmation headers.
+		Added Undo, UndoAccepted and UndoRejected to both agency message vocabularies.
+		Added CorrectedDelivery to supplier reasonForMessage only.
+		Added optional shared undoInfo; reuses proposalExpiresAt.
+		No new fulfillment statuses or transaction identifiers.
+		Action-dependent requirements and event reconciliation remain application rules.
 	Version 2027-1 Dec 2026
 		Extension Framework
        		Added optional extensions structure to all six message types
@@ -157,7 +166,7 @@ Change History:
 			First Cut 
  -->
  
- <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://illtransactions.org/2013/iso18626" targetNamespace="http://illtransactions.org/2013/iso18626" elementFormDefault="qualified" attributeFormDefault="qualified">
+ <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://illtransactions.org/2027/iso18626" targetNamespace="http://illtransactions.org/2027/iso18626" elementFormDefault="qualified" attributeFormDefault="qualified">
 	<xs:element name="ISO18626Message">
 		<xs:complexType>
 			<xs:sequence>
@@ -214,6 +223,7 @@ Change History:
 				<xs:element ref="scope" minOccurs="0"/>
 				<xs:element ref="messageInfo"/>
 				<xs:element ref="humanCommunication" minOccurs="0"/>
+				<xs:element ref="undoInfo" minOccurs="0"/>
 				<xs:element ref="statusInfo" minOccurs="0"/>
 				<xs:element ref="supplierInfo" minOccurs="0"/>
 				<xs:element ref="supplierReviewInfo" minOccurs="0"/>
@@ -256,6 +266,7 @@ Change History:
 				<xs:element ref="action"/>
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
 				<xs:element ref="humanCommunication" minOccurs="0"/>
+				<xs:element ref="undoInfo" minOccurs="0"/>
 				<xs:element ref="itemRefs" minOccurs="0"/>
 				<xs:element ref="shippingInfo" minOccurs="0"/>
 				<xs:element ref="shippingLabel" minOccurs="0" maxOccurs="unbounded"/>
@@ -317,7 +328,7 @@ Change History:
 			<xs:sequence>
 				<xs:element ref="conditionSetId"/>
 				<xs:element name="previousConditionSetId" type="type_conditionSetId" minOccurs="0"/>
-				<xs:element name="proposalExpiresAt" type="type_utcDateTime"/>
+				<xs:element ref="proposalExpiresAt"/>
 				<xs:choice>
 					<xs:sequence>
 						<xs:element ref="availableItems"/>
@@ -629,6 +640,8 @@ Change History:
 				<xs:element ref="requestingAgencyRequestId" minOccurs="0"/>
 				<xs:element ref="timestampReceived"/>
 				<xs:element name="messageStatus" type="type_messageStatus"/>
+				<xs:element ref="messageId"/>
+				<xs:element ref="inReplyTo"/>
 		</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -715,8 +728,24 @@ Change History:
 	
 	<xs:element name="loanCondition" type="type_schemeValuePair"/>
 	
-	<!-- Human-directed correspondence in Notification messages.
-	     Applicability and nonblank message content are application rules. -->
+	<!-- Reuse the same expiry element for conditional and Undo proposals. -->
+	<xs:element name="proposalExpiresAt" type="type_utcDateTime"/>
+
+	<!-- REQUIRED with Undo; prohibited with other actions/reasons.
+	     inReplyTo identifies the event proposed for reversal.
+	     proposedStatus does not itself assert a status change.
+	     Eligibility, consent, expiry and application are business rules. -->
+	<xs:element name="undoInfo" type="type_undoInfo"/>
+	<xs:complexType name="type_undoInfo">
+		<xs:sequence>
+			<xs:element ref="proposalExpiresAt"/>
+			<xs:element name="proposedStatus" type="type_status" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- Human-directed correspondence in either agency message.
+	     Standalone correspondence uses Notification; accompanying correspondence
+	     does not replace business actions. Nonblank content is an application rule. -->
 	<xs:element name="humanCommunication" type="type_humanCommunication"/>
 
 	<xs:complexType name="type_humanCommunication">
@@ -811,6 +840,7 @@ Change History:
 			<xs:element ref="multipleItemRequestId" minOccurs="0"/>
 			<xs:element ref="timestamp"/>
 			<xs:element ref="requestingAgencyRequestId"/>
+			<xs:group ref="group_messageCorrelation"/>
 			<xs:element ref="requestingAgencyAuthentication" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
@@ -851,6 +881,7 @@ Change History:
 			<xs:element ref="timestamp"/>
 			<xs:element ref="requestingAgencyRequestId"/>
 			<xs:element ref="supplyingAgencyRequestId" minOccurs="0"/>
+			<xs:group ref="group_messageCorrelation"/>
 			<xs:element ref="requestingAgencyAuthentication" minOccurs="0"/>
 			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 		</xs:sequence>
@@ -1102,11 +1133,24 @@ Change History:
 			<xs:element ref="timestamp"/>
 			<xs:element ref="requestingAgencyRequestId"/>
 			<xs:element ref="supplyingAgencyRequestId" minOccurs="0"/>
+			<xs:group ref="group_messageCorrelation"/>
 			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
 	
 	<xs:element name="supplyingAgencyRequestId" type="xs:string"/>
+
+	<!-- Opaque, sender-assigned identifiers, independent of request identifiers.
+	     Confirmations correlate to the message confirmed. Other correlated
+	     responses and event corrections require inReplyTo at application level. -->
+	<xs:element name="messageId" type="type_nonBlankValue"/>
+	<xs:element name="inReplyTo" type="type_nonBlankValue"/>
+	<xs:group name="group_messageCorrelation">
+		<xs:sequence>
+			<xs:element ref="messageId"/>
+			<xs:element ref="inReplyTo" minOccurs="0"/>
+		</xs:sequence>
+	</xs:group>
 
 	<xs:element name="timestamp" type="type_utcDateTime"/>
 	
@@ -1285,6 +1329,9 @@ Change History:
 			<xs:enumeration value="RejectConditions"/>
 			<xs:enumeration value="CounterProposal"/>
 			<xs:enumeration value="WithdrawConditions"/>
+			<xs:enumeration value="Undo"/>
+			<xs:enumeration value="UndoAccepted"/>
+			<xs:enumeration value="UndoRejected"/>
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -1377,6 +1424,14 @@ Change History:
 			<xs:enumeration value="ConditionsRejected"/>
 			<xs:enumeration value="CounterProposal"/>
 			<xs:enumeration value="ConditionsWithdrawn"/>
+			<xs:enumeration value="Undo"/>
+			<xs:enumeration value="UndoAccepted"/>
+			<xs:enumeration value="UndoRejected"/>
+			<!-- Copy correction only: application requires inReplyTo referencing
+			     the erroneous delivery, DeliveryInfo for the corrected document,
+			     and unchanged CopyCompleted status and lastChange. No automatic
+			     financial adjustment or new transaction is implied. -->
+			<xs:enumeration value="CorrectedDelivery"/>
 		</xs:restriction>
 	</xs:simpleType>
 
