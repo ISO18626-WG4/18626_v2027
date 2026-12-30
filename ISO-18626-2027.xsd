@@ -1432,6 +1432,8 @@ Change History:
 			     and unchanged CopyCompleted status and lastChange. No automatic
 			     financial adjustment or new transaction is implied. -->
 			<xs:enumeration value="CorrectedDelivery"/>
+			<xs:enumeration value="TransferAccepted"/>
+			<xs:enumeration value="TransferRejected"/>
 		</xs:restriction>
 	</xs:simpleType>
 
