@@ -162,7 +162,7 @@ A candidate's provisional WillSupply SHALL NOT be promoted to an aggregate commi
 | needBeforeDate | serviceInfo | Existing Optional | Requester's required fulfillment time constraint. |
 | supplierReviewInterval | serviceInfo | Optional | Positive day/time duration allocated to an individual institutional review; e.g. PT24H. |
 | lateResponseHandling | serviceInfo | Optional | Reject or Notify; if omitted, Notify is the proposed default. |
-| proposalExpiresAt | conditionInfo | Existing 1 | Expiration of the individual outstanding condition set. |
+| proposalExpiresAt | conditionInfo | Existing Mandatory | Expiration of the individual outstanding condition set. |
 
 supplierReviewInterval SHALL use a positive xs:dayTimeDuration. It represents elapsed time, not business hours. No separate reviewBy timestamp is introduced. A review interval communicated to a network describes the allocation for institutional selection within that network; it SHALL NOT be interpreted as an overall network negotiation or fulfillment timer unless the network itself is the candidate supplier. A Request to an individual candidate SHALL communicate the interval applicable to that review attempt where aging is used.
 
