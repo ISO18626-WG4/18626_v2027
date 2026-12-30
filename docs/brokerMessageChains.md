@@ -1,10 +1,10 @@
 # Broker message chains — scoped communications, successful and unsuccessful fulfillment
 
-**ISO 18626:2027 — Consolidated informative examples v0.2, 29 December 2026**  
+**ISO 18626:2027 — Consolidated informative examples v0.3, 30 December 2026**  
 **Companion:** broker.md (consolidated first draft).  
-**Baseline:** ISO-18626-2027-shippingTracking.xsd.
+**Schema candidate:** ISO-18626-2027-broker.xsd.
 
-These are hypothetical complete XML message envelopes with proposed fields, not schema-valid examples against the current XSD. Actual network arrangements, symbols, scheme URIs, transaction references, dates and outcomes are illustrative. Assume authorized transparent disclosure and agreed cross-network selection. The New School is the originating requester; PALCI and IDS and their six candidates are the eight supply-side nodes.
+These are hypothetical complete XML message envelopes. All except the two explicitly provisional error envelopes validate against the broker candidate XSD. Actual network arrangements, symbols, scheme URIs, transaction references, dates and outcomes are illustrative. Assume authorized transparent disclosure and agreed cross-network selection. The New School is the originating requester; PALCI and IDS and their six candidates are the eight supply-side nodes.
 
 Proposed structures and element placement follow broker.md. The supplierReviewInterval is an elapsed duration, not a timestamp; review notifications use supplierReviewInfo, and relayed fulfillment status uses reportedStatusInfo. Protocol confirmations are omitted except where useful for the timing example. Confirmation is not a business decision. All times are UTC; addresses, contacts, identifiers and values are illustrative. The original needBeforeDate is preserved. A network-directed interval is an allocation for institutional selection, not an overall network timer. The common and alternative paths are distinct scenarios.
 
@@ -4334,5 +4334,5 @@ Alternative to B.6 (not part of the conditional path). Geneseo has reported Will
 
 ## 10. Verification and review limits
 
-83 complete XML envelopes are well-formed; header identifier pairs match the transaction map. All 83 baseline-only projections validate against the shipping/tracking XSD after removing candidate elements (including the provisional asynchronous error payloads). These are proposed XML examples, not broker-XSD-valid messages. Provisional asynchronous error examples (ScopeUnavailable, ReviewExpired) depend on the forthcoming error amendment. No live network traffic or conformance test was performed. The existing cumulative shipping/tracking XSD is unchanged.
+All 83 complete XML envelopes are well-formed. 81 validate unchanged against the broker candidate XSD. Provisional asynchronous error examples (ScopeUnavailable, ReviewExpired) intentionally fail schema validation until the forthcoming error amendment. See broker-validation.log for structural and earlier-sprint regression checks. No live network traffic or implementation conformance test was performed. The preceding cumulative shipping/tracking XSD is unchanged.
 
