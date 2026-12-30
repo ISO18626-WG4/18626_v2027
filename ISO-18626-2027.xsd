@@ -70,6 +70,16 @@ Change History:
 			Added extension points to financialInfo and individual financial records.
 			Added optional prepaymentRequired to conditionInfo; prepayment-only proposals are supported.
 
+		Broker and Inter-network Requirements
+			Required originating requestingAgencyInfo and requestingAgencyCode in Request.
+			Added optional network qualifiers to the three business-message headers.
+			Added repeatable bibliographicMatchInfo, alternateAgencyId and requestReference.
+			Extended supplierInfo; retained candidate locate fields.
+			Added optional scope, supplierReviewInfo and reportedStatusInfo.
+			Added positive day/time review interval and Reject/Notify handling.
+			Review disposition is separate from aggregate fulfillment status.
+			Deferred asynchronous errors and namespace migration to later amendments.
+
 		Version 2021-3 Dec 2025
 	        Corrections to errors in 2021-1 XSD for the sentToPatron (typeYesNo vs. Boolean).
 			Correction for timezone in dateTime format.
@@ -172,7 +182,7 @@ Change History:
 				<xs:element ref="serviceInfo"/>
 				<xs:element ref="supplierInfo" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="requestedDeliveryInfo" minOccurs="0" maxOccurs="unbounded"/>
-				<xs:element ref="requestingAgencyInfo" minOccurs="0"/>
+				<xs:element ref="requestingAgencyInfo"/>
 				<xs:element ref="patronInfo" minOccurs="0"/>
 				<xs:element ref="billingInfo" minOccurs="0"/>
 				<xs:element ref="conditionInfo" minOccurs="0"/>
@@ -196,8 +206,12 @@ Change History:
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="header" type="type_supplyingAgencyMessageHeader"/>
+				<xs:element ref="scope" minOccurs="0"/>
 				<xs:element ref="messageInfo"/>
 				<xs:element ref="statusInfo" minOccurs="0"/>
+				<xs:element ref="supplierInfo" minOccurs="0"/>
+				<xs:element ref="supplierReviewInfo" minOccurs="0"/>
+				<xs:element ref="reportedStatusInfo" minOccurs="0"/>
 				<xs:element ref="retryInfo" minOccurs="0"/>
 				<xs:element ref="deliveryInfo" minOccurs="0"/>
 				<xs:element ref="shippingInfo" minOccurs="0"/>
@@ -232,6 +246,7 @@ Change History:
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="header" type="type_requestingAgencyMessageHeader"/>
+				<xs:element ref="scope" minOccurs="0"/>
 				<xs:element ref="action"/>
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
 				<xs:element ref="itemRefs" minOccurs="0"/>
@@ -570,6 +585,7 @@ Change History:
 				<xs:element name="sponsor" type="xs:string" minOccurs="0"/>
 				<xs:element name="informationSource" type="xs:string" minOccurs="0"/>
 				<xs:element ref="bibliographicRecordId" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="bibliographicMatchInfo" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
@@ -770,6 +786,8 @@ Change History:
 		<xs:sequence>
 			<xs:element ref="supplyingAgencyId" minOccurs="0"/>
 			<xs:element ref="requestingAgencyId"/>
+			<xs:element name="requestingNetworkId" type="type_agencyId" minOccurs="0"/>
+			<xs:element name="supplyingNetworkId" type="type_agencyId" minOccurs="0"/>
 			<xs:element ref="consortialId" minOccurs="0"/>
 			<xs:element ref="multipleItemRequestId" minOccurs="0"/>
 			<xs:element ref="timestamp"/>
@@ -792,9 +810,13 @@ Change History:
 	<xs:element name="requestingAgencyInfo">
 	<xs:complexType>
 			<xs:sequence>
+				<xs:element name="requestingAgencyCode" type="type_agencyId"/>
+				<xs:element name="requestingNetworkId" type="type_agencyId" minOccurs="0"/>
+				<xs:element name="alternateAgencyId" type="type_agencyId" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element name="name" type="xs:string" minOccurs="0"/>
 				<xs:element name="contactName" type="xs:string" minOccurs="0"/>
 				<xs:element ref="address" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="email" type="type_nonBlankValue" minOccurs="0"/>
 				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
 			</xs:sequence>
 		</xs:complexType>
@@ -804,6 +826,8 @@ Change History:
 		<xs:sequence>
 			<xs:element ref="supplyingAgencyId"/>
 			<xs:element ref="requestingAgencyId"/>
+			<xs:element name="requestingNetworkId" type="type_agencyId" minOccurs="0"/>
+			<xs:element name="supplyingNetworkId" type="type_agencyId" minOccurs="0"/>
 			<xs:element ref="consortialId" minOccurs="0"/>
 			<xs:element ref="timestamp"/>
 			<xs:element ref="requestingAgencyRequestId"/>
@@ -854,6 +878,8 @@ Change History:
 				<xs:element ref="serviceLevel" minOccurs="0"/>
 				<xs:element ref="itemFormat" minOccurs="0"/>
 				<xs:element name="needBeforeDate" type="type_utcDateTime" minOccurs="0"/>
+				<xs:element name="supplierReviewInterval" type="type_positiveDayTimeDuration" minOccurs="0"/>
+				<xs:element name="lateResponseHandling" type="type_lateResponseHandling" minOccurs="0"/>
 				<xs:element name="copyrightCompliance" type="type_schemeValuePair" minOccurs="0"/>
 				<xs:element name="anyEdition" type="type_yesNo" minOccurs="0"/> <!-- Deprecated -->
 				<xs:element name="preferredEdition" type="type_preferredEdition" minOccurs="0"/>
@@ -938,12 +964,105 @@ Change History:
 		</xs:complexType>
 	</xs:element>
 
+
+	<!-- Broker structures: descriptions and review events are not transaction states. -->
+	<xs:element name="bibliographicMatchInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="matchingAlgorithm" type="type_nonBlankValue"/>
+				<xs:element name="matchKey" type="type_nonBlankValue" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="requestReference">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="agencyId" type="type_agencyId"/>
+				<xs:element name="requestId" type="type_nonBlankValue"/>
+				<xs:element name="requestIdRole" type="type_requestIdRole" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="scope">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="scopeType" type="type_scopeType"/>
+				<xs:element name="agencyId" type="type_agencyId"/>
+				<xs:element ref="requestReference" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="supplierReviewInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="reviewStatus" type="type_reviewStatus"/>
+				<xs:element name="reviewReason" type="type_schemeValuePair" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="reportedStatusInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="requestReference"/>
+				<xs:element ref="statusInfo"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- XSD 1.0 equivalent of a strictly positive day/time duration. -->
+	<xs:simpleType name="type_positiveDayTimeDuration">
+		<xs:restriction base="xs:duration">
+			<xs:pattern value="P([0-9]+D)?(T([0-9]+H)?([0-9]+M)?(([0-9]+(\.[0-9]*)?|\.[0-9]+)S)?)?"/>
+			<xs:minExclusive value="PT0S"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_requestIdRole">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Requesting"/>
+			<xs:enumeration value="Supplying"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_scopeType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Institution"/>
+			<xs:enumeration value="Network"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_reviewStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="UnderReview"/>
+			<xs:enumeration value="WillSupply"/>
+			<xs:enumeration value="UnableToSupply"/>
+			<xs:enumeration value="AgedOut"/>
+			<xs:enumeration value="Withdrawn"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_lateResponseHandling">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Reject"/>
+			<xs:enumeration value="Notify"/>
+		</xs:restriction>
+	</xs:simpleType>
+
 	<xs:element name="supplierInfo">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element ref="sortOrder" minOccurs="0"/>
 				<xs:element name="supplierCode" type="type_agencyId" minOccurs="0"/>
+				<xs:element name="supplierNetworkId" type="type_agencyId" minOccurs="0"/>
+				<xs:element name="alternateAgencyId" type="type_agencyId" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element name="supplierDescription" type="xs:string" minOccurs="0"/>
+				<xs:element ref="address" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="email" type="type_nonBlankValue" minOccurs="0"/>
+				<xs:element ref="requestReference" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element ref="bibliographicRecordId" minOccurs="0"/>
 				<xs:element name="callNumber" type="xs:string" minOccurs="0"/>
 				<xs:element name="summaryHoldings" type="xs:string" minOccurs="0"/> 
@@ -959,6 +1078,8 @@ Change History:
 		<xs:sequence>
 			<xs:element ref="supplyingAgencyId"/>
 			<xs:element ref="requestingAgencyId"/>
+			<xs:element name="requestingNetworkId" type="type_agencyId" minOccurs="0"/>
+			<xs:element name="supplyingNetworkId" type="type_agencyId" minOccurs="0"/>
 			<xs:element ref="timestamp"/>
 			<xs:element ref="requestingAgencyRequestId"/>
 			<xs:element ref="supplyingAgencyRequestId" minOccurs="0"/>
