@@ -6,7 +6,9 @@
 
 ## 1 Scope
 
-Human communication enables the requesting agency and supplying agency to exchange human-directed correspondence in the context of an existing transaction. It does not introduce a new core message, action, reasonForMessage, fulfillment status or financial status.
+Human communication enables the requesting agency and supplying agency to exchange human-directed correspondence in the context of an existing transaction. It does not introduce a new core message, action, reasonForMessage, fulfillment status, or financial status.
+
+Where information is intended as correspondence between practitioners, the sending agency SHOULD use humanCommunication rather than note.
 
 The Requesting Agency Message and Supplying Agency Message MAY contain humanCommunication regardless of the action or reasonForMessage.
 
