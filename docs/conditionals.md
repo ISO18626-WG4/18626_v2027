@@ -218,7 +218,7 @@ Lending conditions describe the restrictions or obligations associated with acce
 Core lending conditions SHALL use the `loanCondition` element and the existing open-code model. The standardized vocabulary provides a common baseline; additional community or network schemes MAY define further values using the applicable open-code scheme mechanism, provided those values express lending conditions within the existing element semantics. Each restriction is conveyed in its own repeatable element, not by concatenating multiple codes into a string. The code and applicable scheme identify the restriction; a bare private code SHALL NOT be assumed to have standardized meaning.
 
 ```xml
-<lendingConditions xmlns="http://illtransactions.org/2013/iso18626">
+<lendingConditions xmlns="http://illtransactions.org/2027/iso18626">
     <loanCondition>LibraryUseOnly</loanCondition>
     <loanCondition>NoRenewal</loanCondition>
 </lendingConditions>
@@ -270,7 +270,7 @@ Financial conditions describe economic terms under which the parties are willing
 For discussion, the following example represents a proposed lending charge directly in the condition set, using the existing monetary datatype as the basis of the proposed `amount` element:
 
 ```xml
-<financialConditions xmlns="http://illtransactions.org/2013/iso18626">
+<financialConditions xmlns="http://illtransactions.org/2027/iso18626">
     <financialCondition>
         <costType>serviceFee</costType>
         <amount>
@@ -402,7 +402,7 @@ Do not place `reasonUnfilled` inside `statusInfo`: in the baseline XSD it belong
 The requester SHALL identify the outstanding proposal when accepting, rejecting or withdrawing it. The following direct message-level reference is illustrative. The `conditionSetId` identifies the exact set; the action identifies the decision. The supplier uses the same element with its reason for the message. No separate response wrapper or decision field is needed. Acceptance SHALL originate from the recognized recipient of the proposal in its capacity as the requesting or supplying agency assuming the obligations. A broker MAY relay that agency’s decision but SHALL NOT accept conditions on its behalf, including through independent broker-side automation. The same relay-only rule applies to rejection, counterproposal and withdrawal. These decisions SHALL originate from the authorized agency, not an intermediary acting on another agency’s behalf.
 
 ```xml
-<conditionSetId xmlns="http://illtransactions.org/2013/iso18626">TXN-123456-001</conditionSetId>
+<conditionSetId xmlns="http://illtransactions.org/2027/iso18626">TXN-123456-001</conditionSetId>
 ```
 
 Use `AcceptConditions` or `RejectConditions` with the same direct proposal identifier; use `WithdrawConditions` only to retract the requester’s own outstanding proposal. For a `CounterProposal`, use `conditionInfo` with a new set identifier and the prior set identifier, rather than a direct `conditionSetId` decision reference. An optional explanatory note may support staff review; it SHALL NOT replace structured decisions or terms.
@@ -452,7 +452,7 @@ ISO 18626 does not define or govern the Local Contexts vocabulary, assign Labels
 The following hypothetical Local Contexts reference extension uses a reserved example.org namespace and deliberately fictional identifiers; it is not an existing Local Contexts XML schema or an endorsed integration. The project and Label references illustrate the kind of information that a jointly developed extension could carry. No real community or Label is identified.
 
 ```xml
-<conditionInfo xmlns="http://illtransactions.org/2013/iso18626">
+<conditionInfo xmlns="http://illtransactions.org/2027/iso18626">
     <conditionSetId>CULT-TXN-001</conditionSetId>
     <proposalExpiresAt>2027-01-12T17:00:00Z</proposalExpiresAt>
     <lendingConditions>
@@ -489,7 +489,7 @@ When an extension defines restrictions that survive negotiation, its specificati
 The supplying and requesting agencies SHALL retain and enforce the applicable obligations established by the accepted condition set throughout the transaction lifecycle. Previously accepted lending conditions do not need to be retransmitted in fulfillment messages. Existing transaction identifiers link fulfillment messages to the accepted conditions.
 
 ```xml
-<deliveryInfo xmlns="http://illtransactions.org/2013/iso18626">
+<deliveryInfo xmlns="http://illtransactions.org/2027/iso18626">
     <dateSent>2027-01-13T13:00:00Z</dateSent>
     <serviceType>Loan</serviceType>
 </deliveryInfo>
@@ -540,7 +540,7 @@ Where an accepted condition requires authorization from an external authority, t
 The following hypothetical extension uses the same reserved namespace and fictional project identifier as Section 8.2. It conveys a pending external authorization as supplementary progress information; it is not a request for cultural authorization, proof of authorization, or an implementation specification endorsed by Local Contexts.
 
 ```xml
-<statusInfo xmlns="http://illtransactions.org/2013/iso18626">
+<statusInfo xmlns="http://illtransactions.org/2027/iso18626">
     <status>WillSupply</status>
     <lastChange>2027-01-11T15:00:00Z</lastChange>
     <extensions>
@@ -560,13 +560,13 @@ The following hypothetical extension uses the same reserved namespace and fictio
 A requester may subsequently send the following action in a `requestingAgencyMessage`, with the existing transaction identifiers in its header:
 
 ```xml
-<action xmlns="http://illtransactions.org/2013/iso18626">StatusRequest</action>
+<action xmlns="http://illtransactions.org/2027/iso18626">StatusRequest</action>
 ```
 
 The supplier responds in a `supplyingAgencyMessage` using the existing `reasonForMessage` value:
 
 ```xml
-<messageInfo xmlns="http://illtransactions.org/2013/iso18626">
+<messageInfo xmlns="http://illtransactions.org/2027/iso18626">
     <reasonForMessage>StatusRequestResponse</reasonForMessage>
 </messageInfo>
 ```
@@ -586,7 +586,7 @@ The following are XML fragments, not complete protocol messages. They use a defa
 The requester originally authorized a maximum of USD 25.01. The supplier proposes library-only use, no renewal, and a charge of USD 30.00.
 
 ```xml
-<conditionInfo xmlns="http://illtransactions.org/2013/iso18626">
+<conditionInfo xmlns="http://illtransactions.org/2027/iso18626">
     <conditionSetId>TXN-123456-001</conditionSetId>
     <proposalExpiresAt>2027-01-12T17:00:00Z</proposalExpiresAt>
     <lendingConditions>
@@ -622,14 +622,14 @@ The agreement is USD 30.00 and includes both lending restrictions. Later assessm
 In an alternative path, the requester responds with `RejectConditions` and identifies `TXN-123456-001`. The supplier closes negotiation and reports:
 
 ```xml
-<messageInfo xmlns="http://illtransactions.org/2013/iso18626">
+<messageInfo xmlns="http://illtransactions.org/2027/iso18626">
     <reasonForMessage>StatusChange</reasonForMessage>
     <reasonUnfilled>ConditionsRejected</reasonUnfilled>
 </messageInfo>
 ```
 
 ```xml
-<statusInfo xmlns="http://illtransactions.org/2013/iso18626">
+<statusInfo xmlns="http://illtransactions.org/2027/iso18626">
     <status>Unfilled</status>
     <lastChange>2027-01-11T15:30:00Z</lastChange>
 </statusInfo>
@@ -642,7 +642,7 @@ The transaction with that supplier ends; the requester may proceed to another su
 In a third, mutually exclusive path, the requester agrees to both lending restrictions but proposes USD 25.01 instead of USD 30.00. The requester sends action `CounterProposal` together with a complete replacement set:
 
 ```xml
-<conditionInfo xmlns="http://illtransactions.org/2013/iso18626">
+<conditionInfo xmlns="http://illtransactions.org/2027/iso18626">
     <conditionSetId>TXN-123456-002</conditionSetId>
     <previousConditionSetId>TXN-123456-001</previousConditionSetId>
     <proposalExpiresAt>2027-01-12T17:00:00Z</proposalExpiresAt>
@@ -665,7 +665,7 @@ In a third, mutually exclusive path, the requester agrees to both lending restri
 After recognizing the counterproposal, the supplier reports `CounterConditionsPending` if its decision is outstanding. The supplier may respond with the following agreement, together with `ConditionsAccepted` and the resulting status `WillSupply`, if it commits to fulfillment:
 
 ```xml
-<conditionSetId xmlns="http://illtransactions.org/2013/iso18626">TXN-123456-002</conditionSetId>
+<conditionSetId xmlns="http://illtransactions.org/2027/iso18626">TXN-123456-002</conditionSetId>
 ```
 
 The accepted charge is USD 25.01, and the restrictions remain unchanged. `TXN-123456-001` cannot be accepted subsequently. Alternatively, the supplier may issue `TXN-123456-003` referring to `TXN-123456-002`, restore `ConditionsPending`, and await the requester's decision. No new resource-sharing request identifier is needed.
@@ -675,14 +675,14 @@ The accepted charge is USD 25.01, and the restrictions remain unchanged. `TXN-12
 If the deadline of the currently outstanding `TXN-123456-001` is reached without acceptance or a valid superseding proposal, the supplying agency SHALL close the negotiation:
 
 ```xml
-<messageInfo xmlns="http://illtransactions.org/2013/iso18626">
+<messageInfo xmlns="http://illtransactions.org/2027/iso18626">
     <reasonForMessage>StatusChange</reasonForMessage>
     <reasonUnfilled>ConditionsExpired</reasonUnfilled>
 </messageInfo>
 ```
 
 ```xml
-<statusInfo xmlns="http://illtransactions.org/2013/iso18626">
+<statusInfo xmlns="http://illtransactions.org/2027/iso18626">
     <status>Unfilled</status>
     <lastChange>2027-01-12T17:00:00Z</lastChange>
 </statusInfo>
@@ -722,7 +722,7 @@ Two ordinary (unconditional) transaction flows are supported. Each confirmation 
 **Example 1 — Initial request**
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -749,7 +749,7 @@ Two ordinary (unconditional) transaction flows are supported. Each confirmation 
 **Example 2 — Supplier commitment**
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -778,7 +778,7 @@ Two ordinary (unconditional) transaction flows are supported. Each confirmation 
 **Example 3 — Ordinary dispatch**
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
