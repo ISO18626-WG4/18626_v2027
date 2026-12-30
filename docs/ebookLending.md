@@ -1,9 +1,9 @@
 # Electronic lending
 
-**ISO 18626:2027 — Working draft v0.6, 29 December 2026**  
+**ISO 18626:2027 — Working draft v0.8, 30 December 2026**  
 **Schema baseline:** `ISO-18626-2027-statusInfo.xsd`.  
 **Candidate schema:** `ISO-18626-2027-ebookLending.xsd`.  
-**Status:** Clauses 1–7 are proposed normative text; Annexes A–C are informative. Clauses 2.3–2.5 specify the accessInfo addition and usage limits. No new service types, statuses, actions or message reasons are introduced.
+**Status:** Sections 1–7 are proposed normative text; Annexes A–C are informative. Sections 2.3–2.5 specify the accessInfo addition and usage limits; Section 2.6 proposes the EBook open code. No new service types, statuses, actions or message reasons are introduced.
 
 ## 1 Scope
 
@@ -12,6 +12,8 @@ A loan may be fulfilled through the temporary transfer of a physical item, the p
 Electronic lending SHALL be represented using the existing `Loan` service type. The provision of a digital reproduction for retention SHALL be represented using the existing `Copy` service type. A request MAY use `CopyOrLoan` where either service is acceptable.
 
 The protocol SHALL remain independent of the technologies used to deliver electronic resources, manage access rights, enforce lending periods or terminate access.
+
+This standard specifies the communication of electronic lending transactions between requesting and supplying agencies. It does not confer rights to reproduce, distribute, lend or provide access to protected resources, determine the legality of a lending arrangement, override applicable copyright law or licence agreements, or endorse any particular electronic lending model. The use of a digital rights management mechanism does not, of itself, establish authorization to lend a resource.
 
 ## 2 Request and fulfillment
 
@@ -118,9 +120,35 @@ Where the supplying agency communicates a revised usage limit for an existing lo
 
 The schema adds accessInfo as one optional element immediately after deliveryInfo/URL and before deliveryMethod, with four optional components and a nonempty group requirement. PrintingLimit and copyingLimit share the simple datatype type_usageLimit. No new request element, service type, status, action or message reason is introduced.
 
+### 2.6 Electronic book designation
+
+An electronic book SHALL be identified using the proposed EBook open code in the existing `publicationInfo/publicationType` element when the requesting agency specifically requests an electronic book and uses the ISO publication type vocabulary. The designation communicates the requested resource category independently of the service type, technical item format, delivery mechanism and access restrictions.
+
+Proposed addition to the PublicationType open code list:
+
+| Element | Value | Definition |
+|---|---|---|
+| PublicationType | `EBook` | Book in electronic form, including a downloadable electronic book or a remotely hosted electronic book. |
+
+The code does not require a particular file format, access technology or lending model. The use of EBook SHALL NOT of itself establish copyright compliance, authorization to lend, a Loan service type or the existence of digital rights management. A copy derived from a printed publication SHALL NOT be identified as EBook solely because the copy is delivered electronically.
+
+| Requested resource and service | publicationType | serviceType | itemFormat |
+|---|---|---|---|
+| Printed book loan | Book | Loan | Printed |
+| Electronic book loan in EPUB | EBook | Loan | EPUB |
+| Electronic book loan, format not specified | EBook | Loan | omitted |
+
+The existing Book code SHALL NOT of itself be interpreted as exclusively a printed book. When a printed book is specifically requested, the requesting agency SHOULD communicate Printed in serviceInfo/itemFormat. Requests that omit itemFormat or publicationType SHALL NOT be presumed to request a physical book solely because of that omission.
+
+The supplier SHALL report the actual item format in deliveryInfo/itemFormat when known and relevant to fulfillment. The publication type of the requested resource is established by the correlated request; no duplicate publicationType element is introduced in DeliveryInfo. Where a supplier proposes to fulfill a request for an electronic book with a printed book or vice versa, a change to a binding request requirement SHALL be negotiated under the applicable conditional workflow; a change in resource form SHALL NOT be inferred solely from the service type.
+
+Implementers SHOULD distinguish electronic book requests from requests for printed books in practitioner-facing displays using the communicated publication type and item format. Capability advertisement for electronic lending and supported publication types is to be addressed in the implementer profile work.
+
+The existing publicationType element remains an optional open-code element of type_schemeValuePair. No XSD amendment is required for this addition.
+
 ## 3 Renewal
 
-A requesting agency MAY request renewal using a Requesting Agency Message with `action=Renew`, subject to applicable lending conditions. The ordinary protocol confirmation acknowledges the message; it SHALL NOT communicate the decision to renew.
+A requesting agency MAY request renewal using a Requesting Agency Message with `action=Renew`, subject to applicable lending conditions. The ordinary protocol confirmation acknowledges the message; it SHALL NOT communicate the decision to renew or establish that the renewal operation has been successfully executed. Processing failures are distinguished from renewal decisions in Clause 6.2.
 
 The supplying agency SHALL communicate the renewal decision using a Supplying Agency Message with `reasonForMessage=RenewResponse` and `answerYesNo`.
 
@@ -164,6 +192,16 @@ A replacement credential SHALL supersede the previously communicated credential 
 
 A structured reason for access failure or credential compromise may be considered in the separate error and notification review; this clause introduces no new action or error code.
 
+### 6.2 Processing errors and fulfillment status
+
+Fulfillment status describes the state of the interagency resource-sharing transaction; an error describes a failure to process a message or perform an operation. A processing error SHALL NOT, in itself, constitute a fulfillment status or fulfillment status transition. Errors SHALL NOT replace an otherwise applicable fulfillment status. A generic `Error` fulfillment status is not introduced.
+
+A successful confirmation SHALL NOT, in itself, establish that the requested operation was executed successfully or that a downstream agency has received or processed the message. This distinction applies to communications between agencies directly and through a broker.
+
+Where processing of a renewal, recall, access credential replacement or another operation fails, the supplying agency SHALL retain the applicable fulfillment status and previously established dueDate and lastChange unless the circumstances of the loan independently require a change. A processing error SHALL NOT be represented as a successful renewal, recall, return or completion. An unsuccessful attempt to extend a license SHALL NOT of itself constitute a refusal to renew. Where the supplying agency determines that renewal will not be granted, it SHALL communicate that decision in accordance with Clause 3.
+
+Where a failure results in an actual change in the fulfillment of the loan, the supplying agency SHALL communicate the applicable fulfillment status and associated dates. Reporting the processing error and reporting the fulfillment state are distinct matters.
+
 ## 7 Lending conditions
 
 Restrictions applicable to electronic loans, including restrictions on renewal and recall, SHALL be represented using the established `conditionInfo/lendingConditions/loanCondition` mechanism where the applicable workflow calls for communication and agreement of such terms. No new conditional workflow is introduced for electronic loans. A condition SHALL NOT be inferred solely from the format, delivery method or use of a particular lending platform.
@@ -174,9 +212,9 @@ A recognized condition prohibiting renewal or recall SHALL be honored. A request
 
 ## Annex A (informative) — Message examples
 
-The examples use a fictional title and illustrative agency transaction identifiers. All messages require the ordinary corresponding ISO 18626 confirmation; confirmations are omitted for brevity. The examples use a single electronic loan per transaction; alternative renewal, recall, credential and return branches are identified below and are not successive events in one loan. A.15–A.16 form a separate hosted-access transaction. All credential values and URLs are fictitious.
+The examples use a fictional title and illustrative agency transaction identifiers. All messages require the ordinary corresponding ISO 18626 confirmation; confirmations are omitted for brevity. The examples use a single electronic loan per transaction; alternative renewal, recall, credential and return branches are identified below and are not successive events in one loan. A.15–A.16 form a separate hosted-access transaction. A.18 illustrates a separate physical book request for comparison. All credential values and URLs are fictitious.
 
-The resource may be provided through a downloadable license file (for example, an LCP license) or a hosted reading link. These examples do not prescribe a DRM technology. Format and delivery codes with an explicit example.org scheme are illustrative local values, not proposed or asserted ISO open-code registry entries. The link identifies an illustrative endpoint and contains no real credentials.
+The resource may be provided through a downloadable license file (for example, an LCP license) or a hosted reading link. These examples do not prescribe a DRM technology. Delivery codes with an explicit example.org scheme are illustrative local values, not proposed or asserted ISO open-code registry entries. EBook is the proposed ISO PublicationType open-code addition; EPUB, PDF, Printed and Book are existing ISO open codes. The link identifies an illustrative endpoint and contains no real credentials.
 
 ### A.1 Request for an electronic loan
 
@@ -200,9 +238,12 @@ The requesting agency requests an EPUB loan, supplied through a link. The reques
     <bibliographicInfo>
       <title>Studies in Urban Design</title>
     </bibliographicInfo>
+    <publicationInfo>
+      <publicationType>EBook</publicationType>
+    </publicationInfo>
     <serviceInfo>
       <serviceType>Loan</serviceType>
-      <itemFormat ill:scheme="https://example.org/ill/item-formats">EPUB</itemFormat>
+      <itemFormat>EPUB</itemFormat>
     </serviceInfo>
     <requestedDeliveryInfo>
       <deliveryMethod ill:scheme="https://example.org/ill/delivery-methods">Link</deliveryMethod>
@@ -253,7 +294,7 @@ The supplier directly fulfills the request with an illustrative link for obtaini
       </accessInfo>
       <deliveryMethod ill:scheme="https://example.org/ill/delivery-methods">Link</deliveryMethod>
       <sentToPatron>N</sentToPatron>
-      <itemFormat ill:scheme="https://example.org/ill/item-formats">EPUB</itemFormat>
+      <itemFormat>EPUB</itemFormat>
       <serviceType>Loan</serviceType>
     </deliveryInfo>
   </supplyingAgencyMessage>
@@ -530,7 +571,7 @@ The supplier remedies the access failure under the existing transaction. The ori
       <URL>https://lending.example.org/loans/E20001/reissued-license.lcpl</URL>
       <deliveryMethod ill:scheme="https://example.org/ill/delivery-methods">Link</deliveryMethod>
       <sentToPatron>N</sentToPatron>
-      <itemFormat ill:scheme="https://example.org/ill/item-formats">EPUB</itemFormat>
+      <itemFormat>EPUB</itemFormat>
       <serviceType>Loan</serviceType>
     </deliveryInfo>
   </supplyingAgencyMessage>
@@ -630,7 +671,7 @@ The supplying agency reissues access information after A.13. The new passphrase 
       </accessInfo>
       <deliveryMethod ill:scheme="https://example.org/ill/delivery-methods">Link</deliveryMethod>
       <sentToPatron>N</sentToPatron>
-      <itemFormat ill:scheme="https://example.org/ill/item-formats">EPUB</itemFormat>
+      <itemFormat>EPUB</itemFormat>
       <serviceType>Loan</serviceType>
     </deliveryInfo>
   </supplyingAgencyMessage>
@@ -639,7 +680,7 @@ The supplying agency reissues access information after A.13. The new passphrase 
 
 ### A.15 Separate loan: hosted access request
 
-A different request for a temporary hosted reading service. The requesting agency does not need to transmit a patron identifier or separate access credential for this workflow.
+A different request for a temporary hosted reading service. The EBook designation identifies the requested resource even though the requesting agency does not specify an eventual item format. The requesting agency does not need to transmit a patron identifier or separate access credential for this workflow.
 
 ```xml
 <ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
@@ -659,9 +700,11 @@ A different request for a temporary hosted reading service. The requesting agenc
     <bibliographicInfo>
       <title>Introduction to Textile History</title>
     </bibliographicInfo>
+    <publicationInfo>
+      <publicationType>EBook</publicationType>
+    </publicationInfo>
     <serviceInfo>
       <serviceType>Loan</serviceType>
-      <itemFormat ill:scheme="https://example.org/ill/item-formats">PDF</itemFormat>
     </serviceInfo>
     <requestedDeliveryInfo>
       <deliveryMethod ill:scheme="https://example.org/ill/delivery-methods">Link</deliveryMethod>
@@ -707,7 +750,7 @@ The supplier provides a reading link for temporary access under an existing auth
       </accessInfo>
       <deliveryMethod ill:scheme="https://example.org/ill/delivery-methods">Link</deliveryMethod>
       <sentToPatron>N</sentToPatron>
-      <itemFormat ill:scheme="https://example.org/ill/item-formats">PDF</itemFormat>
+      <itemFormat>PDF</itemFormat>
       <serviceType>Loan</serviceType>
     </deliveryInfo>
   </supplyingAgencyMessage>
@@ -746,13 +789,64 @@ In an alternative branch after A.2, recall and termination occur together. The s
 </ISO18626Message>
 ```
 
+### A.18 Comparison: request for a printed book
+
+A separate transaction requests the printed form of the title used in A.1. The service remains Loan, while the publication type and item format distinguish the requested resource. No electronic access information is needed.
+
+```xml
+<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+  <request>
+    <header>
+      <supplyingAgencyId>
+        <agencyIdType>ISIL</agencyIdType>
+        <agencyIdValue>US-nnu</agencyIdValue>
+      </supplyingAgencyId>
+      <requestingAgencyId>
+        <agencyIdType>ISIL</agencyIdType>
+        <agencyIdValue>US-nnns</agencyIdValue>
+      </requestingAgencyId>
+      <timestamp>2027-01-06T12:00:00Z</timestamp>
+      <requestingAgencyRequestId>TNS-ILL-P10003</requestingAgencyRequestId>
+    </header>
+    <bibliographicInfo>
+      <title>Studies in Urban Design</title>
+    </bibliographicInfo>
+    <publicationInfo>
+      <publicationType>Book</publicationType>
+    </publicationInfo>
+    <serviceInfo>
+      <serviceType>Loan</serviceType>
+      <itemFormat>Printed</itemFormat>
+    </serviceInfo>
+  </request>
+</ISO18626Message>
+```
+
 ## Annex B (informative) — Implementation notes
 
 The candidate XSD adds only the optional accessInfo structure, its four components and shared usage-limit datatype to deliveryInfo. Existing closed service, action, reason and status codes are unchanged. NoRenewal and whether a NoRecall code is needed remain subject to the open-code vocabulary review; structured reasons for access failure or credential compromise are deferred to the broader notification/error review.
 
+### B.1 Example — accepted renewal request followed by a processing error
+
+This example is an alternative continuation of A.3, rather than a further event following A.4 or A.5. The existing loan remains available and its license is unchanged.
+
+| Event | Fulfillment status | Due date | Interpretation |
+|---|---|---|---|
+| A.2: electronic loan fulfilled | Loaned | 2027-01-25T15:00:00Z | The resource has been supplied. |
+| A.3: renewal request acknowledged | Loaned | 2027-01-25T15:00:00Z | The request has been accepted for processing; renewal has not been granted. |
+| License platform fails to process renewal | Loaned | 2027-01-25T15:00:00Z | The operation failed; the loan and its authorized lending period are unchanged. |
+| Retry succeeds (alternative) | Loaned | 2027-02-08T15:00:00Z | A.4 represents the confirmed extension. |
+| Supplier decides renewal cannot be granted (alternative) | Loaned | 2027-01-25T15:00:00Z | A.5 represents a refusal, not merely a processing failure. |
+
+In this example, lastChange remains 2027-01-04T15:00:00Z throughout. An asynchronous error concerning the renewal operation should be capable of being reported and correlated independently of fulfillment status. This illustrates the distinction raised by CrossLink committee feedback items 5 and 6. The general confirmation contract, asynchronous error message structure, correlation and error vocabulary remain for the separate error-handling work package. No proposed error message or additional schema element is specified here.
+
+### B.2 Proposed publication type addition
+
+EBook is a proposed addition to the existing PublicationType open-code vocabulary; see Section 2.6. The request examples distinguish an EPUB loan (A.1), a hosted ebook loan without a specified item format (A.15) and a printed book loan (A.18). Both forms use the existing Loan service type. The schema remains unchanged; registry acceptance and capability support are implementation and governance matters.
+
 Supporting references: [Readium LCP 1.0](https://readium.org/lcp-specs/releases/lcp/latest.html) (passphrase-based access); [Readium License Status Document 1.0](https://readium.org/lcp-specs/releases/lsd/latest.html) (registration and lifecycle); [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) (credential-sensitive logging).
 
-Validation: all 17 complete XML examples validated against the candidate ebookLending working XSD (SHA-256 fb129f02bdb925581ffbbb3615b12b4c44fa1abb33400b28cd3512dc130207ea). Schema validation does not establish open-code registry membership, enforce lending-platform behavior, guarantee credential security, or verify all cross-message state semantics.
+Validation: all 18 complete XML examples validated against the unchanged candidate ebookLending working XSD (SHA-256 fb129f02bdb925581ffbbb3615b12b4c44fa1abb33400b28cd3512dc130207ea) and the subsequent shippingTracking working XSD. Schema validation does not establish open-code registry membership, enforce lending-platform behavior, guarantee credential security, or verify all cross-message state semantics.
 
 ## Annex C (informative) — Example crosswalk between LCP and ISO 18626
 
