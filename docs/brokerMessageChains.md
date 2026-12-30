@@ -6,7 +6,7 @@
 
 These are hypothetical complete XML message envelopes. All except the two explicitly provisional error envelopes validate against the broker candidate XSD. Actual network arrangements, symbols, scheme URIs, transaction references, dates and outcomes are illustrative. Assume authorized transparent disclosure and agreed cross-network selection. The New School is the originating requester; PALCI and IDS and their six candidates are the eight supply-side nodes.
 
-Proposed structures and element placement follow broker.md. The supplierReviewInterval is an elapsed duration, not a timestamp; review notifications use supplierReviewInfo, and relayed fulfillment status uses reportedStatusInfo. Protocol confirmations are omitted except where useful for the timing example. Confirmation is not a business decision. All times are UTC; addresses, contacts, identifiers and values are illustrative. The original needBeforeDate is preserved. A network-directed interval is an allocation for institutional selection, not an overall network timer. The common and alternative paths are distinct scenarios.
+Proposed structures and element placement follow broker.md. The supplierReviewInterval is an elapsed duration, not a timestamp; review notifications use supplierReviewInfo, and relayed fulfillment status uses reportedStatusInfo. Protocol confirmations are omitted except where useful for the timing example. Confirmation is not a business decision. All times are UTC; addresses, contacts, identifiers, and values are illustrative. The original needBeforeDate is preserved. A network-directed interval is an allocation for institutional selection, not an overall network timer. The common and alternative paths are distinct scenarios.
 
 ## 1. Transaction identifier map
 
@@ -38,7 +38,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.1 — The New School → PALCI (L1): Request
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -109,7 +109,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.2 — PALCI → The New School (L1): RequestReceived
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -143,7 +143,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.3 — PALCI → Temple University (L2): Request
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -214,7 +214,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.4 — Temple University → PALCI (L2): RequestReceived
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -248,7 +248,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.5 — PALCI → The New School (L1): Temple under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -301,7 +301,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.6 — Temple University → PALCI (L2): Temple cannot supply
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -336,7 +336,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.7 — PALCI → The New School (L1): Temple unable to supply.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -390,7 +390,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.8 — PALCI → Penn State (L3): Request
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -461,7 +461,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.9 — Penn State → PALCI (L3): RequestReceived
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -495,7 +495,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.10 — PALCI → The New School (L1): Penn State under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -548,7 +548,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.11 — PALCI → The New School (L1): Penn State review interval expired without commitment.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -604,7 +604,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.12 — PALCI → University of Pittsburgh (L4): Request
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -675,7 +675,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.13 — University of Pittsburgh → PALCI (L4): RequestReceived
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -709,7 +709,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.14 — PALCI → The New School (L1): Pittsburgh under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -762,7 +762,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.15 — University of Pittsburgh → PALCI (L4): Pittsburgh cannot supply
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -797,7 +797,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.16 — PALCI → The New School (L1): Pittsburgh unable to supply.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -851,7 +851,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.17 — PALCI → IDS (L5): Request
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -918,7 +918,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.18 — IDS → PALCI (L5): RequestReceived
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -948,7 +948,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.19 — IDS → SUNY Cobleskill (L6): Request
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -1019,7 +1019,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.20 — SUNY Cobleskill → IDS (L6): RequestReceived
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1053,7 +1053,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.21 — IDS → PALCI (L5): SUNY Cobleskill under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1102,7 +1102,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.22 — PALCI → The New School (L1): SUNY Cobleskill under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1163,7 +1163,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.23 — SUNY Cobleskill → IDS (L6): Individual Unfilled
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1198,7 +1198,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.24 — IDS → PALCI (L5): SUNY Cobleskill unable to supply.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1248,7 +1248,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.25 — PALCI → The New School (L1): SUNY Cobleskill unable to supply.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1310,7 +1310,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.26 — IDS → SUNY Brockport (L7): Request
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -1381,7 +1381,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.27 — SUNY Brockport → IDS (L7): RequestReceived
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1415,7 +1415,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.28 — IDS → PALCI (L5): SUNY Brockport under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1464,7 +1464,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.29 — PALCI → The New School (L1): SUNY Brockport under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1525,7 +1525,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.30 — SUNY Brockport → IDS (L7): Individual Unfilled
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1560,7 +1560,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.31 — IDS → PALCI (L5): SUNY Brockport unable to supply.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1610,7 +1610,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.32 — PALCI → The New School (L1): SUNY Brockport unable to supply.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1672,7 +1672,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.33 — IDS → SUNY Geneseo (L8): Request
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -1758,7 +1758,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.34 — SUNY Geneseo → IDS (L8): RequestReceived
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1792,7 +1792,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.35 — IDS → PALCI (L5): SUNY Geneseo under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1841,7 +1841,7 @@ PALCI correlates L1 with L2–L5; IDS correlates L5 with L6–L8. Each leg prese
 ### A.36 — PALCI → The New School (L1): SUNY Geneseo under review.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1910,7 +1910,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.1 — The New School → PALCI (L1): StatusRequest for Geneseo
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1954,7 +1954,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.2 — PALCI → IDS (L5): StatusRequest for Geneseo
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -1994,7 +1994,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.3 — IDS → SUNY Geneseo (L8): StatusRequest for Geneseo
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2023,7 +2023,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.4 — SUNY Geneseo → IDS (L8): Geneseo answers
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2073,7 +2073,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.5 — IDS → PALCI (L5): IDS relays answer
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2152,7 +2152,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.6 — PALCI → The New School (L1): PALCI relays answer
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2228,7 +2228,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.7 — The New School → PALCI (L1): General information for Geneseo
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2272,7 +2272,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.8 — PALCI → IDS (L5): General information for Geneseo
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2312,7 +2312,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.9 — IDS → SUNY Geneseo (L8): General information for Geneseo
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2341,7 +2341,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.10 — SUNY Geneseo → IDS (L8): General information for New School
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2387,7 +2387,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.11 — IDS → PALCI (L5): General information for New School
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2448,7 +2448,7 @@ StatusRequestResponse carries statusInfo for its own exchange. Intermediaries ad
 ### B.12 — PALCI → The New School (L1): General information for New School
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2512,7 +2512,7 @@ This and section 5 are mutually exclusive continuations of section 3. Dispatch o
 ### H.1 — SUNY Geneseo → IDS (L8): Actual Loaned
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2591,7 +2591,7 @@ This and section 5 are mutually exclusive continuations of section 3. Dispatch o
 ### H.2 — IDS → PALCI (L5): Actual Loaned
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2666,7 +2666,7 @@ This and section 5 are mutually exclusive continuations of section 3. Dispatch o
 ### H.3 — PALCI → The New School (L1): Actual Loaned
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2759,7 +2759,7 @@ Alternative to section 4. Geneseo cannot supply. IDS has exhausted its eligible 
 ### U.1 — SUNY Geneseo → IDS (L8): Geneseo declines
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2794,7 +2794,7 @@ Alternative to section 4. Geneseo cannot supply. IDS has exhausted its eligible 
 ### U.2 — IDS → PALCI (L5): Individual supplier outcome
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2844,7 +2844,7 @@ Alternative to section 4. Geneseo cannot supply. IDS has exhausted its eligible 
 ### U.3 — PALCI → The New School (L1): Individual supplier outcome relayed
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2906,7 +2906,7 @@ Alternative to section 4. Geneseo cannot supply. IDS has exhausted its eligible 
 ### U.4 — IDS → PALCI (L5): IDS network Unfilled
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -2938,7 +2938,7 @@ Alternative to section 4. Geneseo cannot supply. IDS has exhausted its eligible 
 ### U.5 — PALCI → The New School (L1): IDS outcome reported; PALCI still active
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3001,7 +3001,7 @@ Alternative to section 4. Geneseo cannot supply. IDS has exhausted its eligible 
 ### U.6 — PALCI → The New School (L1): PALCI own Unfilled
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3040,7 +3040,7 @@ An initial successful RequestConfirmation anchors the review interval. Here Penn
 ### T.1 — Penn State → PALCI: initial confirmation
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestConfirmation>
     <confirmationHeader>
       <supplyingAgencyId>
@@ -3063,7 +3063,7 @@ An initial successful RequestConfirmation anchors the review interval. Here Penn
 ### T.2 — Penn State → PALCI: late willingness to supply
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3096,7 +3096,7 @@ An initial successful RequestConfirmation anchors the review interval. Here Penn
 ### T.3 — PALCI → The New School: Notify, no reinstatement
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3149,7 +3149,7 @@ An initial successful RequestConfirmation anchors the review interval. Here Penn
 ### T.4 — PALCI → Penn State: notification of closed review
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3179,7 +3179,7 @@ The Reject alternative below is provisional: the exact error code and requester-
 ### T.5 — PALCI → Penn State: Reject alternative
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3227,7 +3227,7 @@ No additional mandatory acknowledgement is introduced. The examples assume the s
 ### S.1 — TNS → PALCI: inquiry addressed to IDS network
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3262,7 +3262,7 @@ No additional mandatory acknowledgement is introduced. The examples assume the s
 ### S.2 — PALCI → IDS: audience reached
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3286,7 +3286,7 @@ No additional mandatory acknowledgement is introduced. The examples assume the s
 ### S.3 — IDS → PALCI: network status, member undisclosed
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3331,7 +3331,7 @@ No additional mandatory acknowledgement is introduced. The examples assume the s
 ### S.4 — PALCI → TNS: IDS reported network status
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3381,7 +3381,7 @@ Alternative response to an explicit institution-scoped inquiry. Error data here 
 ### S.5 — PALCI → TNS: scope unavailable
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3423,7 +3423,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.1 — Geneseo → IDS: identical proposed terms
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3502,7 +3502,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.2 — IDS → PALCI: identical proposed terms
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3577,7 +3577,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.3 — PALCI → TNS: identical proposed terms
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3664,7 +3664,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.4 — TNS → PALCI: counterproposal preserves prefix
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3709,7 +3709,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.5 — PALCI → IDS: counterproposal preserves prefix
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3750,7 +3750,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.6 — IDS → Geneseo: counterproposal preserves prefix
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3795,7 +3795,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.7 — Geneseo → IDS: acceptance of exact counterproposal
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3858,7 +3858,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.8 — IDS → PALCI: acceptance of exact counterproposal
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3917,7 +3917,7 @@ Alternative to unconditional happy path: after common review and general communi
 ### C.9 — PALCI → TNS: acceptance of exact counterproposal
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -3990,7 +3990,7 @@ The acceptance branch assumes each network establishes its own WillSupply commit
 ### C.10 — TNS → PALCI: direct acceptance alternative
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -4018,7 +4018,7 @@ The acceptance branch assumes each network establishes its own WillSupply commit
 ### C.11 — PALCI → IDS: direct acceptance alternative
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -4042,7 +4042,7 @@ The acceptance branch assumes each network establishes its own WillSupply commit
 ### C.12 — IDS → Geneseo: direct acceptance alternative
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -4078,7 +4078,7 @@ Opaque example: ordinary inquiry to PALCI itself, not an institution-scoped quer
 ### V.1 — PALCI → TNS: own status only
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -4112,7 +4112,7 @@ Opaque example: ordinary inquiry to PALCI itself, not an institution-scoped quer
 ### V.2 — PALCI → TNS: partially transparent review disclosure only
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -4172,7 +4172,7 @@ Opaque example: ordinary inquiry to PALCI itself, not an institution-scoped quer
 ### V.3 — PALCI → TNS: mandatory fulfilling identity, no optional review/status report
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -4260,7 +4260,7 @@ Opaque example: ordinary inquiry to PALCI itself, not an institution-scoped quer
 Alternative to B.6 (not part of the conditional path). Geneseo has reported WillSupply on its own exchange; PALCI remains RequestReceived. The reported lastChange belongs to Geneseo.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
