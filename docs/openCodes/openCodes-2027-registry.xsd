@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Unofficial CILLT registry-format proposal. Does not alter ISO 18626 message validation. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:r="https://example.org/iso18626/open-code-registry/sample"
+           targetNamespace="https://example.org/iso18626/open-code-registry/sample"
+           elementFormDefault="qualified">
+	<xs:simpleType name="type_nonBlankCode">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:pattern value=".*\S.*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="type_codeStatus">
+		<xs:restriction base="xs:token">
+			<xs:enumeration value="Active"/>
+			<xs:enumeration value="Deprecated"/>
+			<xs:enumeration value="Proposed"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="type_code">
+		<xs:sequence>
+			<xs:element name="value" type="r:type_nonBlankCode"/>
+			<xs:element name="description" type="xs:string" minOccurs="0"/>
+			<xs:element name="dateAdded" type="xs:date" minOccurs="0"/>
+			<!-- Absence means source did not specify status. In a draft, Proposed and Deprecated are candidate dispositions only. -->
+			<xs:element name="status" type="r:type_codeStatus" minOccurs="0"/>
+			<xs:element name="dateDeprecated" type="xs:date" minOccurs="0"/>
+			<xs:element name="replacementValue" type="r:type_nonBlankCode" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- Alternative committee proposals are not part of the candidate default enumeration. -->
+	<xs:complexType name="type_alternative">
+		<xs:sequence>
+			<xs:element name="description" type="xs:string"/>
+			<xs:element name="excludeValue" type="r:type_nonBlankCode" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="retainValue" type="r:type_nonBlankCode" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="r:type_code" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="name" type="xs:NCName" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="type_codeList">
+		<xs:sequence>
+			<!-- A new list has no published baseline scheme. -->
+			<xs:choice>
+				<xs:sequence>
+					<xs:element name="scheme" type="xs:anyURI"/>
+					<xs:element name="candidateScheme" type="xs:anyURI" minOccurs="0"/>
+				</xs:sequence>
+				<xs:element name="candidateScheme" type="xs:anyURI"/>
+			</xs:choice>
+			<xs:element name="dataType" type="xs:QName"/>
+			<xs:element name="code" type="r:type_code" maxOccurs="unbounded"/>
+			<xs:element name="alternative" type="r:type_alternative" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="name" type="xs:NCName" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="type_registeredAddition">
+		<xs:sequence>
+			<xs:element name="elementName" type="xs:NCName"/>
+			<!-- Optional: the published 2021 additions do not identify separate scheme URIs. -->
+			<xs:element name="scheme" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="dataType" type="xs:QName"/>
+			<xs:element name="code" type="r:type_code"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="openCodeRegistry">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="protocolVersion" type="xs:gYear"/>
+				<xs:element name="sourceURI" type="xs:anyURI"/>
+				<xs:element name="sourceLastUpdated" type="xs:date"/>
+				<xs:element name="registryVersion" type="xs:token"/>
+				<xs:element name="lastUpdated" type="xs:date"/>
+				<!-- Date of the last completed registry review; omit until known. -->
+				<xs:element name="lastReviewed" type="xs:date" minOccurs="0"/>
+				<xs:element name="note" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="defaultCodeLists">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="codeList" type="r:type_codeList" maxOccurs="unbounded">
+								<xs:unique name="uniqueValueWithinList">
+									<xs:selector xpath="r:code"/>
+									<xs:field xpath="r:value"/>
+								</xs:unique>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+					<xs:unique name="uniqueListName">
+						<xs:selector xpath="r:codeList"/>
+						<xs:field xpath="@name"/>
+					</xs:unique>
+					<xs:unique name="uniqueDefaultScheme">
+						<xs:selector xpath="r:codeList"/>
+						<xs:field xpath="r:scheme"/>
+					</xs:unique>
+					<xs:unique name="uniqueCandidateScheme">
+						<xs:selector xpath="r:codeList"/>
+						<xs:field xpath="r:candidateScheme"/>
+					</xs:unique>
+				</xs:element>
+				<xs:element name="registeredAdditions" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="registeredAddition" type="r:type_registeredAddition" maxOccurs="unbounded"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

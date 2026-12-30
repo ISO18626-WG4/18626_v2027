@@ -1,0 +1,1201 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oc="https://example.org/iso18626/open-code-values/2027/sample" targetNamespace="https://example.org/iso18626/open-code-values/2027/sample" elementFormDefault="qualified">
+	<!-- Unofficial 2027 discussion draft. Candidate values and scheme URIs require approval. -->
+	<xs:annotation>
+		<xs:documentation>Source snapshot: https://illtransactions.org/opencode/2021/; candidate: draft-2027-consolidated-20261230. Default candidate adopts general NZ compliance; alternate and historical types are not the default. Includes the week’s functional proposals; Proposed values are for evaluation, not published ISO codes.</xs:documentation>
+	</xs:annotation>
+	<xs:simpleType name="type_AgencyIdType">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/AgencyIdTypeList-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="DNUCNI">
+				<xs:annotation>
+					<xs:documentation>Danish National Union Catalogue Non-ISIL Identifier Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ICOLC">
+				<xs:annotation>
+					<xs:documentation>International Coalition of Library Consortia; https://icolc.net/consortia. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ISIL">
+				<xs:annotation>
+					<xs:documentation>ISO 15511 Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="AgencyIdType" type="oc:type_AgencyIdType"/>
+	<xs:simpleType name="type_BibliographicItemIdentifierCode">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/BibliographicItemIdentifierCodeList-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="DOI">
+				<xs:annotation>
+					<xs:documentation>ISO 26324 Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Handle">
+				<xs:annotation>
+					<xs:documentation>RFC 3650 Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ISBN">
+				<xs:annotation>
+					<xs:documentation>ISO 2108 Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ISSN">
+				<xs:annotation>
+					<xs:documentation>ISO 3297 Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ISMN">
+				<xs:annotation>
+					<xs:documentation>ISO 10957 Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="URN">
+				<xs:annotation>
+					<xs:documentation>RFC 8141 Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="BibliographicItemIdentifierCode" type="oc:type_BibliographicItemIdentifierCode"/>
+	<xs:simpleType name="type_BibliographicRecordIdentifierCode">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/BibliographicRecordIdentifierCodeList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AMICUS">
+				<xs:annotation>
+					<xs:documentation>Canadian National Catalogue code Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="BL">
+				<xs:annotation>
+					<xs:documentation>British Library Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FAUST">
+				<xs:annotation>
+					<xs:documentation>FAUST number (Denmark) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="JNB">
+				<xs:annotation>
+					<xs:documentation>Japanese National Bibliography Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LA">
+				<xs:annotation>
+					<xs:documentation>Libraries Australia Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LCCN">
+				<xs:annotation>
+					<xs:documentation>Library of Congress Cataloging Number (US) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Medline">
+				<xs:annotation>
+					<xs:documentation>Medline Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NCID">
+				<xs:annotation>
+					<xs:documentation>NACSIS-CAT bibliographic record identifier (Japan) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OCLC">
+				<xs:annotation>
+					<xs:documentation>OCLC Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PID">
+				<xs:annotation>
+					<xs:documentation>Danish National Union Catalogue Record Identifier Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PMID">
+				<xs:annotation>
+					<xs:documentation>PubMed Id Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TP">
+				<xs:annotation>
+					<xs:documentation>Te Puna (New Zealand) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="BibliographicRecordIdentifierCode" type="oc:type_BibliographicRecordIdentifierCode"/>
+	<xs:simpleType name="type_BillingMethod">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/BillingMethodList-V1.0. Proposed candidate scheme URI (not assigned by CILLT): http://illtransactions.org/ISO18626/OpenCodeList/BillingMethodList-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Account">
+				<xs:annotation>
+					<xs:documentation>Account Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Direct">
+				<xs:annotation>
+					<xs:documentation>Charges are settled directly without an invoice or established billing account. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FreeOfCharge">
+				<xs:annotation>
+					<xs:documentation>No transaction charge. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Invoice">
+				<xs:annotation>
+					<xs:documentation>Invoice Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Other">
+				<xs:annotation>
+					<xs:documentation>Billing arrangement not covered by the listed choices. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReciprocityAgreement">
+				<xs:annotation>
+					<xs:documentation>Payment arrangement based on reciprocal agreement. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="BillingMethod" type="oc:type_BillingMethod"/>
+	<xs:simpleType name="type_CopyrightCompliance">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/CopyrightComplianceList-V2.0. Proposed candidate scheme URI (not assigned by CILLT): http://illtransactions.org/ISO18626/OpenCodeList/CopyrightComplianceList-V3.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AU-CopyRCatS183ComW">
+				<xs:annotation>
+					<xs:documentation>Australian Commonwealth copyright provision, section 183 (source wording has apparent typo). Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyRCatS183State">
+				<xs:annotation>
+					<xs:documentation>Australian state copyright provision, section 183. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyrightActS49">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S49  (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyrightActS50-1">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S50[1] (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyrightActS50-7A">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S50[7]A (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyrightCleared">
+				<xs:annotation>
+					<xs:documentation>Copyright Cleared (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-GenBus">
+				<xs:annotation>
+					<xs:documentation>General Business (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NZ-CopyrightAct1994">
+				<xs:annotation>
+					<xs:documentation>Copyright Act 1994 (New Zealand) Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Other">
+				<xs:annotation>
+					<xs:documentation>Other copyright basis; details in ServiceInfo note. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="UK-CopyRFeePaid">
+				<xs:annotation>
+					<xs:documentation>Copyright Fee Paid (UK) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="UK-FairDealing">
+				<xs:annotation>
+					<xs:documentation>Fair Dealing (UK) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="US-CCG">
+				<xs:annotation>
+					<xs:documentation>CCG (US) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="US-CCL">
+				<xs:annotation>
+					<xs:documentation>CCL (US code) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="CopyrightCompliance" type="oc:type_CopyrightCompliance"/>
+	<xs:simpleType name="type_CopyrightComplianceHistorical">
+		<xs:annotation>
+			<xs:documentation>Historical values from http://illtransactions.org/ISO18626/OpenCodeList/CopyrightComplianceList-V2.0; proposed for removal from the candidate default list. Not an exhaustive legacy scheme.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="NZ-CopyrightActS54">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S54 (New Zealand) Source date: 2021-12-17. Candidate disposition: Deprecated. Proposed replacement: NZ-CopyrightAct1994.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NZ-CopyrightActS55">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S55 (New Zealand) Source date: 2021-12-17. Candidate disposition: Deprecated. Proposed replacement: NZ-CopyrightAct1994.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="CopyrightComplianceHistorical" type="oc:type_CopyrightComplianceHistorical"/>
+	<xs:simpleType name="type_CopyrightComplianceSpecificComplianceAlternative">
+		<xs:annotation>
+			<xs:documentation>Alternative proposed by the National Library of New Zealand if section-level specificity is preferred; mutually exclusive with general compliance. Not part of the preferred candidate default scheme; no alternative scheme URI assigned.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AU-CopyRCatS183ComW">
+				<xs:annotation>
+					<xs:documentation>Australian Commonwealth copyright provision, section 183 (source wording has apparent typo). Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyRCatS183State">
+				<xs:annotation>
+					<xs:documentation>Australian state copyright provision, section 183. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyrightActS49">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S49  (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyrightActS50-1">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S50[1] (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyrightActS50-7A">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S50[7]A (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-CopyrightCleared">
+				<xs:annotation>
+					<xs:documentation>Copyright Cleared (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AU-GenBus">
+				<xs:annotation>
+					<xs:documentation>General Business (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NZ-CopyrightActS54">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S54 (New Zealand) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NZ-CopyrightActS55">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S55 (New Zealand) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Other">
+				<xs:annotation>
+					<xs:documentation>Other copyright basis; details in ServiceInfo note. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="UK-CopyRFeePaid">
+				<xs:annotation>
+					<xs:documentation>Copyright Fee Paid (UK) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="UK-FairDealing">
+				<xs:annotation>
+					<xs:documentation>Fair Dealing (UK) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="US-CCG">
+				<xs:annotation>
+					<xs:documentation>CCG (US) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="US-CCL">
+				<xs:annotation>
+					<xs:documentation>CCL (US code) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NZ-CopyrightActS53">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S53 (New Zealand) Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NZ-CopyrightActS56">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S56 (New Zealand) Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="CopyrightComplianceSpecificComplianceAlternative" type="oc:type_CopyrightComplianceSpecificComplianceAlternative"/>
+	<xs:simpleType name="type_CostType">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/CostTypeList-V1.0. Proposed candidate scheme URI (not assigned by CILLT): http://illtransactions.org/ISO18626/OpenCodeList/CostTypeList-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="BaseFee">
+				<xs:annotation>
+					<xs:documentation>Fixed or minimum assessment for the resource-sharing service. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CopyrightFee">
+				<xs:annotation>
+					<xs:documentation>Copyright-related charge associated with supply. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Insurance">
+				<xs:annotation>
+					<xs:documentation>Insurance premium for shipment. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="InsuranceCoverage">
+				<xs:annotation>
+					<xs:documentation>Insured shipment value. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Packaging">
+				<xs:annotation>
+					<xs:documentation>Additional or special packaging expense. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PageOverageFee">
+				<xs:annotation>
+					<xs:documentation>Assessment for pages exceeding an included allowance. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Service">
+				<xs:annotation>
+					<xs:documentation>Service charge under local policy. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Shipping">
+				<xs:annotation>
+					<xs:documentation>Shipment expense. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Tax">
+				<xs:annotation>
+					<xs:documentation>Tax associated with the charge. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="VAT">
+				<xs:annotation>
+					<xs:documentation>Value-added tax, if separately identified. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="CostType" type="oc:type_CostType"/>
+	<xs:simpleType name="type_CourierName">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/CourierNameList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="DHL">
+				<xs:annotation>
+					<xs:documentation>Dalsey Hillblom Lynn Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Fedex">
+				<xs:annotation>
+					<xs:documentation>Federal Express Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="UPS">
+				<xs:annotation>
+					<xs:documentation>UPS (source expands name as Universal Parcel Service). Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="CourierName" type="oc:type_CourierName"/>
+	<xs:simpleType name="type_DeliveryMethod">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/DeliveryMethodList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ArticleExchange">
+				<xs:annotation>
+					<xs:documentation>Article Exchange Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Courier">
+				<xs:annotation>
+					<xs:documentation>Courier delivery; identify carrier using CourierName. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Email">
+				<xs:annotation>
+					<xs:documentation>Email Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FTP">
+				<xs:annotation>
+					<xs:documentation>FTP – File Transfer Protocol Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Mail">
+				<xs:annotation>
+					<xs:documentation>Mail Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Odyssey">
+				<xs:annotation>
+					<xs:documentation>Odyssey Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="URL">
+				<xs:annotation>
+					<xs:documentation>Download via web address. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="DeliveryMethod" type="oc:type_DeliveryMethod"/>
+	<xs:simpleType name="type_ElectronicAddressType">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/ElectronicAddressType-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Chat">
+				<xs:annotation>
+					<xs:documentation>Chat Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Email">
+				<xs:annotation>
+					<xs:documentation>Email Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FTP">
+				<xs:annotation>
+					<xs:documentation>FTP – File Transfer Protocol Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Skype">
+				<xs:annotation>
+					<xs:documentation>Skype Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="ElectronicAddressType" type="oc:type_ElectronicAddressType"/>
+	<xs:simpleType name="type_ItemFormat">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/ItemFormatList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Blu-ray">
+				<xs:annotation>
+					<xs:documentation>Blu-ray Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Braille">
+				<xs:annotation>
+					<xs:documentation>Braille Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CassetteTape">
+				<xs:annotation>
+					<xs:documentation>Compact cassette tape Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CD">
+				<xs:annotation>
+					<xs:documentation>Compact Disk Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CD-ROM">
+				<xs:annotation>
+					<xs:documentation>CD-ROM Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Daisy-ROM">
+				<xs:annotation>
+					<xs:documentation>Daisy-ROM Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="DVD">
+				<xs:annotation>
+					<xs:documentation>DVD disk Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="EPUB">
+				<xs:annotation>
+					<xs:documentation>EPUB versions 2 and 3. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="JPEG">
+				<xs:annotation>
+					<xs:documentation>JPEG image file Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LargePrint">
+				<xs:annotation>
+					<xs:documentation>Large print Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LP">
+				<xs:annotation>
+					<xs:documentation>Long play vinyl record Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Microform">
+				<xs:annotation>
+					<xs:documentation>Microform Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="MP3">
+				<xs:annotation>
+					<xs:documentation>MPEG audio, Layer III (MPEG-1 or MPEG-2). Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Multimedia">
+				<xs:annotation>
+					<xs:documentation>Combined media Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PaperCopy">
+				<xs:annotation>
+					<xs:documentation>Paper reproduction. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PDF">
+				<xs:annotation>
+					<xs:documentation>PDF and PDF/A documents. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Printed">
+				<xs:annotation>
+					<xs:documentation>Printed publication. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Tape">
+				<xs:annotation>
+					<xs:documentation>Tape Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TIFF">
+				<xs:annotation>
+					<xs:documentation>TIFF file Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="UltraHD">
+				<xs:annotation>
+					<xs:documentation>Ultra high definition Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="VHS">
+				<xs:annotation>
+					<xs:documentation>VHS Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="ItemFormat" type="oc:type_ItemFormat"/>
+	<xs:simpleType name="type_LoanCondition">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/LoanConditionList-V1.0. Proposed candidate scheme URI (not assigned by CILLT): http://illtransactions.org/ISO18626/OpenCodeList/LoanConditionList-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CulturalProtocolsRequired">
+				<xs:annotation>
+					<xs:documentation>Access, use, handling or reproduction is subject to applicable cultural protocols established by the relevant cultural authority. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="DeleteAfterUse">
+				<xs:annotation>
+					<xs:documentation>Supplied digital material must be deleted after the authorized use period where a legitimate obligation exists; applicability and exceptions require committee definition. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="InsuredReturnRequired">
+				<xs:annotation>
+					<xs:documentation>The return shipment must be insured; required coverage amount belongs in a financial condition. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LibraryUseOnly">
+				<xs:annotation>
+					<xs:documentation>On-site use. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NoGenerativeAIUse">
+				<xs:annotation>
+					<xs:documentation>Use of supplied content with generative AI systems is prohibited under legitimately applicable terms; scope requires committee definition. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NoRedistribution">
+				<xs:annotation>
+					<xs:documentation>Onward redistribution of supplied content is prohibited under legitimately applicable terms. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NoRenewal">
+				<xs:annotation>
+					<xs:documentation>Renewal is not permitted. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NoReproduction">
+				<xs:annotation>
+					<xs:documentation>Reproduction prohibited. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NoTextDataMining">
+				<xs:annotation>
+					<xs:documentation>Text and data mining is prohibited under legitimately applicable terms. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReturnInOriginalPackaging">
+				<xs:annotation>
+					<xs:documentation>The supplied protective packaging must be reused for return. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ShipItemsIndividually">
+				<xs:annotation>
+					<xs:documentation>Each physical item of this transaction must be packaged separately from every other physical item of this transaction. This alone does not prohibit consolidation with other transactions. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ShipSeparately">
+				<xs:annotation>
+					<xs:documentation>Physical material for this transaction must not be consolidated in a package with material from other transactions. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SignatureRequired">
+				<xs:annotation>
+					<xs:documentation>Signature needed. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SpecCollSupervReq">
+				<xs:annotation>
+					<xs:documentation>Supervised special collections use. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SpecialHandlingRequired">
+				<xs:annotation>
+					<xs:documentation>Special handling is required; communicate specific instructions separately when needed. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TrackedReturnRequired">
+				<xs:annotation>
+					<xs:documentation>The return shipment must be trackable. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="WatchLibraryUseOnly">
+				<xs:annotation>
+					<xs:documentation>On-site supervised use. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="LoanCondition" type="oc:type_LoanCondition"/>
+	<xs:simpleType name="type_LostReason">
+		<xs:annotation>
+			<xs:documentation>New proposed list; no published baseline scheme. Proposed candidate scheme URI (not assigned by CILLT): http://illtransactions.org/ISO18626/OpenCodeList/LostReasonList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="DeclaredLostAtCustoms">
+				<xs:annotation>
+					<xs:documentation>Item declared lost during customs processing. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LostAtRequestingAgency">
+				<xs:annotation>
+					<xs:documentation>Item lost at the requesting agency. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LostAtSupplyingAgency">
+				<xs:annotation>
+					<xs:documentation>Item lost at the supplying agency. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LostByPatron">
+				<xs:annotation>
+					<xs:documentation>Item reported lost by the patron. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LostInTransit">
+				<xs:annotation>
+					<xs:documentation>Item lost during transportation. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Other">
+				<xs:annotation>
+					<xs:documentation>Another reason for loss. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OverdueNotReturned">
+				<xs:annotation>
+					<xs:documentation>Loss declared following failure to return an overdue item. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="LostReason" type="oc:type_LostReason"/>
+	<xs:simpleType name="type_PatronType">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/PatronTypeList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Adult">
+				<xs:annotation>
+					<xs:documentation>Adult Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Child">
+				<xs:annotation>
+					<xs:documentation>Child Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Faculty">
+				<xs:annotation>
+					<xs:documentation>Faculty Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="GraduateStudent">
+				<xs:annotation>
+					<xs:documentation>Graduate Student Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Researcher">
+				<xs:annotation>
+					<xs:documentation>Researcher Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Staff">
+				<xs:annotation>
+					<xs:documentation>Staff Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Student">
+				<xs:annotation>
+					<xs:documentation>Student Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="UnderGraduateStudent">
+				<xs:annotation>
+					<xs:documentation>Under Graduate Student Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="PatronType" type="oc:type_PatronType"/>
+	<xs:simpleType name="type_PaymentMethod">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/PaymentMethodList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="BankTransfer">
+				<xs:annotation>
+					<xs:documentation>Bank Transfer Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CreditCard">
+				<xs:annotation>
+					<xs:documentation>Credit Card Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="DebitCard">
+				<xs:annotation>
+					<xs:documentation>Debit Card Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="EFTS">
+				<xs:annotation>
+					<xs:documentation>Electronic Fund Transfer System Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="IBS">
+				<xs:annotation>
+					<xs:documentation>Interloan Billing System (New Zealand) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="IIBS">
+				<xs:annotation>
+					<xs:documentation>International Interloan Billing System (New Zealand) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="IFLAVoucher">
+				<xs:annotation>
+					<xs:documentation>IFLA Voucher Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="IFM">
+				<xs:annotation>
+					<xs:documentation>OCLC Fee management system Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LAPS">
+				<xs:annotation>
+					<xs:documentation>Libraries Australia Payment Service Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Paypal">
+				<xs:annotation>
+					<xs:documentation>Paypal Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="PaymentMethod" type="oc:type_PaymentMethod"/>
+	<xs:simpleType name="type_PublicationType">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/PublicationTypeList-V1.0. Proposed candidate scheme URI (not assigned by CILLT): http://illtransactions.org/ISO18626/OpenCodeList/PublicationTypeList-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ArchiveMaterial">
+				<xs:annotation>
+					<xs:documentation>Archive material Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Article">
+				<xs:annotation>
+					<xs:documentation>Article Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AudioBook">
+				<xs:annotation>
+					<xs:documentation>Audio book Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Book">
+				<xs:annotation>
+					<xs:documentation>Book Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Chapter">
+				<xs:annotation>
+					<xs:documentation>Chapter Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ConferenceProc">
+				<xs:annotation>
+					<xs:documentation>Conference proceedings Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="EBook">
+				<xs:annotation>
+					<xs:documentation>Book in electronic form, including downloadable or remotely hosted electronic books. The resource category is independent of service type, delivery format and access technology. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Game">
+				<xs:annotation>
+					<xs:documentation>Game Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="GovernmentPubl">
+				<xs:annotation>
+					<xs:documentation>Government publication. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Image">
+				<xs:annotation>
+					<xs:documentation>Image Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Journal">
+				<xs:annotation>
+					<xs:documentation>Journal Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Manuscript">
+				<xs:annotation>
+					<xs:documentation>Manuscript Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Map">
+				<xs:annotation>
+					<xs:documentation>Map Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Movie">
+				<xs:annotation>
+					<xs:documentation>Movie Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="MusicRecording">
+				<xs:annotation>
+					<xs:documentation>Music recording Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="MusicScore">
+				<xs:annotation>
+					<xs:documentation>Music score Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Newspaper">
+				<xs:annotation>
+					<xs:documentation>Newspaper Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Patent">
+				<xs:annotation>
+					<xs:documentation>Patent Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Report">
+				<xs:annotation>
+					<xs:documentation>Report Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SoundRecording">
+				<xs:annotation>
+					<xs:documentation>Sound recording Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Thesis">
+				<xs:annotation>
+					<xs:documentation>Thesis Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="PublicationType" type="oc:type_PublicationType"/>
+	<xs:simpleType name="type_ReasonRetry">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/ReasonRetryList-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AtBindery">
+				<xs:annotation>
+					<xs:documentation>At bindery Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CostExceedsMaxCost">
+				<xs:annotation>
+					<xs:documentation>Supply price exceeds requester limit. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CourierNotSupp">
+				<xs:annotation>
+					<xs:documentation>Carrier unavailable or unsupported. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="MustMeetLoanCondition">
+				<xs:annotation>
+					<xs:documentation>Lending restriction must be met. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NotCurrentAvailableForILL">
+				<xs:annotation>
+					<xs:documentation>Temporarily unavailable for interlibrary loan. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NotFoundAsCited">
+				<xs:annotation>
+					<xs:documentation>Citation did not locate the resource. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OnLoan">
+				<xs:annotation>
+					<xs:documentation>On loan Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OnOrder">
+				<xs:annotation>
+					<xs:documentation>On order Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReqDelDateNotPossible">
+				<xs:annotation>
+					<xs:documentation>Delivery deadline cannot be met. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReqDelMethodNotSupp">
+				<xs:annotation>
+					<xs:documentation>Delivery method unavailable. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReqEditionNotPossible">
+				<xs:annotation>
+					<xs:documentation>Requested edition unavailable. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReqFormatNotPossible">
+				<xs:annotation>
+					<xs:documentation>Requested format unavailable. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReqPayMethodNotSupported">
+				<xs:annotation>
+					<xs:documentation>Payment method unavailable or unsupported. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReqServLevelNotSupp">
+				<xs:annotation>
+					<xs:documentation>Service level unavailable or unsupported. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ReqServTypeNotPossible">
+				<xs:annotation>
+					<xs:documentation>Requested service cannot be provided. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="ReasonRetry" type="oc:type_ReasonRetry"/>
+	<xs:simpleType name="type_ReasonUnfilled">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/ReasonUnfilledList-V1.0. Proposed candidate scheme URI (not assigned by CILLT): http://illtransactions.org/ISO18626/OpenCodeList/ReasonUnfilledList-V2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ConditionsExpired">
+				<xs:annotation>
+					<xs:documentation>Conditional negotiation ended because the applicable proposal expired. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ConditionsRejected">
+				<xs:annotation>
+					<xs:documentation>Conditional negotiation ended because the applicable conditions were rejected. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NonCirculating">
+				<xs:annotation>
+					<xs:documentation>Non-loanable material, such as a reference handbook. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NotAvailableForILL">
+				<xs:annotation>
+					<xs:documentation>Unavailable for interlibrary loan. Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NotHeld">
+				<xs:annotation>
+					<xs:documentation>Not held Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NotOnShelf">
+				<xs:annotation>
+					<xs:documentation>Not on shelf Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PolicyProblem">
+				<xs:annotation>
+					<xs:documentation>Policy problem Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PoorCondition">
+				<xs:annotation>
+					<xs:documentation>Poor condition Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="ReasonUnfilled" type="oc:type_ReasonUnfilled"/>
+	<xs:simpleType name="type_ReviewReason">
+		<xs:annotation>
+			<xs:documentation>New proposed list; no published baseline scheme. Proposed candidate scheme URI (not assigned by CILLT): http://illtransactions.org/ISO18626/OpenCodeList/ReviewReasonList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CheckedOut">
+				<xs:annotation>
+					<xs:documentation>Material is currently on loan. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ConditionsExpired">
+				<xs:annotation>
+					<xs:documentation>Conditional negotiation expired. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LateResponse">
+				<xs:annotation>
+					<xs:documentation>Response received outside the applicable review interval. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NonCirculating">
+				<xs:annotation>
+					<xs:documentation>Material is unavailable for circulation. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NotOnShelf">
+				<xs:annotation>
+					<xs:documentation>Candidate supplier could not locate the item on the shelf. Candidate disposition: Proposed.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="ReviewReason" type="oc:type_ReviewReason"/>
+	<xs:simpleType name="type_ServiceLevel">
+		<xs:annotation>
+			<xs:documentation>Published baseline scheme: http://illtransactions.org/ISO18626/OpenCodeList/ServiceLevelList-V1.0.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Express">
+				<xs:annotation>
+					<xs:documentation>Express (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Normal">
+				<xs:annotation>
+					<xs:documentation>Normal (Prioritaire A) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Rush">
+				<xs:annotation>
+					<xs:documentation>Rush (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SecondaryMail">
+				<xs:annotation>
+					<xs:documentation>Secondary mail (Prioritaire B) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Standard">
+				<xs:annotation>
+					<xs:documentation>Standard (Australia) Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Urgent">
+				<xs:annotation>
+					<xs:documentation>Urgent Source date: 2021-12-17.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="ServiceLevel" type="oc:type_ServiceLevel"/>
+	<xs:simpleType name="type_CopyrightComplianceRegistered">
+		<xs:annotation>
+			<xs:documentation>Registered-only addition. Scheme URI not specified by source.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AU-CopyrightActS50-7B">
+				<xs:annotation>
+					<xs:documentation>Copyright Act S50[7]B (Australia) Source date: 2021-12-20.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="CopyrightComplianceRegistered" type="oc:type_CopyrightComplianceRegistered"/>
+	<xs:simpleType name="type_ElectronicAddressTypeRegistered">
+		<xs:annotation>
+			<xs:documentation>Registered-only addition. Scheme URI not specified by source.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Odyssey">
+				<xs:annotation>
+					<xs:documentation>Odyssey Source date: 2021-12-20.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="ElectronicAddressTypeRegistered" type="oc:type_ElectronicAddressTypeRegistered"/>
+</xs:schema>
