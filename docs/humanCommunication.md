@@ -6,9 +6,13 @@
 
 ## 1 Scope
 
-Human communication enables the requesting agency and supplying agency to exchange human-directed correspondence in the context of an existing transaction. It does not introduce a new core message, action, reason for message, fulfillment status or financial status.
+Human communication enables the requesting agency and supplying agency to exchange human-directed correspondence in the context of an existing transaction. It does not introduce a new core message, action, reasonForMessage, fulfillment status or financial status.
 
-The Requesting Agency Message with action Notification and the Supplying Agency Message with reasonForMessage Notification MAY contain humanCommunication. The existing note and extensions elements retain their meanings. Implementations MAY communicate general information without humanCommunication.
+The Requesting Agency Message and Supplying Agency Message MAY contain humanCommunication regardless of the action or reasonForMessage.
+
+Where human communication is conveyed independently of another business operation, the action or reasonForMessage SHALL be Notification.
+
+The existing note and extensions elements retain their meanings.
 
 ## 2 Structure
 
@@ -33,9 +37,15 @@ Where language is present, it SHALL identify the language of the correspondence 
 
 ## 4 Transaction semantics and routing
 
-humanCommunication SHALL be used with Notification. Sending or receiving humanCommunication SHALL NOT of itself modify fulfillment status, financial status, an outstanding condition set, an accepted agreement, a due date or other transaction terms.
+Human communication MAY accompany a business message to provide explanation, clarification, or other information intended for human recipients.
 
-A communication requesting a business action SHALL NOT substitute for the corresponding standardized action, response or status transition. For example, a request for renewal expressed in message text does not constitute a Renew action.
+Human communication SHALL NOT substitute for structured information required by the applicable action, reasonForMessage or workflow.
+
+The presence of humanCommunication SHALL NOT alter the interpretation or processing requirements of the associated business message.
+
+Sending or receiving humanCommunication SHALL NOT of itself modify fulfillment status, financial status, an outstanding condition set, an accepted agreement, a due date or other transaction terms.
+
+A communication requesting a business action SHALL NOT substitute for the corresponding standardized action, response or status transition. For example, a renewal request expressed in message text does not constitute a Renew action.
 
 The Supplying Agency Message MAY omit statusInfo when no fulfillment status is asserted and no applicable workflow requires it. If statusInfo is included, the established statusInfo requirements apply. Protocol confirmations acknowledge messages under the applicable confirmation requirements; they do not establish that a human has read or acted upon the correspondence.
 
@@ -49,7 +59,9 @@ Extensions SHALL NOT be used to circumvent existing standardized actions, status
 
 ## 6 Validation and compatibility
 
-Existing Notifications, including those using note or extensions alone, remain valid. The schema permits humanCommunication in both agency messages as an optional singleton. Implementations SHALL enforce its use with Notification, nonblank message content, valid language tags and the transaction semantics specified in this amendment. The XSD does not enforce action-dependent rules or behavior across messages.
+Existing messages, including those using note or extensions alone, remain valid. The schema permits humanCommunication in both agency messages as an optional singleton.
+
+Implementations SHALL enforce nonblank message content, valid language tags and the transaction semantics specified in this amendment. The XSD does not enforce business workflow requirements or behavior across messages.
 
 ## Annex A (informative) — Examples
 
@@ -126,5 +138,25 @@ The supplier communicates a human response and a separate illustrative extension
   </supplyingAgencyMessage>
 </ISO18626Message>
 ```
+Annex A.3 — Human communication accompanying a business response
+
+For example, a supplier declines a renewal but provides additional context for the practitioner.
+
+```xml
+<messageInfo>
+    <reasonForMessage>RenewResponse</reasonForMessage>
+    <answerYesNo>N</answerYesNo>
+</messageInfo>
+
+<humanCommunication>
+    <subject>Renewal declined</subject>
+    <message>
+        This title is required for a thesis defense
+        next week. We apologize for the inconvenience.
+    </message>
+    <language>en</language>
+</humanCommunication>
+```
+
 
 The local:communicationCategory element is hypothetical and is not defined by this standard. The examples use illustrative transaction identifiers.
