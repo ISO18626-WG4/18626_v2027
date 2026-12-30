@@ -80,6 +80,11 @@ Change History:
 			Review disposition is separate from aggregate fulfillment status.
 			Deferred asynchronous errors and namespace migration to later amendments.
 
+		Human Communication
+			Added optional humanCommunication to both agency messages.
+			Reused Notification, scope and the existing extension framework.
+			No new action, reasonForMessage or status codes.
+
 		Version 2021-3 Dec 2025
 	        Corrections to errors in 2021-1 XSD for the sentToPatron (typeYesNo vs. Boolean).
 			Correction for timezone in dateTime format.
@@ -208,6 +213,7 @@ Change History:
 				<xs:element name="header" type="type_supplyingAgencyMessageHeader"/>
 				<xs:element ref="scope" minOccurs="0"/>
 				<xs:element ref="messageInfo"/>
+				<xs:element ref="humanCommunication" minOccurs="0"/>
 				<xs:element ref="statusInfo" minOccurs="0"/>
 				<xs:element ref="supplierInfo" minOccurs="0"/>
 				<xs:element ref="supplierReviewInfo" minOccurs="0"/>
@@ -249,6 +255,7 @@ Change History:
 				<xs:element ref="scope" minOccurs="0"/>
 				<xs:element ref="action"/>
 				<xs:element name="note" type="xs:string" minOccurs="0"/>
+				<xs:element ref="humanCommunication" minOccurs="0"/>
 				<xs:element ref="itemRefs" minOccurs="0"/>
 				<xs:element ref="shippingInfo" minOccurs="0"/>
 				<xs:element ref="shippingLabel" minOccurs="0" maxOccurs="unbounded"/>
@@ -708,6 +715,18 @@ Change History:
 	
 	<xs:element name="loanCondition" type="type_schemeValuePair"/>
 	
+	<!-- Human-directed correspondence in Notification messages.
+	     Applicability and nonblank message content are application rules. -->
+	<xs:element name="humanCommunication" type="type_humanCommunication"/>
+
+	<xs:complexType name="type_humanCommunication">
+		<xs:sequence>
+			<xs:element name="subject" type="xs:string" minOccurs="0"/>
+			<xs:element name="message" type="xs:string"/>
+			<xs:element name="language" type="xs:language" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
 	<xs:element name="messageInfo">
 		<xs:complexType>
 			<xs:sequence>
