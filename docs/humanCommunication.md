@@ -14,7 +14,7 @@ The Requesting Agency Message and Supplying Agency Message MAY contain humanComm
 
 Where human communication is conveyed independently of another business operation, the action or reasonForMessage SHALL be Notification.
 
-The existing note and extensions elements retain their meanings.
+The note element retains its existing semantics. The humanCommunication element provides a distinct mechanism for correspondence between practitioners. Where information constitutes practitioner correspondence, humanCommunication SHOULD be used. Both elements MAY coexist within the same message.
 
 ## 2 Structure
 
