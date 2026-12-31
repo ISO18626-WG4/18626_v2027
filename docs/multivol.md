@@ -33,7 +33,7 @@ Existing `volume`, `issue`, flat `itemId`, and flat `trackingId` syntax remains 
 The existing repeatable `volume` element remains sufficient for a straightforward multi-volume title:
 
 ```xml
-<bibliographicInfo xmlns="http://illtransactions.org/2013/iso18626">
+<bibliographicInfo xmlns="http://illtransactions.org/2027/iso18626">
     <title>Illustrative History of Modern Design</title>
     <volume>1</volume>
     <volume>2</volume>
@@ -45,7 +45,7 @@ The existing repeatable `volume` element remains sufficient for a straightforwar
 For multi-issue loans and other structured enumerations, use a `requestedItems` container. Each `requestedItem` identifies one bibliographic unit using the shared enumeration structure.
 
 ```xml
-<bibliographicInfo xmlns="http://illtransactions.org/2013/iso18626">
+<bibliographicInfo xmlns="http://illtransactions.org/2027/iso18626">
     <title>Illustrative Journal of Design</title>
     <requestedItems>
         <requestedItem>
@@ -80,7 +80,7 @@ At least one element SHALL be present. Each designation is a nonblank string, no
 For example:
 
 ```xml
-<requestedItems xmlns="http://illtransactions.org/2013/iso18626">
+<requestedItems xmlns="http://illtransactions.org/2027/iso18626">
     <requestedItem>
         <number>45</number>
         <part>B</part>
@@ -117,7 +117,7 @@ Add `availableItems` as a third category of negotiable terms inside `conditionIn
 The supplier sends a Supplying Agency Message with status `ConditionsPending`, the applicable existing reason for message, and:
 
 ```xml
-<conditionInfo xmlns="http://illtransactions.org/2013/iso18626">
+<conditionInfo xmlns="http://illtransactions.org/2027/iso18626">
     <conditionSetId>TNS-ILL-10001-001</conditionSetId>
     <proposalExpiresAt>2027-01-05T17:00:00Z</proposalExpiresAt>
     <availableItems>
@@ -136,8 +136,8 @@ The requester may accept, reject, or counterpropose under the existing negotiati
 1. **Original request** - The requesting system transmits the patron's input without modification, using the existing volume element.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626"
-    xmlns:ill="http://illtransactions.org/2013/iso18626"
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626"
+    xmlns:ill="http://illtransactions.org/2027/iso18626"
     ill:version="2027">
     <request>
         <header>
@@ -168,8 +168,8 @@ The requester may accept, reject, or counterpropose under the existing negotiati
 It determines that volumes 1 and 4 can be supplied and proposes an explicitly enumerated fulfillment scope.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626"
-    xmlns:ill="http://illtransactions.org/2013/iso18626"
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626"
+    xmlns:ill="http://illtransactions.org/2027/iso18626"
     ill:version="2027">
     <supplyingAgencyMessage>
         <header>
@@ -211,8 +211,8 @@ It determines that volumes 1 and 4 can be supplied and proposes an explicitly en
 3. **Requester reviews and accepts** - The requesting application does not necessarily need to understand the original range programmatically. It could present the proposal to a staff member or patron.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626"
-    xmlns:ill="http://illtransactions.org/2013/iso18626"
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626"
+    xmlns:ill="http://illtransactions.org/2027/iso18626"
     ill:version="2027">
     <requestingAgencyMessage>
         <header>
@@ -237,8 +237,8 @@ It determines that volumes 1 and 4 can be supplied and proposes an explicitly en
 4. **Supplying agency - WillSupply** - After valid acceptance, the supplier commits to fulfillment. It does not retransmit the accepted condition set or use ConditionsAccepted, which denotes the supplier's acceptance of a requester-originated proposal.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626"
-    xmlns:ill="http://illtransactions.org/2013/iso18626"
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626"
+    xmlns:ill="http://illtransactions.org/2027/iso18626"
     ill:version="2027">
     <supplyingAgencyMessage>
         <header>
@@ -294,7 +294,7 @@ Each agreed unit SHALL be associated with no more than one physical item within 
 The proposed `itemInfo` structure is repeatable in DeliveryInfo, instead of the flat repeated itemId list. For the structured multi-volume workflow, use itemInfo. The two forms are mutually exclusive within an occurrence of DeliveryInfo.
 
 ```xml
-<deliveryInfo xmlns="http://illtransactions.org/2013/iso18626">
+<deliveryInfo xmlns="http://illtransactions.org/2027/iso18626">
     <dateSent>2027-01-06T12:00:00Z</dateSent>
     <itemInfo>
         <itemId>32950704407541</itemId>
@@ -314,7 +314,7 @@ The proposed `itemInfo` structure is repeatable in DeliveryInfo, instead of the 
 For a request for volume 12, issues 2, 3 and 4, a supplier may dispatch a single physical volume containing issues 1–6. Only the three agreed issues are reported:
 
 ```xml
-<deliveryInfo xmlns="http://illtransactions.org/2013/iso18626">
+<deliveryInfo xmlns="http://illtransactions.org/2027/iso18626">
     <dateSent>2027-01-06T12:00:00Z</dateSent>
     <itemInfo>
         <itemId>32950704407541</itemId>
@@ -345,7 +345,7 @@ DeliveryInfo in a dispatch notification enumerates the items in that dispatch ev
 The existing ShippingInfo courier and tracking fields do not associate a package with individual items. Add repeatable packageInfo, retaining the existing flat courier/tracking form for ordinary transactions. Each structured package carries one or more item identifiers, optional courierName and optional trackingId values. An untracked package may still be described by its item membership; no new mandatory package identifier is introduced.
 
 ```xml
-<shippingInfo xmlns="http://illtransactions.org/2013/iso18626">
+<shippingInfo xmlns="http://illtransactions.org/2027/iso18626">
     <packageInfo>
         <courierName>FedEx</courierName>
         <trackingId>PACKAGE-A</trackingId>
@@ -381,7 +381,7 @@ The supplier SHALL send PartiallyLoaned when dispatching a proper subset of the 
 The existing requester actions `Received` and `ShippedReturn` remain unchanged. Add optional message-level itemRefs (a nonempty list of supplier-assigned itemId values) on the Requesting Agency Message. In structured multi-volume processing, these event messages SHALL identify the items actually received or shipped back. This does not create a partial-received transaction status. A ShippedReturn message MAY carry ShippingInfo with packageInfo describing return packages; when supplied, its item membership SHALL match the itemRefs of that event. `ShippedReturn` remains a shipment notice rather than confirmation of supplier receipt.
 
 ```xml
-<itemRefs xmlns="http://illtransactions.org/2013/iso18626">
+<itemRefs xmlns="http://illtransactions.org/2027/iso18626">
     <itemId>32950704407541</itemId>
 </itemRefs>
 ```
@@ -389,7 +389,7 @@ The existing requester actions `Received` and `ShippedReturn` remain unchanged. 
 Add optional message-level returnedItems (a nonempty list of itemId values) to the Supplying Agency Message. In structured multi-volume processing, return-receipt notifications SHALL identify the items the supplier has newly received. The supplier reports `PartiallyReturned` as applicable and uses `LoanCompleted` when all obligations are completed under the existing rules.
 
 ```xml
-<returnedItems xmlns="http://illtransactions.org/2013/iso18626">
+<returnedItems xmlns="http://illtransactions.org/2027/iso18626">
     <itemId>32950704407541</itemId>
 </returnedItems>
 ```

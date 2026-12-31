@@ -30,7 +30,7 @@ Each extension instance consists of three children, in this order:
 | Foreign payload root | 1 | A single XML element from a namespace other than the core ISO 18626 namespace. |
 
 ~~~xml
-<extension xmlns="http://illtransactions.org/2013/iso18626">
+<extension xmlns="http://illtransactions.org/2027/iso18626">
   <processingLevel>mustUnderstand</processingLevel>
   <extensionVersion>1.0</extensionVersion>
   <ei:environmentalImpact xmlns:ei="https://illtransactions.org/iso18626/v4/extensions/environmental-impact">
@@ -76,11 +76,10 @@ Namespace URIs SHALL be globally unique and stable once published, and SHOULD re
 Extension namespace declarations MAY appear on the enclosing message or locally in the payload, as XML namespace scoping permits. For example, the opening tag of the core envelope is:
 
 ~~~xml
-<ISO18626Message
-    xmlns="http://illtransactions.org/2013/iso18626"
-    xmlns:ei="https://illtransactions.org/iso18626/v4/extensions/environmental-impact"
-    xmlns:ill="http://illtransactions.org/2013/iso18626"
-    ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626"
+                 xmlns:ill="http://illtransactions.org/2027/iso18626"
+                 xmlns:ei="https://illtransactions.org/iso18626/v4/extensions/environmental-impact"
+                 ill:version="2027">
 ~~~
 
 The version shown is illustrative. The prefix on the existing core version attribute reflects the current XSD’s qualified attribute declaration; the extension metadata itself uses elements. Message-level extensions belong inside the selected message element (e.g. `request`), not directly inside `ISO18626Message`.
@@ -229,7 +228,7 @@ The following extension illustrates environmental impact metadata for a physical
 Values are illustrative estimates, not measured emissions or a mandated calculation method.
 
 ~~~xml
-<extensions xmlns="http://illtransactions.org/2013/iso18626">
+<extensions xmlns="http://illtransactions.org/2027/iso18626">
   <extension>
     <processingLevel>bestEffort</processingLevel>
     <extensionVersion>1.0</extensionVersion>

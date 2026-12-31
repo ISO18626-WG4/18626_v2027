@@ -140,7 +140,7 @@ The following examples use fictitious addresses, identifiers, URLs, carriers and
 The requested delivery address is the actual pickup service point. Its local ILS code is scoped to the assigning namespace. Two prepaid labels are supplied before dispatch; no item-to-package allocation is implied.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -202,7 +202,7 @@ The requested delivery address is the actual pickup service point. Its local ILS
 The proposed coverage amount is a required amount, not a premium; the parties agree on responsibility for obtaining coverage outside the protocol. The proposed individual and separate packaging conditions apply in both directions.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -250,7 +250,7 @@ The proposed coverage amount is a required amount, not a premium; the parties ag
 Acceptance refers to the existing condition set and original request.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -276,7 +276,7 @@ Acceptance refers to the existing condition set and original request.
 The two items share a policy but have different coverage values and tracking identifiers. They have completed agreed scope on dispatch. The actual destination is communicated; destination data does not replace agency identity.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -382,7 +382,7 @@ The two items share a policy but have different coverage values and tracking ide
 A label-only notification leaves the previously designated return address, status and dates unchanged.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -421,7 +421,7 @@ A label-only notification leaves the previously designated return address, statu
 The requester reports the actual return shipment for VOL-A. The supplier does not yet report PartiallyReturned because it has not received the item.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -466,7 +466,7 @@ The requester reports the actual return shipment for VOL-A. The supplier does no
 Alternative to providing the label with A.1; this is not evidence of supplier dispatch.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -501,7 +501,7 @@ Alternative to providing the label with A.1; this is not evidence of supplier di
 A note conveys the delay pending the broader structured notification review. The existing status is not repeated.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -532,7 +532,7 @@ A note conveys the delay pending the broader structured notification review. The
 Expected delivery date is revised; Loaned and lastChange remain the values established at dispatch.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -569,7 +569,7 @@ Expected delivery date is revised; Loaned and lastChange remain the values estab
 Loss is reported using the existing transaction-level status and affected item reference; the notification in A.8 or A.9 does not, by itself, lead to a declaration of loss.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -606,7 +606,7 @@ Loss is reported using the existing transaction-level status and affected item r
 Requester forwards the previously dispatched physical item; tracking of the outbound event remains intact. This example is an alternative to return shipment, not a further fulfillment event.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -641,7 +641,7 @@ Requester forwards the previously dispatched physical item; tracking of the outb
 In this separate transaction, the requesting agency supplies an authorized delivery destination and opaque patron reference. The delivery address is not the requesting institution's directory address. The patron's telephone number and local library code are omitted.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -693,7 +693,7 @@ In this separate transaction, the requesting agency supplies an authorized deliv
 The supplying agency reports actual dispatch directly to the patron. The same requesting agency remains responsible for the transaction. A flat courier/tracking report is sufficient where package composition is not described.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
