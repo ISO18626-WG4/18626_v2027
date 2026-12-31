@@ -221,7 +221,7 @@ The resource may be provided through a downloadable license file (for example, a
 The requesting agency requests an EPUB loan, supplied through a link. The request includes a fictional opaque patron reference without a patron name, email address or institutional login information.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -260,7 +260,7 @@ The requesting agency requests an EPUB loan, supplied through a link. The reques
 The supplier directly fulfills the request with an illustrative link for obtaining a license file. The loan commences on dispatch to the requesting agency, not on the patron’s first use. The supplier echoes the opaque patron reference and communicates an illustrative loan-specific passphrase for local delivery to the patron. The license permits printing 20 pages and copying 1,000 textual characters to the clipboard over its lifetime. A hosted-access implementation could instead communicate a reading URL.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -306,7 +306,7 @@ The supplier directly fulfills the request with an illustrative link for obtaini
 The requesting agency asks to extend the electronic loan.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -331,7 +331,7 @@ The requesting agency asks to extend the electronic loan.
 The platform has extended the lending period. The supplier reports the new dueDate while preserving lastChange because the loan remains Loaned.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -364,7 +364,7 @@ The platform has extended the lending period. The supplier reports the new dueDa
 This is an alternative response to A.3, not a subsequent event after A.4. No status or dueDate changes.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -393,7 +393,7 @@ This is an alternative response to A.3, not a subsequent event after A.4. No sta
 In this branch the supplying agency recalls the loan, establishing an earlier end date. Access has not yet been confirmed terminated.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -426,7 +426,7 @@ In this branch the supplying agency recalls the loan, establishing an earlier en
 The supplying agency has established that access under the loan has ended. No physical return message is required.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -458,7 +458,7 @@ The supplying agency has established that access under the loan has ended. No ph
 The action in the reader or platform is outside ISO 18626. The supplier communicates completion directly to the requester. This branch is independent of A.3–A.7.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -490,7 +490,7 @@ The action in the reader or platform is outside ISO 18626. The supplier communic
 In the original unrenewed loan, the dueDate is reached and the supplier establishes that the loan has ended. The supplier sends completion; no return shipment is simulated.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -521,7 +521,7 @@ In the original unrenewed loan, the dueDate is reached and the supplier establis
 Alternative initial-fulfillment branch: the requester reports an unusable link. The loan is not automatically cancelled or completed.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -547,7 +547,7 @@ Alternative initial-fulfillment branch: the requester reports an unusable link. 
 The supplier remedies the access failure under the existing transaction. The original credential remains applicable. No fulfillment transition has occurred, and the previously communicated dueDate and lastChange remain in effect.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -583,7 +583,7 @@ The supplier remedies the access failure under the existing transaction. The ori
 No ISO Renew request was sent in this branch. The supplier communicates an unsolicited date update rather than RenewResponse.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -617,7 +617,7 @@ No ISO Renew request was sent in this branch. The supplier communicates an unsol
 In a separate branch after A.2, the requesting agency reports suspected disclosure without including the credential itself. The loan is not thereby cancelled or recalled.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <requestingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -643,7 +643,7 @@ In a separate branch after A.2, the requesting agency reports suspected disclosu
 The supplying agency reissues access information after A.13. The new passphrase supersedes the old one; the previously communicated Loaned status, dueDate, lastChange and usage limits remain in effect. The omitted limits do not replenish or change the existing allowances. No statusInfo is required.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -683,7 +683,7 @@ The supplying agency reissues access information after A.13. The new passphrase 
 A different request for a temporary hosted reading service. The EBook designation identifies the requested resource even though the requesting agency does not specify an eventual item format. The requesting agency does not need to transmit a patron identifier or separate access credential for this workflow.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
@@ -718,7 +718,7 @@ A different request for a temporary hosted reading service. The EBook designatio
 The supplier provides a reading link for temporary access under an existing authorized access arrangement. No separately communicated credential or patron reference is needed. The supplier communicates unlimited printing and prohibited clipboard copying through a rights-only accessInfo. This is still a Loan.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -762,7 +762,7 @@ The supplier provides a reading link for temporary access under an existing auth
 In an alternative branch after A.2, recall and termination occur together. The supplier reports LoanCompleted directly; it need not insert a fictitious intermediate Recalled state or communicate a revised dueDate merely to describe the completion time.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <supplyingAgencyMessage>
     <header>
       <supplyingAgencyId>
@@ -794,7 +794,7 @@ In an alternative branch after A.2, recall and termination occur together. The s
 A separate transaction requests the printed form of the title used in A.1. The service remains Loan, while the publication type and item format distinguish the requested resource. No electronic access information is needed.
 
 ```xml
-<ISO18626Message xmlns="http://illtransactions.org/2013/iso18626" xmlns:ill="http://illtransactions.org/2013/iso18626" ill:version="2027">
+<ISO18626Message xmlns="http://illtransactions.org/2027/iso18626" xmlns:ill="http://illtransactions.org/2027/iso18626" ill:version="2027">
   <request>
     <header>
       <supplyingAgencyId>
