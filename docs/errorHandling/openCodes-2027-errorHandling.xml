@@ -1,0 +1,1267 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<openCodeRegistry xmlns="https://example.org/iso18626/open-code-registry/sample" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://example.org/iso18626/open-code-registry/sample openCodes-2027-errorHandling-registry.xsd">
+	<protocolVersion>2027</protocolVersion>
+	<sourceURI>https://illtransactions.org/opencode/2021/</sourceURI>
+	<sourceLastUpdated>2022-08-01</sourceLastUpdated>
+	<registryVersion>draft-2027-error-handling-20261230</registryVersion>
+	<lastUpdated>2026-12-30</lastUpdated>
+	<note>Unofficial 2027 discussion draft prepared from the 2021 CILLT snapshot, the National Library of New Zealand copyright proposal supplied by Allen Jones, and the 2027 functional drafts. All candidate dispositions and scheme URIs require CILLT and committee approval.</note>
+	<note>The 2021 source update date and original scheme URIs are preserved as provenance. Proposed candidate scheme URIs are illustrative, not assigned by CILLT. No adoption or deprecation dates are asserted; lastUpdated is the draft modification date and lastReviewed is omitted pending a completed registry review.</note>
+	<note>Preferred general-compliance option: introduce NZ-CopyrightAct1994 and remove sections 54 and 55 from the candidate default enumeration, retaining them as deprecated historical codes. The specific-compliance option is a mutually exclusive alternative: add sections 53 and 56 and retain 54 and 55; do not add the general code in that option.</note>
+	<note>The candidate default enumerations include Proposed values for evaluation; they are not published or mandatory ISO values. Open-code extensions remain permitted by the ISO 18626 message schema. The generated enumeration XSD is an optional reference and does not replace core message validation.</note>
+	<note>Sources for additions: ebookLending.md (PublicationType); financials.md (BillingMethod and CostType); conditionals.md and shippingTracking.md (LoanCondition); conditionals.md (ReasonUnfilled); lostDamaged.md and shippingTracking.md (LostReason); broker.md (ReviewReason, illustrative candidates).</note>
+	<note>Further vocabulary review: DamageType; loss, damage, repair and replacement costs; NoRecall; structured NotificationReason including DelayedAtCustoms; implementer capability identifiers; possible link delivery and network identifier codes. These are not added in this draft.</note>
+	<note>Digital-use restrictions communicate legitimately applicable terms only; they do not establish supplier rights or override applicable permissions and exceptions. The scope of these terms remains subject to committee review.</note>
+	<note>Candidate ErrorCode list is a proposed diagnostic vocabulary with parent closed errorType and recommended helpText. It does not assert publication, adoption or completeness against legacy error open codes; the committee and CILLT must reconcile existing published error vocabularies before release.</note>
+	<defaultCodeLists>
+		<codeList name="AgencyIdType">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/AgencyIdTypeList-V2.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>DNUCNI</value>
+				<description>Danish National Union Catalogue Non-ISIL Identifier</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ICOLC</value>
+				<description>International Coalition of Library Consortia; https://icolc.net/consortia.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ISIL</value>
+				<description>ISO 15511</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="BibliographicItemIdentifierCode">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/BibliographicItemIdentifierCodeList-V2.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>DOI</value>
+				<description>ISO 26324</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Handle</value>
+				<description>RFC 3650</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ISBN</value>
+				<description>ISO 2108</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ISSN</value>
+				<description>ISO 3297</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ISMN</value>
+				<description>ISO 10957</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>URN</value>
+				<description>RFC 8141</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="BibliographicRecordIdentifierCode">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/BibliographicRecordIdentifierCodeList-V1.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>AMICUS</value>
+				<description>Canadian National Catalogue code</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>BL</value>
+				<description>British Library</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>FAUST</value>
+				<description>FAUST number (Denmark)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>JNB</value>
+				<description>Japanese National Bibliography</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>LA</value>
+				<description>Libraries Australia</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>LCCN</value>
+				<description>Library of Congress Cataloging Number (US)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Medline</value>
+				<description>Medline</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NCID</value>
+				<description>NACSIS-CAT bibliographic record identifier (Japan)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>OCLC</value>
+				<description>OCLC</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>PID</value>
+				<description>Danish National Union Catalogue Record Identifier</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>PMID</value>
+				<description>PubMed Id</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>TP</value>
+				<description>Te Puna (New Zealand)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="BillingMethod">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/BillingMethodList-V1.0</scheme>
+			<candidateScheme>http://illtransactions.org/ISO18626/OpenCodeList/BillingMethodList-V2.0</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>Account</value>
+				<description>Account</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Direct</value>
+				<description>Charges are settled directly without an invoice or established billing account.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>FreeOfCharge</value>
+				<description>No transaction charge.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Invoice</value>
+				<description>Invoice</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Other</value>
+				<description>Billing arrangement not covered by the listed choices.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ReciprocityAgreement</value>
+				<description>Payment arrangement based on reciprocal agreement.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="CopyrightCompliance">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/CopyrightComplianceList-V2.0</scheme>
+			<candidateScheme>http://illtransactions.org/ISO18626/OpenCodeList/CopyrightComplianceList-V3.0</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>AU-CopyRCatS183ComW</value>
+				<description>Australian Commonwealth copyright provision, section 183 (source wording has apparent typo).</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>AU-CopyRCatS183State</value>
+				<description>Australian state copyright provision, section 183.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>AU-CopyrightActS49</value>
+				<description>Copyright Act S49  (Australia)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>AU-CopyrightActS50-1</value>
+				<description>Copyright Act S50[1] (Australia)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>AU-CopyrightActS50-7A</value>
+				<description>Copyright Act S50[7]A (Australia)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>AU-CopyrightCleared</value>
+				<description>Copyright Cleared (Australia)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>AU-GenBus</value>
+				<description>General Business (Australia)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NZ-CopyrightActS54</value>
+				<description>Copyright Act S54 (New Zealand)</description>
+				<dateAdded>2021-12-17</dateAdded>
+				<status>Deprecated</status>
+				<replacementValue>NZ-CopyrightAct1994</replacementValue>
+			</code>
+			<code>
+				<value>NZ-CopyrightActS55</value>
+				<description>Copyright Act S55 (New Zealand)</description>
+				<dateAdded>2021-12-17</dateAdded>
+				<status>Deprecated</status>
+				<replacementValue>NZ-CopyrightAct1994</replacementValue>
+			</code>
+			<code>
+				<value>NZ-CopyrightAct1994</value>
+				<description>Copyright Act 1994 (New Zealand)</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>Other</value>
+				<description>Other copyright basis; details in ServiceInfo note.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>UK-CopyRFeePaid</value>
+				<description>Copyright Fee Paid (UK)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>UK-FairDealing</value>
+				<description>Fair Dealing (UK)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>US-CCG</value>
+				<description>CCG (US)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>US-CCL</value>
+				<description>CCL (US code)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<alternative name="SpecificCompliance">
+				<description>Alternative proposed by the National Library of New Zealand if section-level specificity is preferred; mutually exclusive with general compliance.</description>
+				<excludeValue>NZ-CopyrightAct1994</excludeValue>
+				<retainValue>NZ-CopyrightActS54</retainValue>
+				<retainValue>NZ-CopyrightActS55</retainValue>
+				<code>
+					<value>NZ-CopyrightActS53</value>
+					<description>Copyright Act S53 (New Zealand)</description>
+					<status>Proposed</status>
+				</code>
+				<code>
+					<value>NZ-CopyrightActS56</value>
+					<description>Copyright Act S56 (New Zealand)</description>
+					<status>Proposed</status>
+				</code>
+			</alternative>
+		</codeList>
+		<codeList name="CostType">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/CostTypeList-V1.0</scheme>
+			<candidateScheme>http://illtransactions.org/ISO18626/OpenCodeList/CostTypeList-V2.0</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>BaseFee</value>
+				<description>Fixed or minimum assessment for the resource-sharing service.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>CopyrightFee</value>
+				<description>Copyright-related charge associated with supply.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>Insurance</value>
+				<description>Insurance premium for shipment.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>InsuranceCoverage</value>
+				<description>Insured shipment value.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Packaging</value>
+				<description>Additional or special packaging expense.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>PageOverageFee</value>
+				<description>Assessment for pages exceeding an included allowance.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>Service</value>
+				<description>Service charge under local policy.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Shipping</value>
+				<description>Shipment expense.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Tax</value>
+				<description>Tax associated with the charge.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>VAT</value>
+				<description>Value-added tax, if separately identified.</description>
+				<status>Proposed</status>
+			</code>
+		</codeList>
+		<codeList name="CourierName">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/CourierNameList-V1.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>DHL</value>
+				<description>Dalsey Hillblom Lynn</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Fedex</value>
+				<description>Federal Express</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>UPS</value>
+				<description>UPS (source expands name as Universal Parcel Service).</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="DeliveryMethod">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/DeliveryMethodList-V1.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>ArticleExchange</value>
+				<description>Article Exchange</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Courier</value>
+				<description>Courier delivery; identify carrier using CourierName.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Email</value>
+				<description>Email</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>FTP</value>
+				<description>FTP – File Transfer Protocol</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Mail</value>
+				<description>Mail</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Odyssey</value>
+				<description>Odyssey</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>URL</value>
+				<description>Download via web address.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="ElectronicAddressType">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/ElectronicAddressType-V2.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>Chat</value>
+				<description>Chat</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Email</value>
+				<description>Email</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>FTP</value>
+				<description>FTP – File Transfer Protocol</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Skype</value>
+				<description>Skype</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="ItemFormat">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/ItemFormatList-V1.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>Blu-ray</value>
+				<description>Blu-ray</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Braille</value>
+				<description>Braille</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>CassetteTape</value>
+				<description>Compact cassette tape</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>CD</value>
+				<description>Compact Disk</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>CD-ROM</value>
+				<description>CD-ROM</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Daisy-ROM</value>
+				<description>Daisy-ROM</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>DVD</value>
+				<description>DVD disk</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>EPUB</value>
+				<description>EPUB versions 2 and 3.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>JPEG</value>
+				<description>JPEG image file</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>LargePrint</value>
+				<description>Large print</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>LP</value>
+				<description>Long play vinyl record</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Microform</value>
+				<description>Microform</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>MP3</value>
+				<description>MPEG audio, Layer III (MPEG-1 or MPEG-2).</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Multimedia</value>
+				<description>Combined media</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>PaperCopy</value>
+				<description>Paper reproduction.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>PDF</value>
+				<description>PDF and PDF/A documents.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Printed</value>
+				<description>Printed publication.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Tape</value>
+				<description>Tape</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>TIFF</value>
+				<description>TIFF file</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>UltraHD</value>
+				<description>Ultra high definition</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>VHS</value>
+				<description>VHS</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="LoanCondition">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/LoanConditionList-V1.0</scheme>
+			<candidateScheme>http://illtransactions.org/ISO18626/OpenCodeList/LoanConditionList-V2.0</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>CulturalProtocolsRequired</value>
+				<description>Access, use, handling or reproduction is subject to applicable cultural protocols established by the relevant cultural authority.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>DeleteAfterUse</value>
+				<description>Supplied digital material must be deleted after the authorized use period where a legitimate obligation exists; applicability and exceptions require committee definition.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>InsuredReturnRequired</value>
+				<description>The return shipment must be insured; required coverage amount belongs in a financial condition.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>LibraryUseOnly</value>
+				<description>On-site use.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NoGenerativeAIUse</value>
+				<description>Use of supplied content with generative AI systems is prohibited under legitimately applicable terms; scope requires committee definition.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>NoRedistribution</value>
+				<description>Onward redistribution of supplied content is prohibited under legitimately applicable terms.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>NoRenewal</value>
+				<description>Renewal is not permitted.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>NoReproduction</value>
+				<description>Reproduction prohibited.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NoTextDataMining</value>
+				<description>Text and data mining is prohibited under legitimately applicable terms.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ReturnInOriginalPackaging</value>
+				<description>The supplied protective packaging must be reused for return.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ShipItemsIndividually</value>
+				<description>Each physical item of this transaction must be packaged separately from every other physical item of this transaction. This alone does not prohibit consolidation with other transactions.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ShipSeparately</value>
+				<description>Physical material for this transaction must not be consolidated in a package with material from other transactions.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>SignatureRequired</value>
+				<description>Signature needed.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>SpecCollSupervReq</value>
+				<description>Supervised special collections use.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>SpecialHandlingRequired</value>
+				<description>Special handling is required; communicate specific instructions separately when needed.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>TrackedReturnRequired</value>
+				<description>The return shipment must be trackable.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>WatchLibraryUseOnly</value>
+				<description>On-site supervised use.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="LostReason">
+			<candidateScheme>http://illtransactions.org/ISO18626/OpenCodeList/LostReasonList-V1.0</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>DeclaredLostAtCustoms</value>
+				<description>Item declared lost during customs processing.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>LostAtRequestingAgency</value>
+				<description>Item lost at the requesting agency.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>LostAtSupplyingAgency</value>
+				<description>Item lost at the supplying agency.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>LostByPatron</value>
+				<description>Item reported lost by the patron.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>LostInTransit</value>
+				<description>Item lost during transportation.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>Other</value>
+				<description>Another reason for loss.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>OverdueNotReturned</value>
+				<description>Loss declared following failure to return an overdue item.</description>
+				<status>Proposed</status>
+			</code>
+		</codeList>
+		<codeList name="PatronType">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/PatronTypeList-V1.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>Adult</value>
+				<description>Adult</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Child</value>
+				<description>Child</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Faculty</value>
+				<description>Faculty</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>GraduateStudent</value>
+				<description>Graduate Student</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Researcher</value>
+				<description>Researcher</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Staff</value>
+				<description>Staff</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Student</value>
+				<description>Student</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>UnderGraduateStudent</value>
+				<description>Under Graduate Student</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="PaymentMethod">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/PaymentMethodList-V1.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>BankTransfer</value>
+				<description>Bank Transfer</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>CreditCard</value>
+				<description>Credit Card</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>DebitCard</value>
+				<description>Debit Card</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>EFTS</value>
+				<description>Electronic Fund Transfer System</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>IBS</value>
+				<description>Interloan Billing System (New Zealand)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>IIBS</value>
+				<description>International Interloan Billing System (New Zealand)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>IFLAVoucher</value>
+				<description>IFLA Voucher</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>IFM</value>
+				<description>OCLC Fee management system</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>LAPS</value>
+				<description>Libraries Australia Payment Service</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Paypal</value>
+				<description>Paypal</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="PublicationType">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/PublicationTypeList-V1.0</scheme>
+			<candidateScheme>http://illtransactions.org/ISO18626/OpenCodeList/PublicationTypeList-V2.0</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>ArchiveMaterial</value>
+				<description>Archive material</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Article</value>
+				<description>Article</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>AudioBook</value>
+				<description>Audio book</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Book</value>
+				<description>Book</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Chapter</value>
+				<description>Chapter</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ConferenceProc</value>
+				<description>Conference proceedings</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>EBook</value>
+				<description>Book in electronic form, including downloadable or remotely hosted electronic books. The resource category is independent of service type, delivery format and access technology.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>Game</value>
+				<description>Game</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>GovernmentPubl</value>
+				<description>Government publication.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Image</value>
+				<description>Image</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Journal</value>
+				<description>Journal</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Manuscript</value>
+				<description>Manuscript</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Map</value>
+				<description>Map</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Movie</value>
+				<description>Movie</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>MusicRecording</value>
+				<description>Music recording</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>MusicScore</value>
+				<description>Music score</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Newspaper</value>
+				<description>Newspaper</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Patent</value>
+				<description>Patent</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Report</value>
+				<description>Report</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>SoundRecording</value>
+				<description>Sound recording</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Thesis</value>
+				<description>Thesis</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="ReasonRetry">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/ReasonRetryList-V2.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>AtBindery</value>
+				<description>At bindery</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>CostExceedsMaxCost</value>
+				<description>Supply price exceeds requester limit.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>CourierNotSupp</value>
+				<description>Carrier unavailable or unsupported.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>MustMeetLoanCondition</value>
+				<description>Lending restriction must be met.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NotCurrentAvailableForILL</value>
+				<description>Temporarily unavailable for interlibrary loan.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NotFoundAsCited</value>
+				<description>Citation did not locate the resource.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>OnLoan</value>
+				<description>On loan</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>OnOrder</value>
+				<description>On order</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ReqDelDateNotPossible</value>
+				<description>Delivery deadline cannot be met.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ReqDelMethodNotSupp</value>
+				<description>Delivery method unavailable.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ReqEditionNotPossible</value>
+				<description>Requested edition unavailable.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ReqFormatNotPossible</value>
+				<description>Requested format unavailable.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ReqPayMethodNotSupported</value>
+				<description>Payment method unavailable or unsupported.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ReqServLevelNotSupp</value>
+				<description>Service level unavailable or unsupported.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>ReqServTypeNotPossible</value>
+				<description>Requested service cannot be provided.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="ReasonUnfilled">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/ReasonUnfilledList-V1.0</scheme>
+			<candidateScheme>http://illtransactions.org/ISO18626/OpenCodeList/ReasonUnfilledList-V2.0</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>ConditionsExpired</value>
+				<description>Conditional negotiation ended because the applicable proposal expired.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ConditionsRejected</value>
+				<description>Conditional negotiation ended because the applicable conditions were rejected.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>NonCirculating</value>
+				<description>Non-loanable material, such as a reference handbook.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NotAvailableForILL</value>
+				<description>Unavailable for interlibrary loan.</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NotHeld</value>
+				<description>Not held</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>NotOnShelf</value>
+				<description>Not on shelf</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>PolicyProblem</value>
+				<description>Policy problem</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>PoorCondition</value>
+				<description>Poor condition</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="ReviewReason">
+			<candidateScheme>http://illtransactions.org/ISO18626/OpenCodeList/ReviewReasonList-V1.0</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>CheckedOut</value>
+				<description>Material is currently on loan.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ConditionsExpired</value>
+				<description>Conditional negotiation expired.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>LateResponse</value>
+				<description>Response received outside the applicable review interval.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>NonCirculating</value>
+				<description>Material is unavailable for circulation.</description>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>NotOnShelf</value>
+				<description>Candidate supplier could not locate the item on the shelf.</description>
+				<status>Proposed</status>
+			</code>
+		</codeList>
+		<codeList name="ServiceLevel">
+			<scheme>http://illtransactions.org/ISO18626/OpenCodeList/ServiceLevelList-V1.0</scheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>Express</value>
+				<description>Express (Australia)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Normal</value>
+				<description>Normal (Prioritaire A)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Rush</value>
+				<description>Rush (Australia)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>SecondaryMail</value>
+				<description>Secondary mail (Prioritaire B)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Standard</value>
+				<description>Standard (Australia)</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+			<code>
+				<value>Urgent</value>
+				<description>Urgent</description>
+				<dateAdded>2021-12-17</dateAdded>
+			</code>
+		</codeList>
+		<codeList name="ErrorCode">
+			<candidateScheme>https://example.org/iso18626/open-codes/2027/ErrorCode</candidateScheme>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>UnsupportedAction</value>
+				<description>The requested action is unsupported.</description>
+				<errorType>UnsupportedActionType</errorType>
+				<helpText>Verify the action supported by the recipient.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnsupportedReasonForMessage</value>
+				<description>The reason for message is unsupported.</description>
+				<errorType>UnsupportedReasonForMessageType</errorType>
+				<helpText>Verify the supported reasons for message.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnknownDataElement</value>
+				<description>The core element is unrecognised.</description>
+				<errorType>UnrecognisedDataElement</errorType>
+				<helpText>Verify the element name, namespace and supported protocol edition.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnknownDataValue</value>
+				<description>The supplied value is unrecognised.</description>
+				<errorType>UnrecognisedDataValue</errorType>
+				<helpText>Verify the applicable code scheme and value.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>InvalidMessageStructure</value>
+				<description>Core message syntax or structure is invalid.</description>
+				<errorType>BadlyFormedMessage</errorType>
+				<helpText>Verify the message against the applicable core schema.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnsupportedMessage</value>
+				<description>The message type is unsupported.</description>
+				<errorType>UnsupportedMessageType</errorType>
+				<helpText>Verify the message types supported by the recipient.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnsupportedVersion</value>
+				<description>The indicated protocol version is unsupported.</description>
+				<errorType>UnsupportedProtocolVersion</errorType>
+				<helpText>Verify the supported protocol version.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>MultipleItemRequestUnsupported</value>
+				<description>Multi-volume requests within a single transaction are unsupported.</description>
+				<errorType>UnsupportedCapability</errorType>
+				<helpText>Verify the applicable profile or request individual volumes.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>CapabilityNotSupported</value>
+				<description>The operation or feature is unsupported.</description>
+				<errorType>UnsupportedCapability</errorType>
+				<helpText>Verify the applicable institution or network profile.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>InvalidValue</value>
+				<description>A recognised value violates its requirements.</description>
+				<errorType>InvalidDataValue</errorType>
+				<helpText>Verify the specified value against the applicable data requirements.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ScopeUnavailable</value>
+				<description>The requested scope cannot be resolved or its information is unavailable.</description>
+				<errorType>InvalidReference</errorType>
+				<helpText>Verify the scope or contact the responsible agency.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnknownReference</value>
+				<description>A supplied identifier cannot be resolved.</description>
+				<errorType>InvalidReference</errorType>
+				<helpText>Verify the referenced identifier in the applicable exchange.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ReviewExpired</value>
+				<description>The review opportunity has expired and the late operation is not applied.</description>
+				<errorType>InvalidOperation</errorType>
+				<helpText>Do not fulfill under the expired review opportunity. Contact the selecting agency if reconciliation is needed.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>OperationNotApplicable</value>
+				<description>The operation is not applicable to the current exchange or state.</description>
+				<errorType>InvalidOperation</errorType>
+				<helpText>Verify the applicable transaction state and operation.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>DuplicateIdentifierDifferentContent</value>
+				<description>The same message identifier was recognised with differing content.</description>
+				<errorType>MessageIdentifierConflict</errorType>
+				<helpText>Verify the original message; use a new identifier for a changed message.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ApplicationProcessingFailed</value>
+				<description>A supported operation or subsidiary operation failed.</description>
+				<errorType>ProcessingFailure</errorType>
+				<helpText>Review the diagnostic and contact the implementation operator if necessary.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnauthorizedOperation</value>
+				<description>The trusted authenticated source lacks permission for the operation.</description>
+				<errorType>AuthorizationFailure</errorType>
+				<helpText>Verify authorization for the operation.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>RequiredValueMissing</value>
+				<description>A required value or element is missing.</description>
+				<errorType>MissingRequiredData</errorType>
+				<helpText>Supply the required value identified by the diagnostic.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>IncompatibleValues</value>
+				<description>A combination of data violates applicable requirements.</description>
+				<errorType>InvalidDataCombination</errorType>
+				<helpText>Verify the permitted combination of values.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnknownExtension</value>
+				<description>The payload root identity is not recognized or supported.</description>
+				<errorType>UnsupportedExtension</errorType>
+				<helpText>Verify that the recipient supports this extension's namespace and root element.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnsupportedExtensionVersion</value>
+				<description>The extension identity is recognized but its declared version is not supported.</description>
+				<errorType>UnsupportedExtension</errorType>
+				<helpText>Verify the supported extension version or retrieve the applicable implementer profile.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnsupportedExtensionContext</value>
+				<description>The extension is recognized but not supported in the message or section in which it occurs.</description>
+				<errorType>UnsupportedExtension</errorType>
+				<helpText>Verify the permitted message and section for this extension.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>InvalidExtensionPayload</value>
+				<description>The payload fails the applicable extension contract or schema validation.</description>
+				<errorType>InvalidExtension</errorType>
+				<helpText>Verify the payload against the applicable extension specification and schema.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>InvalidExtensionValue</value>
+				<description>An individual value in a recognized extension payload is semantically invalid.</description>
+				<errorType>InvalidDataValue</errorType>
+				<helpText>Verify the indicated value against the extension's data requirements.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>MissingRequiredExtension</value>
+				<description>An extension required for acceptance by the applicable protocol or established exchange requirements is absent.</description>
+				<errorType>MissingRequiredData</errorType>
+				<helpText>Verify the applicable requirements and supply the required extension.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ExtensionValidatorUnavailable</value>
+				<description>The applicable extension validation resource is unavailable, so validity cannot be established.</description>
+				<errorType>ProcessingFailure</errorType>
+				<helpText>Verify the configured extension schema or validation service.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>ExtensionProcessingFailed</value>
+				<description>A supported extension could not be processed successfully.</description>
+				<errorType>ProcessingFailure</errorType>
+				<helpText>Review the extension-specific diagnostic or contact the responsible implementation operator.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>InvalidExtensionWrapper</value>
+				<description>The core extension wrapper is invalid.</description>
+				<errorType>BadlyFormedMessage</errorType>
+				<helpText>Verify extension placement, required wrapper elements and the single foreign payload root.</helpText>
+				<status>Proposed</status>
+			</code>
+			<code>
+				<value>UnauthorizedExtensionOperation</value>
+				<description>The authenticated party is not authorized to invoke an operation represented by the extension.</description>
+				<errorType>AuthorizationFailure</errorType>
+				<helpText>Verify the sender's permitted operations and applicable authorization arrangements.</helpText>
+				<status>Proposed</status>
+			</code>
+		</codeList>
+	</defaultCodeLists>
+	<registeredAdditions>
+		<registeredAddition>
+			<elementName>CopyrightCompliance</elementName>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>AU-CopyrightActS50-7B</value>
+				<description>Copyright Act S50[7]B (Australia)</description>
+				<dateAdded>2021-12-20</dateAdded>
+			</code>
+		</registeredAddition>
+		<registeredAddition>
+			<elementName>ElectronicAddressType</elementName>
+			<dataType>xs:string</dataType>
+			<code>
+				<value>Odyssey</value>
+				<description>Odyssey</description>
+				<dateAdded>2021-12-20</dateAdded>
+			</code>
+		</registeredAddition>
+	</registeredAdditions>
+</openCodeRegistry>
