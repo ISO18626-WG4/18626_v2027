@@ -65,7 +65,7 @@ Use the existing `type_agencyId` structure, including the open agency identifier
 Illustrative element:
 
 ```xml
-<financialResponsibility xmlns="http://illtransactions.org/2013/iso18626">
+<financialResponsibility xmlns="http://illtransactions.org/2027/iso18626">
     <agencyIdType>ISIL</agencyIdType>
     <agencyIdValue>US-demo-req</agencyIdValue>
 </financialResponsibility>
@@ -123,7 +123,7 @@ A financial transaction has a single currency, represented by the existing open-
 Each line item identifies its charge and cost category. An itemized assessment may be transmitted as follows:
 
 ```xml
-<financialInfo xmlns="http://illtransactions.org/2013/iso18626">
+<financialInfo xmlns="http://illtransactions.org/2027/iso18626">
     <supplyingAgencyFinancialTransactionId>SUP-FIN-001</supplyingAgencyFinancialTransactionId>
     <currencyCode>USD</currencyCode>
     <lineItems>
@@ -363,7 +363,7 @@ A line-item adjustment references the original line-item identifier. The line it
 For example, the supplier originally assesses USD 10.00 for shipping (line item `002`) and subsequently revises that charge to USD 5.00. The total transaction assessment changes from USD 35.00 to USD 30.00:
 
 ```xml
-<financialInfo xmlns="http://illtransactions.org/2013/iso18626">
+<financialInfo xmlns="http://illtransactions.org/2027/iso18626">
     <supplyingAgencyFinancialTransactionId>SUP-FIN-001</supplyingAgencyFinancialTransactionId>
     <currencyCode>USD</currencyCode>
     <adjustments>
@@ -389,7 +389,7 @@ Where an invoice covers multiple resource-sharing transactions, the revised amou
 For example, the revised USD 30.00 assessment above is invoiced under `INV-001`. The supplier subsequently grants a further USD 3.00 invoice-level reduction, leaving the itemized charges unchanged and revising the invoiced amount to USD 27.00:
 
 ```xml
-<financialInfo xmlns="http://illtransactions.org/2013/iso18626">
+<financialInfo xmlns="http://illtransactions.org/2027/iso18626">
     <supplyingAgencyFinancialTransactionId>SUP-FIN-001</supplyingAgencyFinancialTransactionId>
     <currencyCode>USD</currencyCode>
     <adjustments>
@@ -453,7 +453,7 @@ The requester authorizes USD 25.00 through `billingInfo/maximumCosts`. The suppl
 The supplier sends a notification identifying the invoice and the related line items:
 
 ```xml
-<financialInfo xmlns="http://illtransactions.org/2013/iso18626">
+<financialInfo xmlns="http://illtransactions.org/2027/iso18626">
     <supplyingAgencyFinancialTransactionId>SUP-FIN-001</supplyingAgencyFinancialTransactionId>
     <currencyCode>USD</currencyCode>
     <invoiceInfo>
@@ -471,7 +471,7 @@ The supplier sends a notification identifying the invoice and the related line i
 The same invoice may include charges for other resource-sharing transactions. For example, a supplier may run a monthly report of qualifying requests, issue one consolidated invoice and associate its identifier with each request in the report. Each request retains its own identifiers, allocated charges and financial status. The supplier may apply appropriate financial status updates to those requests through its local or external reconciliation process. Where those updates are communicated through ISO 18626, each notification identifies the applicable request and shared invoice reference; unrelated charges are not repeated. Where payment is managed outside the ILL system, the supplier may report:
 
 ```xml
-<financialInfo xmlns="http://illtransactions.org/2013/iso18626">
+<financialInfo xmlns="http://illtransactions.org/2027/iso18626">
     <supplyingAgencyFinancialTransactionId>SUP-FIN-001</supplyingAgencyFinancialTransactionId>
     <financialStatus>ClosedExternally</financialStatus>
 </financialInfo>
@@ -481,7 +481,7 @@ The invoice may remain outstanding in the external financial system; the ClosedE
 For networks that want to retain transaction-level financial tracking, individual transactions may be reported as `Settled` once all associated financial obligations are resolved.
 
 ```xml
-<financialInfo xmlns="http://illtransactions.org/2013/iso18626">
+<financialInfo xmlns="http://illtransactions.org/2027/iso18626">
     <supplyingAgencyFinancialTransactionId>SUP-FIN-001</supplyingAgencyFinancialTransactionId>
     <financialStatus>Settled</financialStatus>
 </financialInfo>
@@ -494,7 +494,7 @@ The requester initiates payment through the appropriate external service. A requ
 Illustrative requester payment notification fragment:
 
 ```xml
-<financialInfo xmlns="http://illtransactions.org/2013/iso18626">
+<financialInfo xmlns="http://illtransactions.org/2027/iso18626">
     <requestingAgencyFinancialTransactionId>REQ-FIN-052</requestingAgencyFinancialTransactionId>
     <supplyingAgencyFinancialTransactionId>SUP-FIN-002</supplyingAgencyFinancialTransactionId>
     <currencyCode>EUR</currencyCode>
