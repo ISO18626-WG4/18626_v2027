@@ -9,6 +9,11 @@
 	Purpose: XML schema for ILL protocol ISO 18626
 	Dependencies: None
 Change History:
+	Provisional Implementer Profiles candidate (December 2026)
+		Added implementerProfileRequest and implementerProfileResponse.
+		Added scoped agency, security, workflow and supporting capability types.
+		Profile response correlates to request with mandatory inReplyTo.
+		No errorHandling amendment; original six transaction messages unchanged.
 	Provisional Undo and Corrected Delivery candidate (December 2026)
 		Updated target namespace for the 2027 version.
 		Added mandatory messageId to all six core messages.
@@ -177,6 +182,8 @@ Change History:
 					<xs:element ref="supplyingAgencyMessageConfirmation"/>
 					<xs:element ref="requestingAgencyMessage"/>
 					<xs:element ref="requestingAgencyMessageConfirmation"/>
+					<xs:element ref="implementerProfileRequest"/>
+					<xs:element ref="implementerProfileResponse"/>
 				</xs:choice>
 			</xs:sequence>
 			<xs:attribute name="version" type="xs:string" use="required"/>
@@ -1633,4 +1640,592 @@ Change History:
 		</xs:restriction>
 	</xs:simpleType>
 	
+
+<!-- ..................................................... -->
+<!-- Implementer profile exchange and supporting types    -->
+<!-- ..................................................... -->
+
+	<!-- Profile exchange is not an ILL transaction. Profile response correlation
+	     is structurally mandatory. Scope, authority, reference integrity and
+	     conditional supporting declarations require application validation. -->
+	<xs:element name="implementerProfileRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="header" type="type_implementerProfileRequestHeader"/>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="implementerProfileResponse">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="header" type="type_implementerProfileResponseHeader"/>
+				<xs:choice>
+					<xs:element name="implementerProfile" type="type_implementerProfile"/>
+					<xs:element name="profileUnavailable" type="type_profileUnavailable"/>
+				</xs:choice>
+				<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:complexType name="type_implementerProfileRequestHeader">
+		<xs:sequence>
+			<xs:element name="supplyingAgencyId" type="type_agencyId"/>
+			<xs:element name="requestingAgencyId" type="type_agencyId"/>
+			<xs:element name="requestingNetworkId" type="type_agencyId" minOccurs="0"/>
+			<xs:element name="supplyingNetworkId" type="type_agencyId" minOccurs="0"/>
+			<xs:element ref="timestamp"/>
+			<xs:element ref="messageId"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_implementerProfileResponseHeader">
+		<xs:sequence>
+			<xs:element name="supplyingAgencyId" type="type_agencyId"/>
+			<xs:element name="requestingAgencyId" type="type_agencyId"/>
+			<xs:element name="requestingNetworkId" type="type_agencyId" minOccurs="0"/>
+			<xs:element name="supplyingNetworkId" type="type_agencyId" minOccurs="0"/>
+			<xs:element ref="timestamp"/>
+			<xs:element ref="messageId"/>
+			<xs:element ref="inReplyTo"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_profileUnavailable">
+		<xs:sequence>
+			<xs:element name="note" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_implementerProfile">
+		<xs:sequence>
+			<xs:element name="profileInfo" type="type_profileInfo"/>
+			<xs:element name="agencyInfo" type="type_agencyInfo"/>
+			<xs:element name="implementationInfo" type="type_implementationInfo"/>
+			<xs:element name="authenticationInfo" type="type_authenticationInfo"/>
+			<xs:element name="communityProfile" type="type_communityProfile" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="borrowingCapabilities" type="type_profileWorkflows" minOccurs="0"/>
+			<xs:element name="lendingCapabilities" type="type_profileWorkflows" minOccurs="0"/>
+			<xs:element name="transferCapabilities" type="type_transferCapabilities" minOccurs="0"/>
+			<xs:element name="bibliographicCapabilities" type="type_bibliographicCapabilities" minOccurs="0"/>
+			<xs:element name="deliveryCapabilities" type="type_deliveryCapabilities" minOccurs="0"/>
+			<xs:element name="ebookCapabilities" type="type_ebookCapabilities" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="shippingCapabilities" type="type_shippingCapabilities" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="financialCapabilities" type="type_financialCapabilities" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="patronCapabilities" type="type_patronCapabilities" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="dataRetentionSchedule" type="type_dataRetentionSchedule" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="requestRequirements" type="type_requestRequirements" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="conversionCapabilities" type="type_conversionCapabilities" minOccurs="0"/>
+			<xs:element name="undoCapabilities" type="type_undoCapabilities" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="brokerCapabilities" type="type_brokerCapabilities" minOccurs="0"/>
+			<xs:element name="openCodesSupported" type="type_openCodesSupported" minOccurs="0"/>
+			<xs:element name="extensionsSupported" type="type_extensionsSupported" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="deflectionPolicies" type="type_deflectionPolicies" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_profileInfo">
+		<xs:sequence>
+			<xs:element name="profileId" type="type_nonBlankValue"/>
+			<xs:element name="profileVersion" type="type_nonBlankValue"/>
+			<xs:element name="lastUpdated" type="xs:date"/>
+			<xs:element name="ttl" type="type_positiveDayTimeDuration" minOccurs="0"/>
+			<xs:element name="messageReplayRetentionPeriod" type="type_positiveDayTimeDuration" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_agencyInfo">
+		<xs:sequence>
+			<xs:element name="agencyId" type="type_agencyId"/>
+			<xs:element name="networkId" type="type_agencyId" minOccurs="0"/>
+			<xs:element name="alternateAgencyId" type="type_agencyId" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="name" type="type_nonBlankValue"/>
+			<xs:element name="email" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="physicalAddress" type="type_physicalAddress" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_implementationInfo">
+		<xs:sequence>
+			<xs:element name="softwareName" type="type_nonBlankValue"/>
+			<xs:element name="vendor" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="softwareVersion" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="protocolVersion" type="type_nonBlankValue" maxOccurs="unbounded"/>
+			<xs:element name="endpoint" type="xs:anyURI" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_communityProfile">
+		<xs:sequence>
+			<xs:element name="profileURI" type="xs:anyURI"/>
+			<xs:element name="profileVersion" type="type_nonBlankValue" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="type_profileAuthenticationModel">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="OAuth2"/>
+			<xs:enumeration value="PKI"/>
+			<xs:enumeration value="OpenIDFederation"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_authenticationInfo">
+		<xs:sequence>
+			<xs:element name="sendingModel" type="type_profileAuthenticationModel" maxOccurs="unbounded"/>
+			<xs:element name="receivingModel" type="type_profileAuthenticationModel" maxOccurs="unbounded"/>
+			<xs:element name="oauthInfo" type="type_oauthInfo" minOccurs="0"/>
+			<xs:element name="pkiInfo" type="type_pkiInfo" minOccurs="0"/>
+			<xs:element name="federationInfo" type="type_federationInfo" minOccurs="0"/>
+			<xs:element name="note" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_oauthInfo">
+		<xs:sequence>
+			<xs:element name="grantType" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="clientAuthenticationMethod" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="tokenType" type="type_schemeValuePair" minOccurs="0"/>
+			<xs:element name="issuerMetadataURL" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="resourceMetadataURL" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="audience" type="type_nonBlankValue" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="expectedTokenLifetime" type="type_positiveDayTimeDuration" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_pkiInfo">
+		<xs:sequence>
+			<xs:element name="trustArrangement" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="credentialFormat" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="signatureAlgorithm" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="credentialAuthority" type="type_credentialAuthority" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="securityContact" type="type_nonBlankValue" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="type_credentialAuthorityScope">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Platform"/>
+			<xs:enumeration value="Network"/>
+			<xs:enumeration value="Institution"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_credentialAuthority">
+		<xs:sequence>
+			<xs:element name="scope" type="type_credentialAuthorityScope"/>
+			<xs:element name="authorityId" type="type_agencyId"/>
+			<xs:element name="keySetURI" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="certificateURI" type="xs:anyURI" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="keyId" type="type_nonBlankValue" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_federationInfo">
+		<xs:sequence>
+			<xs:element name="trustAnchor" type="xs:anyURI" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entityConfigurationURI" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="note" type="xs:string" minOccurs="0"/>
+			<xs:element name="extensions" type="type_extensions" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="type_profileCapabilityValue">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Supported"/>
+			<xs:enumeration value="SupportedNotNormallyUsed"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_profileCapability">
+		<xs:simpleContent>
+			<xs:extension base="type_profileCapabilityValue">
+				<xs:attribute name="deliveryChannelRef" type="type_nonBlankValue"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+
+	<xs:simpleType name="type_profileWorkflowRef">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="BorrowingCopy"/>
+			<xs:enumeration value="BorrowingLoan"/>
+			<xs:enumeration value="LendingCopy"/>
+			<xs:enumeration value="LendingLoan"/>
+			<xs:enumeration value="TransferRequest"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_profileWorkflows">
+		<xs:choice>
+			<xs:sequence>
+				<xs:element name="copy" type="type_profileCopyWorkflow"/>
+				<xs:element name="loan" type="type_profileLoanWorkflow" minOccurs="0"/>
+			</xs:sequence>
+			<xs:element name="loan" type="type_profileLoanWorkflow"/>
+		</xs:choice>
+	</xs:complexType>
+
+	<xs:complexType name="type_profileCopyWorkflow">
+		<xs:sequence>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="copyOrLoan" type="type_profileCapability"/>
+				<xs:element name="cancellation" type="type_profileCapability"/>
+				<xs:element name="expectToSupply" type="type_profileCapability"/>
+				<xs:element name="willSupply" type="type_profileCapability"/>
+				<xs:element name="received" type="type_profileCapability"/>
+				<xs:element name="conditionalNegotiation" type="type_profileCapability"/>
+				<xs:element name="counterProposal" type="type_profileCapability"/>
+				<xs:element name="financialReconciliation" type="type_profileCapability"/>
+				<xs:element name="humanCommunication" type="type_profileCapability"/>
+				<xs:element name="undo" type="type_profileCapability"/>
+				<xs:element name="correctedDelivery" type="type_profileCapability"/>
+			</xs:choice>
+			<xs:element name="serviceLevelSupported" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="copyrightComplianceSupported" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_profileLoanWorkflow">
+		<xs:sequence>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="copyOrLoan" type="type_profileCapability"/>
+				<xs:element name="cancellation" type="type_profileCapability"/>
+				<xs:element name="expectToSupply" type="type_profileCapability"/>
+				<xs:element name="willSupply" type="type_profileCapability"/>
+				<xs:element name="received" type="type_profileCapability"/>
+				<xs:element name="conditionalNegotiation" type="type_profileCapability"/>
+				<xs:element name="counterProposal" type="type_profileCapability"/>
+				<xs:element name="financialReconciliation" type="type_profileCapability"/>
+				<xs:element name="humanCommunication" type="type_profileCapability"/>
+				<xs:element name="undo" type="type_profileCapability"/>
+				<xs:element name="renewal" type="type_profileCapability"/>
+				<xs:element name="recall" type="type_profileCapability"/>
+				<xs:element name="holdReturn" type="type_profileCapability"/>
+				<xs:element name="shippedForward" type="type_profileCapability"/>
+				<xs:element name="shippedReturn" type="type_profileCapability"/>
+				<xs:element name="multiVolume" type="type_profileCapability"/>
+				<xs:element name="partialFulfillment" type="type_profileCapability"/>
+				<xs:element name="partialReturn" type="type_profileCapability"/>
+				<xs:element name="lost" type="type_profileCapability"/>
+				<xs:element name="declaredLost" type="type_profileCapability"/>
+				<xs:element name="damaged" type="type_profileCapability"/>
+				<xs:element name="found" type="type_profileCapability"/>
+				<xs:element name="claimReturned" type="type_profileCapability"/>
+				<xs:element name="replacementManagement" type="type_profileCapability"/>
+			</xs:choice>
+			<xs:element name="serviceLevelSupported" type="type_schemeValuePair" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="type_profileServiceType">
+		<xs:restriction base="type_serviceType">
+			<xs:enumeration value="Copy"/>
+			<xs:enumeration value="Loan"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_profileOriginatingAction">
+		<xs:restriction base="type_action">
+			<xs:enumeration value="Received"/>
+			<xs:enumeration value="ShippedReturn"/>
+			<xs:enumeration value="Notification"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_transferCapabilities">
+		<xs:choice>
+			<xs:sequence>
+				<xs:element name="outgoingTransfer" type="type_profileOutgoingTransfer"/>
+				<xs:element name="incomingTransfer" type="type_profileIncomingTransfer" minOccurs="0"/>
+			</xs:sequence>
+			<xs:element name="incomingTransfer" type="type_profileIncomingTransfer"/>
+		</xs:choice>
+	</xs:complexType>
+
+	<xs:complexType name="type_profileOutgoingTransfer">
+		<xs:sequence>
+			<xs:element name="serviceTypeSupported" type="type_profileServiceType" maxOccurs="unbounded"/>
+			<xs:element name="originatingActionSupported" type="type_profileOriginatingAction" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_profileIncomingTransfer">
+		<xs:sequence>
+			<xs:element name="serviceTypeSupported" type="type_profileServiceType" maxOccurs="unbounded"/>
+			<xs:element name="originatingActionSupported" type="type_profileOriginatingAction" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="requirement" type="type_profileRequirement" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="automationRequirements" type="type_automationRequirements" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_bibliographicCapabilities">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="bibliographicRecordIdentifierCode" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="bibliographicItemIdentifierCode" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="localBibliographicIdentifiers" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="bibliographicMetadataMatching" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="bibliographicMatchInfo" type="type_profileBibliographicMatchInfo" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="linkedDataIdentifierSupported" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_profileBibliographicMatchInfo">
+		<xs:sequence>
+			<xs:element name="matchingAlgorithm" type="type_nonBlankValue"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_deliveryCapabilities">
+		<xs:sequence>
+			<xs:element name="deliveryChannel" type="type_deliveryChannel" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_deliveryChannel">
+		<xs:sequence>
+			<xs:element name="channelId" type="type_nonBlankValue"/>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="deliveryMethodSupported" type="type_schemeValuePair"/>
+			<xs:element name="publicationTypeSupported" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="itemFormatSupported" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="downloadMethodSupported" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="mimeTypeSupported" type="type_nonBlankValue" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="maximumObjectSize" type="xs:positiveInteger" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_ebookCapabilities">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="deliveryChannelRef" type="type_nonBlankValue"/>
+			<xs:choice>
+				<xs:sequence>
+					<xs:element name="protectedEbooks" type="type_profileCapabilityValue"/>
+					<xs:element name="unprotectedEbooks" type="type_profileCapabilityValue" minOccurs="0"/>
+				</xs:sequence>
+				<xs:element name="unprotectedEbooks" type="type_profileCapabilityValue"/>
+			</xs:choice>
+			<xs:element name="drmSupported" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="accessCredentialSupported" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="printingLimitSupported" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="copyingLimitSupported" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="earlyReturnSupported" type="type_profileCapabilityValue" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_shippingCapabilities">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="deliveryChannelRef" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="trackingNumber" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="multiplePackages" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="itemLevelInsurance" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="alternateDeliveryAddress" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="prepaidShippingLabel" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="separateShipment" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="returnMethodSupported" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_financialCapabilities">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="currencySupported" type="type_schemeValuePair" maxOccurs="unbounded"/>
+			<xs:element name="billingMethodSupported" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="paymentMethodSupported" type="type_schemeValuePair" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="prepayment" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="financialAdjustments" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="waivers" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="refunds" type="type_profileCapabilityValue" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="type_profilePatronModel">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Institutional"/>
+			<xs:enumeration value="Pseudonymous"/>
+			<xs:enumeration value="IdentifiedPatron"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_patronCapabilities">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="deliveryChannelRef" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="supportedPatronModel" type="type_profilePatronModel" maxOccurs="unbounded"/>
+			<xs:element name="patronRecordCreation" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="patronRecordReuse" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="requiredPatronElement" type="type_nonBlankValue" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="supportedPatronElement" type="type_nonBlankValue" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="prohibitedPatronElement" type="type_nonBlankValue" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="directPatronDelivery" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="dataRetentionSchedule" type="type_dataRetentionSchedule" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="type_profileNonnegativeDuration">
+		<xs:restriction base="xs:duration">
+			<xs:pattern value="P.*"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_profileRetentionDisposition">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Delete"/>
+			<xs:enumeration value="Anonymize"/>
+			<xs:enumeration value="RetainIndefinitely"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_dataRetentionSchedule">
+		<xs:sequence>
+			<xs:element name="dataCategory" type="type_schemeValuePair"/>
+			<xs:element name="retentionTrigger" type="type_schemeValuePair"/>
+			<xs:element name="retentionPeriod" type="type_profileNonnegativeDuration" minOccurs="0"/>
+			<xs:element name="disposition" type="type_profileRetentionDisposition"/>
+			<xs:element name="policyURL" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="note" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="type_profileRequirementPurpose">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Acceptance"/>
+			<xs:enumeration value="Automation"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="type_profileMissingInputHandling">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Derive"/>
+			<xs:enumeration value="ManualReview"/>
+			<xs:enumeration value="Reject"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="type_profileRequirement">
+		<xs:sequence>
+			<xs:choice>
+				<xs:element name="elementPath" type="type_nonBlankValue"/>
+				<xs:sequence>
+					<xs:element name="namespace" type="xs:anyURI"/>
+					<xs:element name="rootElement" type="xs:NCName"/>
+					<xs:element name="extensionVersion" type="type_extensionVersion"/>
+				</xs:sequence>
+			</xs:choice>
+			<xs:element name="requirementPurpose" type="type_profileRequirementPurpose"/>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="serviceType" type="type_profileServiceType" minOccurs="0"/>
+			<xs:element name="note" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_requestRequirements">
+		<xs:sequence>
+			<xs:element name="requirement" type="type_profileRequirement" maxOccurs="unbounded"/>
+			<xs:element name="automationRequirements" type="type_automationRequirements" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_automationRequirements">
+		<xs:sequence>
+			<xs:element name="missingInputHandling" type="type_profileMissingInputHandling"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_conversionCapabilities">
+		<xs:sequence>
+			<xs:element name="conversion" type="type_conversion" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_conversion">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="deliveryChannelRef" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="targetServiceType" type="type_profileServiceType"/>
+			<xs:element name="targetPublicationType" type="type_schemeValuePair" minOccurs="0"/>
+			<xs:element name="targetItemFormat" type="type_schemeValuePair" minOccurs="0"/>
+			<xs:element name="alternativeEdition" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:choice>
+				<xs:sequence>
+					<xs:element name="conditionalConversion" type="type_profileCapabilityValue"/>
+					<xs:element name="linkedRetry" type="type_profileCapabilityValue" minOccurs="0"/>
+				</xs:sequence>
+				<xs:element name="linkedRetry" type="type_profileCapabilityValue"/>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_undoCapabilities">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="deliveryChannelRef" type="type_nonBlankValue" minOccurs="0"/>
+			<xs:element name="undoEventSupported" type="type_schemeValuePair" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_brokerCapabilities">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="supplierReviewInfo" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="reportedStatusInfo" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="scopedStatusRequest" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="scopedNotification" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="supplierReviewInterval" type="type_profileCapabilityValue" minOccurs="0"/>
+			<xs:element name="lateResponseHandlingSupported" type="type_lateResponseHandling" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="scopeTypeSupported" type="type_scopeType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_openCodesSupported">
+		<xs:sequence>
+			<xs:element name="codeList" type="type_codeList" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_codeList">
+		<xs:sequence>
+			<xs:element name="name" type="type_nonBlankValue"/>
+			<xs:element name="scheme" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:choice>
+				<xs:element name="supportedValue" type="type_nonBlankValue" maxOccurs="unbounded"/>
+				<xs:element name="allValuesSupported" type="type_profileCapabilityValue" fixed="Supported"/>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_extensionsSupported">
+		<xs:sequence>
+			<xs:element name="namespace" type="xs:anyURI"/>
+			<xs:element name="rootElement" type="xs:NCName"/>
+			<xs:element name="extensionVersion" type="type_extensionVersion"/>
+			<xs:element name="messageContext" type="type_nonBlankValue" maxOccurs="unbounded"/>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="schemaURI" type="xs:anyURI" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_deflectionPolicies">
+		<xs:sequence>
+			<xs:element name="deflectionPolicy" type="type_deflectionPolicy" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="type_deflectionPolicy">
+		<xs:sequence>
+			<xs:element name="workflowRef" type="type_profileWorkflowRef" maxOccurs="unbounded"/>
+			<xs:element name="publicationType" type="type_schemeValuePair" minOccurs="0"/>
+			<xs:element name="itemFormat" type="type_schemeValuePair" minOccurs="0"/>
+			<xs:element name="serviceConstraint" type="type_schemeValuePair" minOccurs="0"/>
+			<xs:element name="note" type="xs:string" minOccurs="0"/>
+			<xs:element name="policyURL" type="xs:anyURI" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
 </xs:schema>
